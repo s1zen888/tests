@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Капитал Без Суеты — финансовая грамотность для молодых</title>
+<meta name="description" content="Калькуляторы накоплений, бюджета, целей и кредитов, короткие уроки, квиз и глоссарий. Сложный процент — наглядно, на гравюрном 3D-дереве.">
+<meta name="theme-color" content="#E3E7DE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Капитал Без Суеты">
+<meta property="og:description" content="Сложный процент — наглядно: дерево растёт из вашего расчёта и превращается в график.">
+<meta property="og:url" content="https://s1zen888.github.io/Economy-Project/">
+<meta property="og:image" content="https://s1zen888.github.io/Economy-Project/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://s1zen888.github.io/Economy-Project/">
+<script>try{var t=JSON.parse(localStorage.getItem('kbs3')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.lang=JSON.parse(localStorage.getItem('kbs3')||'{}').lang||'ru'}catch(e){}</script>
+  <script type="module" crossorigin src="./assets/index-Cbj101Bj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BBKw27sY.css">
+</head>
+<body>
+<a class="skip" href="#calc" data-t="a_skip">Перейти к содержанию</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="hdr">
+  <a class="brand" href="#home" data-t-aria="a_home"><svg class="rosette" viewBox="-50 -50 100 100" aria-hidden="true"><path id="ros"/></svg><span data-t="brand">Капитал Без Суеты</span></a>
+  <nav id="nav" data-t-aria="a_nav">
+    <a href="#calc" data-t="nav_calc">Калькуляторы</a><a href="#learn" data-t="nav_learn">Уроки</a><a href="#quiz" data-t="nav_quiz">Квиз</a><a href="#gloss" data-t="nav_gloss">Глоссарий</a><a href="#team" data-t="nav_team">Создатели</a><a href="#reviews" data-t="nav_reviews">Отзывы</a>
+  </nav>
+  <button id="setBtn" class="link" aria-expanded="false" aria-controls="setPanel"><span data-t="set">Настройки</span></button>
+  <button id="menuBtn" class="link" aria-expanded="false" aria-controls="nav"><span data-t="menu">Меню</span></button>
+  <div id="setPanel" hidden>
+    <fieldset><legend data-t="set_lang">Язык</legend><div class="seg" id="lang"><button data-l="ru">Рус</button><button data-l="en">Eng</button><button data-l="uz">O‘zb</button></div></fieldset>
+    <fieldset><legend data-t="set_theme">Оформление</legend><div class="seg" id="theme"><button data-th="auto" data-t="th_auto"></button><button data-th="light" data-t="th_light"></button><button data-th="dark" data-t="th_dark"></button></div></fieldset>
+    <fieldset><legend data-t="set_cur">Валюта</legend><div class="seg" id="cur"><button data-c="UZS" data-t="unit_sum">сум</button><button data-c="USD">$</button></div>
+      <label class="rate"><span data-t="set_rate">Курс</span><input id="rate" inputmode="numeric" autocomplete="off"></label></fieldset>
+    <button id="showBtn" class="btn ghost" data-t="show">Режим показа</button>
+    <button id="instBtn" class="btn ghost" data-t="install" hidden>Установить приложение</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" class="story">
+    <div class="beat hero" data-beat="0">
+      <h1 id="h1"><span data-t="h1a">Капитал</span><em data-t="h1b">без суеты</em></h1>
+      <p class="lead" id="heroLead"></p>
+      <p class="acts"><a class="btn" href="#calc" data-t="go_calc">Посчитать свой план</a><a class="link" href="#b1" data-t="go_story">Смотреть, как растёт</a></p>
+    </div>
+    <div class="beat" id="b1" data-beat="1"><h2 data-s="c1t"></h2><p id="b1s"></p></div>
+    <div class="beat" data-beat="2"><h2 data-s="c2t"></h2><p data-s="c2s"></p></div>
+    <div class="beat" data-beat="3"><h2 data-s="c3t"></h2><p data-s="c3s"></p></div>
+    <div class="beat" data-beat="4"><h2 id="b5t"></h2><p id="b5s"></p></div>
+    <div class="beat" data-beat="5"><h2 data-t="m_t"></h2><p data-t="m_s"></p><p class="legend"><i class="k own"></i><span data-s="lgIn"></span><i class="k int"></i><span data-s="lgPct"></span></p></div>
+    <div class="hud" id="hud" aria-hidden="true">
+      <span class="hud-y"><span data-t="hud_y">Год</span> <b id="hudY">0</b> <span id="hudOf"></span></span>
+      <span class="hud-c" id="hudC">0</span>
+      <span class="hud-i"><span data-t="hud_in">вложено</span> <span id="hudI">0</span></span>
+    </div>
+    <svg class="fallback" id="fb" viewBox="-3 -0.2 6 3.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true" hidden></svg>
+  </section>
+
+  <section id="calc" class="sec">
+    <header class="sh"><h2 data-s="clT">Посчитайте своё дерево</h2><p data-s="clS"></p></header>
+    <div class="tabs" role="tablist" data-t-aria="a_ctabs">
+      <button role="tab" id="t-comp" aria-controls="p-comp" data-t="ct_comp">Сложный процент</button>
+      <button role="tab" id="t-bud" aria-controls="p-bud" data-t="ct_bud">Бюджет</button>
+      <button role="tab" id="t-goal" aria-controls="p-goal" data-t="tab_goal">Цель</button>
+      <button role="tab" id="t-loan" aria-controls="p-loan" data-t="tab_loan">Кредит</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-comp" aria-labelledby="t-comp">
+      <div class="fields" data-f="s m y r inf"></div>
+      <div class="out">
+        <figure class="chart" id="chart">
+          <div class="slot" id="slot"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" hidden></div></div>
+          <figcaption><span class="k own"></span><span data-s="lgIn"></span> <span class="k int"></span><span data-s="lgPct"></span></figcaption>
+        </figure>
+        <dl class="sum">
+          <div class="big"><dt id="oTk"></dt><dd id="oT" class="num red"></dd></div>
+          <div><dt data-t="c1_out_o"></dt><dd id="oO" class="num"></dd></div>
+          <div><dt data-t="c1_out_i"></dt><dd id="oI" class="num"></dd></div>
+        </dl>
+        <p class="note" id="oReal" hidden></p>
+        <h3 data-t="st_cmp">Сравните сценарии</h3>
+        <table class="scn" id="scn"></table>
+        <p class="fine" data-t="c1_disc"></p>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-bud" aria-labelledby="t-bud" hidden>
+      <div class="fields" data-f="inc ess pct"></div>
+      <div class="out">
+        <div class="bar3" id="bBar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <dl class="sum" id="bSum"></dl>
+        <p class="note" id="bNote"></p>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-goal" aria-labelledby="t-goal" hidden>
+      <div class="fields" data-f="gT gN gS gR"></div>
+      <div class="out"><p class="hint" data-t="goal_hint"></p><dl class="sum" id="gSum"></dl><p class="note" id="gNote"></p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-loan" aria-labelledby="t-loan" hidden>
+      <div class="fields" data-f="lS lR lN"></div>
+      <div class="out"><p class="hint" data-t="loan_hint"></p><dl class="sum" id="lSum"></dl><p class="note" id="lNote"></p></div>
+    </div>
+    <p class="acts"><button class="btn" id="planBtn" data-t="plan_btn">Мой финансовый план</button><button class="link" id="shareBtn" data-t="share">Поделиться расчётом</button></p>
+  </section>
+
+  <section id="learn" class="sec">
+    <header class="sh"><h2 data-t="learn_title">Восемь коротких уроков</h2><p data-t="learn_lead"></p></header>
+    <div class="start" id="start">
+      <h3 data-t="st_title">С чего начать?</h3>
+      <div class="q"><span data-t="st_q1"></span><div class="chips" id="stS"></div></div>
+      <div class="q"><span data-t="st_q2"></span><div class="chips" id="stG"></div></div>
+      <div id="stRes" aria-live="polite"></div>
+    </div>
+    <div class="deck-wrap"><ol class="deck" id="deck"></ol>
+      <p class="deck-nav"><span id="lProg"></span><button class="link" id="dPrev" data-t="prev">Назад</button><button class="link" id="dNext" data-t="next">Вперёд</button></p></div>
+    <div class="ach"><h3><span data-t="ach_title">Достижения</span> <span id="achCount"></span></h3><ul id="achRow"></ul></div>
+  </section>
+
+  <section id="quiz" class="sec">
+    <header class="sh"><h2 data-t="quiz_title">Проверьте свои привычки</h2><p data-t="quiz_lead"></p></header>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </section>
+
+  <section id="gloss" class="sec">
+    <header class="sh"><h2 data-t="gloss_title">Термины простыми словами</h2><p data-t="gloss_lead"></p></header>
+    <div class="gl-tools"><input id="glQ" type="search" autocomplete="off" data-t-ph="gloss_ph"><div class="chips" id="glCats"></div><span id="glCount" aria-live="polite"></span></div>
+    <dl class="gl" id="glList"></dl>
+  </section>
+
+  <section id="team" class="sec">
+    <header class="sh"><h2 data-t="team_t">Над проектом работали</h2><p data-t="team_lead"></p></header>
+    <ul class="sig" id="sig"></ul>
+    <p class="tech"><span data-t="tech_desc"></span> <a href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer">@ss1zenxxx</a></p>
+  </section>
+
+  <section id="reviews" class="sec">
+    <header class="sh"><h2 data-t="rv_title">Оцените платформу</h2><p data-t="rv_lead"></p></header>
+    <div class="rv">
+      <form id="rvForm" novalidate>
+        <fieldset class="stars" id="rvStars"><legend data-t="rv_rate">Ваша оценка</legend></fieldset>
+        <label><span data-t="rv_name"></span><input id="rvName" maxlength="40" autocomplete="nickname" data-t-ph="rv_name_ph"></label>
+        <label><span data-t="rv_text"></span><textarea id="rvText" maxlength="500" rows="4" data-t-ph="rv_text_ph"></textarea></label>
+        <input id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <p class="row"><span id="rvChars">0 / 500</span><button class="btn" id="rvSubmit"><span data-t="rv_send">Отправить</span></button></p>
+        <p class="note" id="rvMsg" hidden role="status"></p>
+      </form>
+      <div><p class="rv-sum" id="rvSum"></p><ul class="rv-list" id="rvList"></ul><button class="link" id="rvMore" data-t="rv_more" hidden></button></div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot">
+  <details id="src"><summary><span data-t="src_title">Источники и методика</span> <span class="fine" data-t="src_checked"></span></summary><div id="srcBody"></div></details>
+  <p class="fine" data-t="footer"></p>
+  <svg class="rosette big" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#ros"/></svg>
+</footer>
+
+<dialog id="dlg"><div class="dlg-in" id="dlgIn"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="showHint" hidden></div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://s1zen888.github.io/Economy-Project/sitemap.xml
