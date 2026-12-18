@@ -40,6 +40,9 @@ renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+// создание WebGL-контекста и сборка карты отражений — две самые тяжёлые синхронные операции;
+// между ними отдаём поток браузеру, чтобы страница не замирала одним длинным куском (TBT)
+await new Promise(r => setTimeout(r, 0));
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -839,10 +842,15 @@ function applyQuality() {
 }
 let autoLow = false;
 // «авто»: если ~60 кадров подряд идут медленнее 30 кадров в секунду, упрощаем картинку
-function autoQuality() {
+let slowRun = 0;
+function autoQuality(cost) {
   const now = performance.now(), dt = lastFrameAt ? now - lastFrameAt : 0;
   lastFrameAt = now;
-  if (QUALITY !== 'auto' || autoLow || !dt || dt > 250 || REDUCE) return;
+  if (QUALITY !== 'auto' || autoLow || REDUCE) return;
+  // очень слабое устройство: сама отрисовка кадра дольше 50 мс пять раз подряд — упрощаем сразу,
+  // не дожидаясь 60 кадров (такие кадры идут реже 4 в секунду и ниже не попали бы в замер)
+  if (cost > 50) { if (++slowRun >= 5) { autoLow = true; applyQuality(); return; } } else slowRun = 0;
+  if (!dt || dt > 250) return;
   qSum += dt; qSamples++;
   if (qSamples >= 60) { if (qSum / qSamples > 33) { autoLow = true; applyQuality(); } qSamples = 0; qSum = 0; }
 }
@@ -895,6 +903,7 @@ if (QUALITY === 'low' || WEAK) applyQuality(); else box.dataset.quality = 'high'
 updateTree(0, 0); updateCamera(0, 0);
 // шейдеры собираются параллельно и не замораживают страницу
 try { await renderer.compileAsync(scene, camera); } catch (e) { renderer.compile(scene, camera); }
+await idle();
 renderer.render(scene, camera);
 box.classList.add('ready');
 sceneReady = true;

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://s1zen888.github.io/tests/sitemap.xml

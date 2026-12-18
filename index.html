@@ -33,10 +33,10 @@
 <link rel="icon" type="image/svg+xml" href="seed.svg">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=20">
 <script src="init.js?v=14"></script>
 <script src="finance.js?v=14" defer></script>
-<script src="script.js?v=16" defer></script>
+<script src="script.js?v=18" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -98,11 +98,11 @@
     <button type="button" data-v="reviews"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="nav_reviews">Отзывы</span></button>
   </nav>
   <div class="languages" id="lang" role="group" data-i18n-aria="a_lang">
-    <button type="button" data-l="ru" aria-label="Русский">RU</button>
-    <button type="button" data-l="uz" aria-label="Oʻzbekcha">UZ</button>
-    <button type="button" data-l="en" aria-label="English">EN</button>
+    <button type="button" data-l="ru" lang="ru" aria-label="RU — Русский">RU</button>
+    <button type="button" data-l="uz" lang="uz" aria-label="UZ — Oʻzbekcha">UZ</button>
+    <button type="button" data-l="en" lang="en" aria-label="EN — English">EN</button>
   </div>
-  <button type="button" class="set-btn" id="setBtn" aria-expanded="false" aria-controls="extraMenu" data-i18n-aria="a_settings" data-i18n-title="a_settings"><svg class="ic"><use href="#i-sliders"/></svg><span class="set-cur" id="setCur" aria-hidden="true"></span></button>
+  <button type="button" class="set-btn" id="setBtn" aria-expanded="false" aria-controls="extraMenu" data-i18n-title="a_settings"><svg class="ic"><use href="#i-sliders"/></svg><span class="sr" data-i18n="a_settings">Настройки: тема, валюта, курс</span> <span class="set-cur" id="setCur"></span></button>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav extraMenu" data-i18n-aria="a_menu"><span class="mb-l" aria-hidden="true"><i></i><i></i></span><span data-i18n="menu">Меню</span></button>
   <div class="controls" id="extraMenu" role="group" data-i18n-aria="a_settings">
     <div class="setting"><span data-i18n="a_theme"></span>
@@ -159,22 +159,24 @@
   <div class="estimate" role="group" data-i18n-aria="hc_aria">
     <div class="adjust">
       <label for="gardenM" data-i18n="c1_m">Взнос каждый месяц</label>
-      <strong id="monthly"></strong>
-      <input type="range" min="0" max="5000000" step="50000" id="gardenM">
+      <strong id="monthly">1&nbsp;000&nbsp;000 сум</strong>
+      <input type="range" min="0" max="5000000" step="50000" value="1000000" id="gardenM">
     </div>
     <div class="adjust">
       <label for="gardenY" data-i18n="c1_y">Срок</label>
-      <strong id="duration"></strong>
-      <input type="range" min="1" max="30" step="1" id="gardenY">
+      <strong id="duration">10 лет</strong>
+      <input type="range" min="1" max="30" step="1" value="10" id="gardenY">
     </div>
+    <!-- Значения по умолчанию прописаны в разметке, чтобы первый экран не прыгал, пока грузится script.js (CLS).
+         Скрипт сразу перезаписывает их сохранённым расчётом и языком. -->
     <div class="harvest-summary" aria-live="polite" aria-atomic="true">
-      <span id="hcK"></span>
-      <strong id="hcT"></strong>
-      <span id="hcI"></span>
-      <span class="fr-count" id="hcF"></span>
+      <span id="hcK">Итого через 10 лет</span>
+      <strong id="hcT">279,18 млн сум</strong>
+      <span id="hcI">Из них 154,18 млн сум — проценты (55,2%)</span>
+      <span class="fr-count" id="hcF">Созрело плодов: 13 из 24</span>
     </div>
     <div class="est-edit">
-      <button type="button" id="conditions" aria-expanded="false" aria-controls="estPop" data-i18n-aria="a_est"><span id="basis"></span><svg class="ic"><use href="#i-pen"/></svg></button>
+      <button type="button" id="conditions" aria-expanded="false" aria-controls="estPop"><span id="basis">Пример расчёта · на старте 5 млн сум · 14% годовых</span><span class="sr">, </span><span class="sr" data-i18n="a_est">Изменить стартовую сумму и доходность</span><svg class="ic"><use href="#i-pen"/></svg></button>
       <div class="est-pop" id="estPop" role="group" data-i18n-aria="a_est" hidden>
         <div class="field"><div class="f-top"><label for="es_in" data-i18n="c1_s">Стартовая сумма</label><span class="num"><input id="es_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="es_u"></span></span></div></div>
         <div class="field"><div class="f-top"><label for="er_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="er_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">%</span></span></div></div>

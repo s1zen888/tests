@@ -128,7 +128,7 @@ ru: {
   rv_rate: "Ваша оценка", rv_name: "Имя (необязательно)", rv_name_ph: "Как вас зовут?", rv_text: "Комментарий", rv_text_ph: "Что понравилось, что стоит улучшить?",
   rv_send: "Отправить", rv_sending: "Отправляем…", rv_more: "Показать ещё", rv_guest: "Гость",
   rv_count: n => n ? `${n} ${ruPl(n, "отзыв", "отзыва", "отзывов")}` : "Пока нет оценок",
-  rv_empty: "Пока нет отзывов — будьте первым!", rv_loading: "Загружаем отзывы…", rv_load_err: "Не удалось загрузить отзывы. Проверьте интернет и обновите страницу.",
+  rv_empty: "Пока нет отзывов — будьте первым!", rv_loading: "Загружаем отзывы…", rv_retry: "Повторить", rv_load_err: "Не удалось загрузить отзывы. Проверьте интернет и попробуйте ещё раз.",
   rv_need: "Выберите оценку от 1 до 5 звёзд.", rv_sent: "Спасибо! Ваш отзыв опубликован.", rv_wait: s => `Подождите ${s} сек. перед следующим отзывом.`,
   rv_err: "Не удалось отправить. Проверьте интернет и попробуйте ещё раз.",
   rv_demo: "Демо-режим: общее хранилище ещё не подключено, поэтому отзывы сохраняются только в этом браузере. Как подключить — в файле README.",
@@ -280,7 +280,7 @@ en: {
   rv_rate: "Your rating", rv_name: "Name (optional)", rv_name_ph: "What's your name?", rv_text: "Comment", rv_text_ph: "What did you like, what could be better?",
   rv_send: "Send", rv_sending: "Sending…", rv_more: "Show more", rv_guest: "Guest",
   rv_count: n => n ? `${n} ${n === 1 ? "review" : "reviews"}` : "No ratings yet",
-  rv_empty: "No reviews yet — be the first!", rv_loading: "Loading reviews…", rv_load_err: "Couldn't load reviews. Check your connection and refresh the page.",
+  rv_empty: "No reviews yet — be the first!", rv_loading: "Loading reviews…", rv_retry: "Try again", rv_load_err: "Couldn't load reviews. Check your connection and try again.",
   rv_need: "Pick a rating from 1 to 5 stars.", rv_sent: "Thank you! Your review is published.", rv_wait: s => `Please wait ${s} s before your next review.`,
   rv_err: "Couldn't send. Check your connection and try again.",
   rv_demo: "Demo mode: shared storage isn't connected yet, so reviews are saved only in this browser. See README for how to connect it.",
@@ -432,7 +432,7 @@ uz: {
   rv_rate: "Bahoingiz", rv_name: "Ismingiz (ixtiyoriy)", rv_name_ph: "Ismingiz nima?", rv_text: "Izoh", rv_text_ph: "Nima yoqdi, nimani yaxshilash kerak?",
   rv_send: "Yuborish", rv_sending: "Yuborilmoqda…", rv_more: "Yana ko‘rsatish", rv_guest: "Mehmon",
   rv_count: n => n ? `${n} ta sharh` : "Hozircha baho yo‘q",
-  rv_empty: "Hozircha sharhlar yo‘q — birinchi bo‘ling!", rv_loading: "Sharhlar yuklanmoqda…", rv_load_err: "Sharhlarni yuklab bo‘lmadi. Internetni tekshirib, sahifani yangilang.",
+  rv_empty: "Hozircha sharhlar yo‘q — birinchi bo‘ling!", rv_loading: "Sharhlar yuklanmoqda…", rv_retry: "Qayta urinish", rv_load_err: "Sharhlarni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
   rv_need: "1 dan 5 gacha yulduzcha tanlang.", rv_sent: "Rahmat! Sharhingiz e’lon qilindi.", rv_wait: s => `Keyingi sharhdan oldin ${s} soniya kuting.`,
   rv_err: "Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
   rv_demo: "Demo rejim: umumiy ombor hali ulanmagan, shuning uchun sharhlar faqat shu brauzerda saqlanadi. Ulash yo‘riqnomasi README faylida.",
@@ -501,7 +501,7 @@ const rate = () => FIN.parseRate(store.rate);
 const unitsFor = () => ({ cur, rate: rate(), loc: LOC(), sum: tr("unit_sum"), sep: tr("unit_sep"), mln: tr("unit_mln"), bln: tr("unit_bln"), trn: tr("unit_trn") });
 const fmt = u => FIN.formatMoney(u, unitsFor());
 function fmtAxis(u) {
-  let v = cur === "USD" ? u / rate() : u; const p = cur === "USD" ? "$" : "", s = tr("unit_sep");
+  const v = cur === "USD" ? u / rate() : u; const p = cur === "USD" ? "$" : "", s = tr("unit_sep");
   if (v >= 1e12) return p + nf(v / 1e12, 1) + s + tr("unit_trn");
   if (v >= 1e9) return p + nf(v / 1e9, 1) + s + tr("unit_bln");
   if (v >= 1e6) return p + nf(v / 1e6, 1) + s + tr("unit_mln");
@@ -582,7 +582,8 @@ function applyLang() {
   $$("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
   $$("[data-i18n-ph]").forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
   $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", tr(el.dataset.i18nAria)); });
-  $$("[data-i18n-title]").forEach(el => { const v = tr(el.dataset.i18nTitle); el.title = v; el.setAttribute("aria-label", v); });
+  // подпись-подсказка; имя для скринридера даём только кнопкам-иконкам, чтобы не спорить с видимым текстом (WCAG 2.5.3)
+  $$("[data-i18n-title]").forEach(el => { const v = tr(el.dataset.i18nTitle); el.title = v; if (el.textContent.trim()) el.removeAttribute("aria-label"); else el.setAttribute("aria-label", v); });
   Object.keys(FIELDS).forEach(k => { const lb = document.querySelector(`label[for="${k}_in"]`); if (lb) $(k).setAttribute("aria-label", lb.textContent); });
   const [first, second] = tr("home_title");
   const accent = document.createElement("em");
@@ -615,14 +616,15 @@ const ltype = () => (store.lt === "diff" ? "diff" : "ann");
 const CTABS = ["comp", "bud", "goal", "loan"];
 const clampF = (f, x) => { x = Math.min(Math.max(x, f.min || 0), f.max || MONEY_MAX); return f.int ? Math.round(x) : x; };
 const V = {};
-Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; V[k] = typeof sv === "number" && Number.isFinite(sv) ? clampF(FIELDS[k], sv) : FIELDS[k].d; });
+const DEFAULTED = new Set(); // поля, взятые из значений по умолчанию (в сумах)
+Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; if (typeof sv === "number" && Number.isFinite(sv)) V[k] = clampF(FIELDS[k], sv); else { V[k] = FIELDS[k].d; DEFAULTED.add(k); } });
 
 /* Открытие по ссылке: ?s=…&m=…&cur=…&rate=…&tab=…#calc.
    Параметры ссылки важнее сохранённого расчёта; числа проверяются и ограничиваются. Суммы в ссылке — в сумах. */
 (function applyShared() {
   let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
   let hit = false, vals = false;
-  Object.keys(FIELDS).forEach(k => { if (!q.has(k)) return; const x = parseFloat(q.get(k)); if (Number.isFinite(x)) { V[k] = clampF(FIELDS[k], x); vals = hit = true; } });
+  Object.keys(FIELDS).forEach(k => { if (!q.has(k)) return; const x = parseFloat(q.get(k)); if (Number.isFinite(x)) { V[k] = clampF(FIELDS[k], x); DEFAULTED.delete(k); vals = hit = true; } });
   const c = q.get("cur"); if (c === "USD" || c === "UZS") { cur = c; store.cur = c; store.vz = {}; hit = true; }
   const r = parseFloat(q.get("rate")); if (r >= FIN.RATE_MIN && r <= FIN.RATE_MAX) { store.rate = String(Math.round(r)); hit = true; }
   const tb = q.get("tab"); if (CTABS.includes(tb)) { store.ctab = tb; hit = true; }
@@ -634,7 +636,7 @@ Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; V[k] = type
 })();
 
 function parseNum(str) {
-  let s = String(str).replace(/[\s  '_]/g, "").replace(/[^\d.,]/g, "");
+  let s = String(str).replace(/[\s\u00A0\u202F'_]/g, "").replace(/[^\d.,]/g, "");
   if (lang === "en") s = s.replace(/,/g, "");
   else {
     const c = (s.match(/,/g) || []).length, d = (s.match(/\./g) || []).length;
@@ -646,6 +648,9 @@ function parseNum(str) {
   return parseFloat(s);
 }
 const isMoney = k => FIELDS[k].k === "money";
+/* Значения по умолчанию заданы в сумах. Если сайт сразу открыт в долларах, ставим их на шаг ползунка
+   (1 000 000 сум → $80, а не $78,13), как при ручном переключении валюты. */
+if (cur === "USD") DEFAULTED.forEach(k => { if (isMoney(k) && V[k]) V[k] = clampF(FIELDS[k], FIN.snap(V[k] / rate(), FIN.scale(k, "USD").step) * rate()); });
 // внутри всегда сумы; ползунки и поля показывают единицы выбранной валюты
 const toDisp = k => (isMoney(k) ? FIN.toDisplay(V[k], cur, rate()) : V[k]);
 const fromDisp = (k, x) => (isMoney(k) ? FIN.fromDisplay(x, cur, rate()) : x);
@@ -933,7 +938,6 @@ function markBar(i) {
   tip.style.transform = `translate(${left.toFixed(0)}px, ${Math.max(0, y * sx - 70).toFixed(0)}px)`;
   tip.classList.toggle("on", cr.classList.contains("on"));
 }
-function setChartTip(i) { markBar(i); }
 (function bindChart() {
   const svg = $("chart");
   const idxAt = e => { if (!chartGeo) return -1; const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * chartGeo.W / r.width; return Math.max(0, Math.min(chartGeo.n - 1, Math.round((x - chartGeo.px) / chartGeo.cwid * chartGeo.n) - 1)); };
@@ -1496,7 +1500,7 @@ const RV = { list: [], shown: 6, remote: false, busy: false, loaded: false, err:
 RV.remote = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(REVIEWS_CFG.url || "") && typeof REVIEWS_CFG.key === "string" && REVIEWS_CFG.key.length > 20;
 const rvBase = () => REVIEWS_CFG.url.replace(/\/$/, "") + "/rest/v1/reviews";
 function rvHeaders(extra) { const h = Object.assign({ apikey: REVIEWS_CFG.key, "Content-Type": "application/json" }, extra || {}); if (/^eyJ/.test(REVIEWS_CFG.key)) h.Authorization = "Bearer " + REVIEWS_CFG.key; return h; }
-const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim().slice(0, n);
+const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim().slice(0, n); // eslint-disable-line no-control-regex -- вырезаем управляющие символы из отзывов намеренно
 function cleanRow(r) {
   if (!r || typeof r !== "object") return null;
   const rating = Math.round(+r.rating); if (!(rating >= 1 && rating <= 5)) return null;
@@ -1536,7 +1540,9 @@ function rvRender() {
   if (!RV.loaded) { for (let i = 0; i < 3; i++) { const s = document.createElement("div"); s.className = "skel"; box.appendChild(s); } $("rvMore").hidden = true; return; }
   if (RV.err || !n) {
     const e = document.createElement("div"), t = document.createElement("span"); e.className = "rv-empty";
-    e.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${RV.err ? "i-alert" : "i-chat"}"/></svg>`; t.textContent = RV.err ? tr("rv_load_err") : tr("rv_empty"); e.appendChild(t); box.appendChild(e);
+    e.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${RV.err ? "i-alert" : "i-chat"}"/></svg>`; t.textContent = RV.err ? tr("rv_load_err") : tr("rv_empty"); e.appendChild(t);
+    if (RV.err) { const rb = document.createElement("button"); rb.type = "button"; rb.className = "btn ghost sm"; rb.textContent = tr("rv_retry"); rb.addEventListener("click", rvLoad); e.appendChild(rb); }
+    box.appendChild(e);
     $("rvMore").hidden = true; return;
   }
   L.slice(0, RV.shown).forEach((r, idx) => {

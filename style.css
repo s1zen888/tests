@@ -18,13 +18,18 @@
 @font-face{font-family:"Source Serif 4";font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-standard-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-cyrillic-standard-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/source-serif-4-latin-standard-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Запасные шрифты с подогнанными метриками: пока грузятся Onest и Source Serif, текст занимает почти столько же места,
+   и после подмены первый экран не прыгает (CLS). Коэффициенты сняты по ширине строки и метрикам hhea шрифтов. */
+@font-face{font-family:"Source Serif 4 Fallback";src:local("Georgia");size-adjust:91.5%;ascent-override:113.2%;descent-override:36.6%;line-gap-override:0%}
+@font-face{font-family:"Source Serif 4 Fallback";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:85%;ascent-override:121.9%;descent-override:39.4%;line-gap-override:0%}
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:103%;ascent-override:94.2%;descent-override:29.6%;line-gap-override:0%}
 
 /* ===== Токены =====
    Цвета взяты из иллюстрации сада (garden.webp): бумага гравюры, чернила листвы,
    красный граната и оранжевое солнце. Зелёный — ваши деньги, красный — проценты:
    так же, как плоды на дереве. */
 :root{
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --serif:"Source Serif 4","Source Serif 4 Fallback",Georgia,"Times New Roman",serif;
   --bg:#fbe9c3;--card:#fff5df;--line:rgba(28,40,32,.14);--line2:rgba(28,40,32,.28);
   --ink:#1c2820;--mut:#5a5540;--em:#2b5738;--em2:#efe0b6;--am:#b2341b;--am2:#f7dcc0;
   --bad:#9a2f1f;--bad2:#f6d6c4;--on-em:#fff5df;--track:rgba(28,40,32,.13);
@@ -64,7 +69,7 @@
 /* ===== База ===== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--hh)}
-body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,"Onest Fallback",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;
   min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;
   transition:background-color .4s,color .4s}
 .js.lang-wait:not(.ready) body{opacity:0;animation:failsafe 0s 2.5s forwards}
@@ -205,14 +210,17 @@ a.btn{text-decoration:none}
 .garden{position:relative;display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);align-items:center;gap:0}
 .garden-copy{position:relative;z-index:2;padding:clamp(8px,3vw,40px) 0}
 #homeTitle{font-size:clamp(46px,6.6vw,100px);line-height:.94;margin:0 0 26px;letter-spacing:-.035em}
-#homeTitle em{display:inline-block;color:var(--em);padding-left:.55em;margin-top:.04em}
+/* курсив заходит на гравюру: контур цвета бумаги под буквами, как вырез в печатной форме, —
+   зелёные буквы не тонут в листве (обводка рисуется под заливкой и не сужает штрих) */
+#homeTitle em{display:inline-block;color:var(--em);padding-left:.55em;margin-top:.04em;-webkit-text-stroke:.09em var(--bg);paint-order:stroke fill}
 .garden-copy > p{font-size:18px;color:var(--mut);max-width:34ch;margin:0 0 28px}
 .garden-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .garden-links a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:.3em}
 .garden-links a:hover{text-decoration-color:var(--ink)}
 .garden-links a svg{width:26px;height:26px;color:var(--em);flex:none}
 
-.orchard{position:relative;margin:0 calc(-1 * clamp(0px,4vw,60px)) 0 clamp(-160px,-8vw,-40px);aspect-ratio:1536/1024}
+/* вправо гравюра выходит только на поле страницы, не дальше края окна (17px — полоса прокрутки) */
+.orchard{position:relative;margin:0 calc(-1 * min(clamp(0px,4vw,60px),max(20px,(100vw - 1217px) / 2 + 20px))) 0 clamp(-160px,-8vw,-40px);aspect-ratio:1536/1024}
 .orchard img,.orchard svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orchard img{object-fit:cover;
   -webkit-mask-image:radial-gradient(118% 112% at 52% 44%,#000 62%,transparent 79%);
@@ -793,7 +801,8 @@ footer p{margin:0}
 
 /* ===== Спокойное движение ===== */
 /* ===== Шапка: все разделы в строке, настройки во всплывающей панели ===== */
-.set-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.06em;cursor:pointer;flex-shrink:0}
+.set-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0}
+.set-cur{letter-spacing:.06em}
 .set-btn:hover,.set-btn[aria-expanded="true"]{border-color:var(--ink)}
 .set-btn .ic{width:17px;height:17px}
 @media (max-width:1024px){.set-btn{display:none}}
@@ -849,6 +858,16 @@ details.more[open]{padding-bottom:12px}
 .l-cmp{margin:0 0 12px}
 .l-cmp:empty{display:none}
 #loanCard .tree-link{border:0;background:none;width:100%;font:inherit;text-align:left;cursor:pointer}
+
+/* Страница 404: та же бумага и шрифты, один экран */
+.nf{max-width:640px;margin:0 auto;padding:clamp(32px,8vw,72px) 20px 48px;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.nf-logo{display:inline-flex;text-decoration:none;margin-bottom:clamp(32px,8vw,64px)}
+.nf-logo .logo-t{display:inline}
+.nf-code{margin:0;font-family:var(--serif);font-size:clamp(72px,18vw,140px);line-height:.9;color:var(--am);font-feature-settings:"lnum"}
+.nf h1{margin:12px 0 16px;font-family:var(--serif);font-size:clamp(28px,5vw,40px);line-height:1.15}
+.nf-t{margin:0 0 8px;color:var(--mut)}
+.nf-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.nf-links .btn{text-decoration:none}
 
 /* Ночью «Команда» лежит на более глубокой бумаге, а «Отзывы» отделены от неё линией */
 .night #team{background-color:var(--paper-deep);padding-bottom:clamp(56px,8vw,96px)}

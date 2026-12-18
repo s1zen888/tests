@@ -1,0 +1,307 @@
+/* =========================================================
+   Капитал Без Суеты — tree.css
+   Страница «Дерево капитала». Токены, шрифты, шапка, кнопки, поля и ползунки
+   берутся из style.css (сад-гравюра); здесь — только то, что есть лишь на этой странице.
+   Правило данных то же: сплошная заливка — ваши деньги (--em), штриховка — проценты (--am).
+   ========================================================= */
+
+/* ===== Переменные сцены: днём — бумага, ночью — лес ===== */
+:root{
+  --soil:#f3d9a4;--strata:rgba(90,85,64,.18);--root:#8a6a45;
+  --halo:rgba(217,98,43,.08);--curve:var(--ink);--area:rgba(178,52,27,.14);
+  /* 3D-сцена (tree3d.js читает их через getComputedStyle и перечитывает при смене темы) */
+  --sc-sky:#fff1d6;--sc-ground:#4a3a22;--sc-sun:#ffe6c2;--sc-rim:#e3e6cc;
+  --sc-warm:#f0a35a;--sc-pulse:#b2341b;--sc-halo:#f3d9a4;
+  --sc-dust:#8f6f34;--sc-spark:#b2341b;
+  --sc-leaf:#2f6b40;--sc-leaf-young:#8ab45f;--sc-leaf-gold:#c9a24a;--sc-gold:#e2b45e;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --soil:#0f1a14;--strata:rgba(242,229,196,.1);--root:#9c8466;
+  --halo:rgba(147,199,159,.07);--area:rgba(240,122,92,.16);
+  --sc-sky:#d6dcc6;--sc-ground:#0c1a12;--sc-sun:#f4d9a8;--sc-rim:#9fc3a6;
+  --sc-warm:#f08a55;--sc-pulse:#f07a5c;--sc-halo:#2b5738;
+  --sc-dust:#e8d6a6;--sc-spark:#f5b48a;
+  --sc-leaf:#376f45;--sc-leaf-young:#86b260;--sc-leaf-gold:#d2b25a;--sc-gold:#e6bd6c}}
+:root[data-theme="dark"]{
+  --soil:#0f1a14;--strata:rgba(242,229,196,.1);--root:#9c8466;
+  --halo:rgba(147,199,159,.07);--area:rgba(240,122,92,.16);
+  --sc-sky:#d6dcc6;--sc-ground:#0c1a12;--sc-sun:#f4d9a8;--sc-rim:#9fc3a6;
+  --sc-warm:#f08a55;--sc-pulse:#f07a5c;--sc-halo:#2b5738;
+  --sc-dust:#e8d6a6;--sc-spark:#f5b48a;
+  --sc-leaf:#376f45;--sc-leaf-young:#86b260;--sc-leaf-gold:#d2b25a;--sc-gold:#e6bd6c}
+
+body{overflow-x:clip}
+.serif,.tile b,.row-h b,.loss b,.tp b,.cap h1,.cap h2,.band h2{font-family:var(--serif);font-feature-settings:"lnum","tnum"}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ===== Шапка: логотип, «Вернуться к расчёту», языки, тема и валюта ===== */
+a.logo{text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 10px;border:1px solid var(--line2);border-radius:4px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .25s,color .25s}
+.back:hover{border-color:var(--ink);color:var(--em)}
+.back .ic{width:17px;height:17px;color:var(--em)}
+#hdr .languages{margin-left:auto}
+.languages button[aria-pressed="true"]{color:var(--ink)}
+.hctl{display:flex;align-items:center}
+.hpanel{display:flex;align-items:center;gap:10px}
+.hp-row{display:flex;align-items:center;gap:10px}
+.hp-l{display:none;font-size:13.5px;color:var(--mut)}
+.hset{display:none;align-items:center;justify-content:center;width:38px;height:36px;padding:0;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+.hset:hover,.hset[aria-expanded="true"]{border-color:var(--ink)}
+.hset .ic{width:17px;height:17px}
+@media (max-width:980px){
+  .hset{display:inline-flex}
+  .hpanel{display:none;position:absolute;z-index:25;top:calc(100% + 1px);right:max(12px,env(safe-area-inset-right));flex-direction:column;align-items:stretch;gap:12px;width:min(280px,calc(100vw - 24px));padding:14px 16px;background:var(--card);border:1px solid var(--line2);border-top:0;border-radius:0 0 6px 6px;box-shadow:0 18px 30px -24px rgba(0,0,0,.45)}
+  .hctl.open .hpanel{display:flex}
+  .hp-row{justify-content:space-between}
+  .hp-l{display:inline}
+}
+@media (max-width:600px){
+  .logo-t{display:none}
+  #hdr .bar{gap:10px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+}
+@media (max-width:480px){
+  .back{padding:0;width:38px;justify-content:center}
+  .back span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #hdr .bar{gap:8px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .logo img{width:26px}
+  #hdr .languages button{padding:8px 4px}
+}
+
+/* ===== История: прокрутка двигает дерево ===== */
+.story{position:relative;height:640vh}
+.stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;background:var(--bg);transition:background-color .4s}
+.copy{position:relative;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:24px 0 24px max(5vw,20px);z-index:2}
+.caps{position:relative;min-height:330px}
+.cap{position:absolute;inset:0 0 auto 0;max-width:500px;pointer-events:none}
+.cap .eb{display:inline-flex;align-items:center;gap:10px;color:var(--am-t);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
+.cap .eb::before{content:"";width:28px;height:9px;color:var(--am);background-image:var(--hatch);flex:none}
+.cap h1{font-size:clamp(40px,5.2vw,68px);line-height:1.02;font-weight:500;letter-spacing:-.03em;margin:0}
+.cap h2{font-size:clamp(30px,3.4vw,46px);line-height:1.06;font-weight:500;margin:0}
+.cap p{margin:16px 0 0;color:var(--mut);font-size:17px;max-width:44ch;opacity:0;transform:translateY(10px);transition:opacity .5s .15s,transform .7s .15s var(--ease)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w{display:inline-block;transform:translateY(105%);transition:transform .8s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+.cap.on{pointer-events:auto}
+.cap.on .eb,.cap.on p{opacity:1;transform:none}
+.cap.on .w{transform:none}
+.cue{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:var(--mut);font-size:14px;font-weight:500;opacity:0;transition:opacity .6s .3s}
+.cap.on .cue{opacity:1}
+.mouse{width:22px;height:34px;border:1.5px solid var(--line2);border-radius:11px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:7px;margin-left:-1px;background:var(--am);animation:wheel 1.8s var(--ease2) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}80%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* Счётчик: год, вложено, капитал */
+.meter{transition:opacity .6s var(--ease),transform .7s var(--ease);max-width:500px;background:var(--card);border:1px solid var(--line2);border-radius:6px;padding:14px 16px 16px}
+.meter.off{opacity:0;transform:translateY(14px);pointer-events:none}
+.tiles{display:grid;grid-template-columns:.6fr 1fr 1fr;gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line2)}
+.tile{padding:8px 10px}
+.tile + .tile{border-left:1px solid var(--line2)}
+.tile span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.hl b{color:var(--em)}
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps i{flex:1;height:2px;background:var(--line);overflow:hidden;position:relative}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--em);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+/* доля процентов: сплошное — вложено, штриховка — выросло само */
+.split{display:flex;height:9px;overflow:hidden;margin-top:12px;background:var(--track)}
+.split i{display:block;height:100%;transition:width .2s}
+.split .si{background:var(--em)}
+.split .sp{background:none;color:var(--am);background-image:var(--hatch);box-shadow:inset 0 0 0 1px var(--am)}
+.stage .legend{font-size:12px;margin-top:8px}
+.spark{display:block;width:100%;height:58px;margin-top:12px;overflow:visible}
+.spark .sa{fill:url(#spAm)}
+.spark .sv{fill:none;stroke:var(--em);stroke-width:1.4}
+.spark .sc{fill:none;stroke:var(--curve);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spark .sd{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.spark .bl{stroke:var(--line2);stroke-width:1}
+
+/* Сцена с 3D-деревом */
+.scene{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 2vw}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+.scene.ready #gl{opacity:1}
+.scene.nogl::after{content:attr(data-nogl);position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--mut);font-size:14px}
+.scene canvas{cursor:grab}.scene.grab canvas{cursor:grabbing}
+.spin{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line2);border-top-color:var(--em);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .load{position:absolute;left:50%;bottom:28px;margin:0;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:4px;background:var(--card);border:1px solid var(--line2);font-size:12.5px;color:var(--mut);white-space:nowrap;transition:opacity .6s,transform .6s var(--ease);z-index:3}
+.stage .load.done{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.snote{position:absolute;right:max(4vw,16px);bottom:12px;margin:0;max-width:46ch;text-align:right;font-size:12px;color:var(--mut);z-index:3}
+
+/* Этапы роста */
+.tline{position:absolute;z-index:5;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:2px;padding:3px;border-radius:5px;background:var(--card);border:1px solid var(--line2);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.tline::-webkit-scrollbar{display:none}
+.tline button{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 12px;border:0;border-radius:3px;background:none;font-size:13px;font-weight:600;line-height:1.35;color:var(--mut);cursor:pointer;transition:background-color .3s,color .3s}
+.tline button small{font-size:11.5px;font-weight:500;color:var(--mut)}
+.tline button:hover,.tline button.done{color:var(--ink)}
+.tline button.on,.tline button.on small{background:var(--ink);color:var(--bg)}
+
+/* «Ваше дерево»: параметры из расчёта */
+.tparams{position:absolute;z-index:6;max-height:calc(100svh - var(--hh) - 40px);overflow:auto;right:max(3vw,16px);top:18px;width:290px;border-radius:6px;background:var(--card);border:1px solid var(--line2)}
+.tparams summary{position:relative;list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:12px 44px 12px 16px;font-weight:600;font-size:14.5px}
+.tparams summary::-webkit-details-marker{display:none}
+.tparams summary small{font-size:12px;color:var(--em);font-weight:500}
+.tparams summary::after{content:"";position:absolute;right:18px;top:18px;width:7px;height:7px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .3s}
+.tparams[open] summary::after{transform:rotate(-135deg);top:22px}
+.tp-body{padding:0 16px 14px;display:grid;gap:10px}
+.tp{display:grid;gap:2px;font-size:13px;color:var(--mut)}
+.tp > span{display:flex;justify-content:space-between;gap:10px}
+.tp b{color:var(--ink);font-weight:600;font-size:14.5px;white-space:nowrap}
+.tp-map{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:12px}
+.tp-map div{display:flex;justify-content:space-between;gap:10px}
+.tp-map dt{color:var(--mut)}.tp-map dd{margin:0;font-weight:600;text-align:right}
+.tp-reset{justify-self:start;border:0;background:none;padding:4px 0;cursor:pointer;font-size:12.5px;color:var(--em);font-weight:600;text-decoration:underline;text-decoration-color:var(--em-b);text-underline-offset:3px}
+.tp-reset:hover{text-decoration-color:var(--em)}
+
+/* Инструменты сцены */
+.ttools{position:absolute;z-index:4;right:max(3vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.ttools button{box-sizing:border-box;min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;border-radius:4px;background:var(--card);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;transition:border-color .3s}
+.ttools button:hover{border-color:var(--ink)}
+.ttools .ic{width:16px;height:16px}
+.thint{position:absolute;z-index:4;left:max(5vw,20px);bottom:16px;margin:0;font-size:12px;color:var(--mut)}
+@media (max-width:1180px){.tline{bottom:auto;top:10px;left:auto;right:max(3vw,16px);transform:none}.tparams{top:76px}}
+@media (pointer:coarse){.thint{display:none}}
+
+/* ===== Секции ===== */
+.band{position:relative;padding:clamp(72px,10vw,128px) 0 0}
+.band > .wrap{padding-bottom:0}
+.band h2{max-width:22ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.habit{border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent;padding:22px 22px 24px 0}
+.habit + .habit{padding-left:22px;border-left:1px solid var(--line2)}
+.hnum{display:flex;justify-content:space-between;align-items:center;color:var(--am-t);font-family:var(--serif);font-size:30px;line-height:1;font-feature-settings:"lnum"}
+.hnum .ic{width:22px;height:22px;color:var(--em)}
+.habit h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:18px 0 8px}
+.habit p{color:var(--mut);margin:0}
+
+.cmp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rows{display:grid;gap:18px}
+.row-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;margin-bottom:6px}
+.row-h b{white-space:nowrap;font-size:18px;font-weight:600}
+.track{height:12px;background:var(--track);overflow:hidden;display:flex}
+.track i{display:block;height:100%;transition:width 1.2s var(--ease)}
+.track .ti{background:var(--em)}
+.track .tp{background:none;color:var(--am);background-image:var(--hatch);box-shadow:inset 0 0 0 1px var(--am)}
+.loss{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:22px;padding:12px 14px;border-radius:4px;border:1px solid var(--am-b);background:var(--am2);color:var(--ink);font-size:15px}
+.loss b{font-size:24px;font-weight:600;color:var(--am-t);letter-spacing:-.01em}
+.small{font-size:13px;color:var(--mut);margin:12px 0 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:36px}
+.fields{display:grid;gap:8px;align-content:start}
+.fields .field{margin:0}
+.fig{position:relative;height:280px;margin-top:14px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .ax{font:500 11px Onest,system-ui,sans-serif;fill:var(--mut)}
+.fig .gr{stroke:var(--line);stroke-width:1}
+.fig .base{stroke:var(--ink);stroke-width:1}
+
+.faq details{border-bottom:1px solid var(--line2)}
+.faq details:first-of-type{border-top:2px solid var(--ink);margin-top:32px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.005em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--em)}
+.faq summary .pl{flex:none;width:30px;height:30px;border-radius:4px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--em);transition:transform .35s var(--ease)}
+.faq details[open] summary .pl{transform:rotate(45deg)}
+.faq details p{color:var(--mut);margin:0;padding:0 46px 20px 0;max-width:72ch}
+
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(28px,5vw,56px);border-top:2px solid var(--ink)}
+.cta h2{max-width:16ch}
+.cta p{color:var(--mut);margin:12px 0 0;max-width:46ch;font-size:17px}
+.cta .row{margin:24px 0 0}
+.cta svg{width:100%;max-width:280px;justify-self:end;overflow:visible;color:var(--em)}
+.cta .c-ink{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.cta .c-leaf{fill:var(--em)}
+.cta .c-coin{fill:url(#ctAm);stroke:var(--am);stroke-width:1.5}
+.cta .c-orb{fill:none;stroke:var(--line2);stroke-dasharray:2 6}
+.cta .c-gr{stroke:var(--line2)}
+
+#tFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(72px,10vw,128px)}
+
+/* ===== Появление при прокрутке ===== */
+.no-js .rv{opacity:1;transform:none}
+
+/* ===== Адаптив ===== */
+@media (max-width:900px){
+  .story{height:560vh}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .copy{position:static;padding:14px 20px 0;gap:0}
+  .caps{min-height:190px}
+  .cap h1{font-size:clamp(30px,8.4vw,44px)}
+  .cap h2{font-size:clamp(23px,6.4vw,32px)}
+  .cap p{font-size:15px;margin-top:10px}
+  .cap .eb{margin-bottom:10px;font-size:11.5px;max-width:calc(100% - 52px)}
+  .cue{margin-top:14px}
+  .meter{position:absolute;left:16px;right:16px;bottom:46px;z-index:4;padding:10px 12px 12px;max-width:none}
+  .tile{padding:6px 8px}
+  .tile b{font-size:15px}
+  .steps{margin-bottom:8px}
+  .stage .legend{display:none}
+  .split{margin-top:10px}
+  .scene{padding:0}
+  #gl{top:0;bottom:auto;height:calc(100% - 172px)}
+  .stage .load{bottom:auto;top:12px}
+  .spark{height:40px;margin-top:8px}
+  .snote{left:16px;right:16px;bottom:8px;text-align:left;font-size:11px;line-height:1.35;max-width:none}
+  .tline{top:auto;bottom:calc(172px + 52px);left:12px;right:12px;transform:none;max-width:none}
+  .tline button{padding:5px 10px;font-size:12px}
+  .tparams{top:auto;bottom:calc(172px + 106px);right:12px;width:min(300px,calc(100vw - 24px))}
+  .tparams:not([open]){width:auto}
+  .tparams summary small{display:none}
+  .tparams[open]{max-height:calc(100svh - var(--hh) - 290px)}
+  .ttools #tZin,.ttools #tZout,.ttools .tq,.thint{display:none}
+  .ttools{top:8px;right:12px;transform:none}
+  .grid3,.cmp,.calc,.cta{grid-template-columns:minmax(0,1fr)}
+  .habit,.habit + .habit{padding:20px 0;border-left:0}
+  .cta svg{justify-self:start;max-width:200px}
+}
+@media (max-width:420px){.tile span{font-size:11px}.tile b{font-size:14px}.tile{padding:6px 6px}}
+@media (max-height:560px) and (max-width:900px){.caps{min-height:150px}.cap p{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .mouse::after,.spin{animation:none}
+  .w,.cap .eb,.cap p,.track i,.split i,.meter,#gl,.stage .load{transition:none}
+}
+
+/* ===== Режим «Под капотом» (blueprint.js): кнопка в подвале, палитра тепловой карты, линейки и панель. Узлы линеек и панели есть в DOM только пока режим открыт ===== */
+:root{--bp-h0:#2c5d7c;--bp-h1:#3f8f7a;--bp-h2:#d9a441;--bp-h3:#c2412a}
+.bp-btn{border:0;background:none;padding:6px 0;color:var(--mut);font:inherit;font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:.3em;cursor:pointer}
+.bp-btn:hover,.bp-btn[aria-pressed="true"]{color:var(--ink);text-decoration-color:var(--am)}
+
+.bp-rule,.bp-frame{position:fixed;z-index:60;pointer-events:none;color:var(--mut)}
+.bp-rule-x{left:0;right:0;top:0;height:16px;border-bottom:1px solid var(--line2);
+  background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 10px) bottom/100% 4px no-repeat,
+             repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 50px) bottom/100% 8px no-repeat}
+.bp-rule-y{top:0;bottom:0;left:0;width:16px;border-right:1px solid var(--line2);
+  background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 10px) right/4px 100% no-repeat,
+             repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 50px) right/8px 100% no-repeat}
+.bp-rule i{position:absolute;font:500 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;font-style:normal;color:var(--mut)}
+.bp-rule-x i{top:2px;transform:translateX(3px)}
+.bp-rule-y i{left:2px;transform:translateY(3px);writing-mode:vertical-rl}
+.bp-frame{left:0;top:0;border:1px dashed var(--am);opacity:.6}
+.bp-frame-l{position:absolute;left:-1px;top:-18px;padding:1px 5px;background:var(--am);color:var(--bg);font:500 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
+
+.sheet{position:fixed;z-index:61;left:max(24px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:min(380px,calc(100vw - 40px));max-height:min(72vh,640px);overflow:auto;overscroll-behavior:contain;
+  padding:14px 16px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line2);border-top:2px solid var(--ink);border-radius:0 0 4px 4px;box-shadow:0 18px 40px -28px rgba(0,0,0,.6);font-size:13px;line-height:1.45}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.sh-title{margin:0;font-family:var(--serif);font-size:19px;font-weight:600}
+.sh-x{width:32px;height:32px;flex:none;border:1px solid var(--line2);border-radius:3px;background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.sh-x:hover{border-color:var(--ink)}
+.sh-k{margin:12px 0 6px;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.04em}
+.sh-modes{display:flex;flex-wrap:wrap;gap:4px}
+.sh-mode{flex:1 1 auto;min-height:32px;padding:4px 10px;border:1px solid var(--line2);border-radius:3px;background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.sh-mode:hover{border-color:var(--ink)}
+.sh-mode.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sh-status:empty{display:none}
+.sh-status{margin:8px 0 0;color:var(--bad)}
+.sh-legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--mut)}
+.sh-legend[hidden]{display:none}
+.sh-legbar{grid-column:1/-1;height:8px;background:linear-gradient(90deg,var(--bp-h0),var(--bp-h1),var(--bp-h2),var(--bp-h3))}
+.sh-leghi{text-align:right}
+.sh-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.sh-dl dt{color:var(--mut)}
+.sh-dl dd{margin:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sh-formula{margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.sh-now{color:var(--mut)}
+.sh-arch{margin:0;color:var(--mut)}
+@media (max-width:600px){
+  .sheet{left:8px;right:8px;width:auto;bottom:8px;max-height:58vh}
+  .sh-dl{grid-template-columns:1fr}
+  .sh-dl dd{margin-bottom:4px}
+}

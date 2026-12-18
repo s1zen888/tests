@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbe9c3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#132019" media="(prefers-color-scheme: dark)">
+<title>Капитал без суеты — дерево капитала</title>
+<meta name="description" content="Десять лет за одну прокрутку: как 300 000 сум в месяц превращаются в капитал. Сложный процент — наглядно.">
+<link rel="canonical" href="https://s1zen888.github.io/tests/tree.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Дерево капитала — Капитал без суеты">
+<meta property="og:description" content="Десять лет за одну прокрутку: как 300 000 сум в месяц превращаются в капитал.">
+<meta property="og:url" content="https://s1zen888.github.io/tests/tree.html">
+<meta property="og:image" content="https://s1zen888.github.io/tests/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Капитал">
+<link rel="icon" type="image/svg+xml" href="seed.svg">
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="tree.css?v=2">
+<link rel="modulepreload" href="tree3d.js?v=17">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js">
+<script src="tree-init.js?v=15"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7.5V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v9.5a1.5 1.5 0 0 1-1.5 1.5H5a2 2 0 0 1-2-2V6"/><circle cx="16.5" cy="14" r="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.5 3.1v5.6c0 4.6-3.2 8.2-7.5 9.7-4.3-1.5-7.5-5.1-7.5-9.7V5.9z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header id="hdr"><div class="bar">
+  <a class="logo" href="./" data-i18n-aria="a_home">
+    <img src="seed.svg" width="39" height="43" alt="">
+    <span class="logo-t" data-i18n="brand">Капитал без суеты</span>
+  </a>
+  <a class="back" id="backLink" href="index.html#calc"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="back">Вернуться к расчёту</span></a>
+  <div class="languages" id="lang" role="group" data-i18n-aria="a_lang">
+    <button type="button" data-l="ru" lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
+    <button type="button" data-l="uz" lang="uz" aria-label="UZ — Oʻzbekcha" aria-pressed="false">UZ</button>
+    <button type="button" data-l="en" lang="en" aria-label="EN — English" aria-pressed="false">EN</button>
+  </div>
+  <div class="hctl" id="hctl">
+    <button type="button" class="hset" id="hset" aria-expanded="false" aria-controls="hpanel" data-i18n-aria="a_set"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+    <div class="hpanel" id="hpanel" role="group" data-i18n-aria="a_set">
+      <div class="hp-row"><span class="hp-l" data-i18n="a_theme" aria-hidden="true">Тема</span>
+        <div class="seg" id="theme" role="group" data-i18n-aria="a_theme">
+          <span class="seg-th" aria-hidden="true"></span>
+          <button type="button" data-t="auto" aria-pressed="false" data-i18n-aria="a_th_auto"><svg class="ic" aria-hidden="true"><use href="#i-auto"/></svg></button>
+          <button type="button" data-t="light" aria-pressed="false" data-i18n-aria="a_th_light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" data-t="dark" aria-pressed="false" data-i18n-aria="a_th_dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+      </div>
+      <div class="hp-row"><span class="hp-l" data-i18n="a_cur" aria-hidden="true">Валюта</span>
+        <div class="seg" id="cur" role="group" data-i18n-aria="a_cur">
+          <span class="seg-th" aria-hidden="true"></span>
+          <button type="button" data-c="UZS" aria-pressed="true">UZS</button>
+          <button type="button" data-c="USD" aria-pressed="false">USD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="prog-bar" aria-hidden="true"><span id="prog"></span></div></header>
+
+<main id="top">
+<section class="story" id="story" data-i18n-aria="a_story">
+  <div class="stage">
+    <div class="copy">
+      <div class="caps">
+        <div class="cap on" data-from="0" data-to=".075">
+          <div class="eb" data-i18n="heroEb">Сложный процент — наглядно</div>
+          <h1 data-i18n="heroT" data-split>Десять лет за одну прокрутку</h1>
+          <p data-i18n="heroS">Листайте — и смотрите, как 300 000 сум в месяц превращаются в капитал, если не торопиться.</p>
+          <div class="cue"><span class="mouse" aria-hidden="true"></span><span data-i18n="cue">Листайте вниз</span></div>
+        </div>
+        <div class="cap" data-from=".075" data-to=".2"><div class="eb" data-i18n="c1e">01 · Старт</div><h2 data-i18n="c1t" data-split>Всё начинается с одной монеты</h2><p data-i18n="c1s"></p></div>
+        <div class="cap" data-from=".2" data-to=".38"><div class="eb" data-i18n="c2e">02 · Корни</div><h2 data-i18n="c2t" data-split></h2><p data-i18n="c2s"></p></div>
+        <div class="cap" data-from=".38" data-to=".56"><div class="eb" data-i18n="c3e">03 · Ствол</div><h2 data-i18n="c3t" data-split></h2><p data-i18n="c3s"></p></div>
+        <div class="cap" data-from=".56" data-to=".78"><div class="eb" data-i18n="c4e">04 · Крона</div><h2 data-i18n="c4t" data-split></h2><p data-i18n="c4s"></p></div>
+        <div class="cap" data-from=".78" data-to="1.01"><div class="eb" data-i18n="c5e">05 · Плоды</div><h2 data-i18n="c5t" data-split></h2><p data-i18n="c5s"></p></div>
+      </div>
+
+      <div class="meter" id="meter">
+        <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="tiles">
+          <div class="tile"><span data-i18n="mY">Год</span><b id="mY">0,0</b></div>
+          <div class="tile"><span data-i18n="mIn">Вложено</span><b id="mIn">0</b></div>
+          <div class="tile hl"><span data-i18n="mCap">Капитал</span><b id="mCap">0</b></div>
+        </div>
+        <svg class="spark" id="spark" aria-hidden="true"><defs><pattern id="spAm" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--am);stroke-width:1.1"/></pattern></defs><line class="bl" id="spB"/><path class="sa" id="spA"/><path class="sv" id="spI"/><path class="sc" id="spC"/><circle class="sd" id="spD" r="3.5"/></svg>
+        <div class="split" aria-hidden="true"><i class="si" id="sI" style="width:100%"></i><i class="sp" id="sP" style="width:0"></i></div>
+        <div class="legend"><span><i class="lg-em"></i><span data-i18n="lgIn">Ваши взносы</span></span><span><i class="lg-am"></i><span data-i18n="lgPct">Доход от процентов</span></span></div>
+      </div>
+    </div>
+
+    <div class="scene" id="sceneBox" data-orbit data-nogl="3D не поддерживается этим браузером">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="load" id="load" aria-live="polite"><span class="spin" aria-hidden="true"></span><span data-i18n="loading">3D-дерево загружается</span></div>
+    </div>
+    <p class="snote" data-i18n="note"></p>
+    <div class="tline" id="tline" role="group" data-i18n-aria="tlA">
+      <button type="button" data-p=".14"><span data-i18n="tl1">Росток</span><small data-i18n="tl1y">старт</small></button>
+      <button type="button" data-p=".29"><span data-i18n="tl2">Корни</span><small data-i18n="tl2y">1–2 года</small></button>
+      <button type="button" data-p=".45"><span data-i18n="tl3">Ствол</span><small data-i18n="tl3y">3–4 года</small></button>
+      <button type="button" data-p=".57"><span data-i18n="tl4">Ветви</span><small data-i18n="tl4y">5–6 лет</small></button>
+      <button type="button" data-p=".7"><span data-i18n="tl5">Крона</span><small data-i18n="tl5y">7–8 лет</small></button>
+      <button type="button" data-p=".95"><span data-i18n="tl6">Капитал</span><small data-i18n="tl6y">10 лет</small></button>
+    </div>
+    <details class="tparams" id="tparams">
+      <summary><span data-i18n="tpT">Ваше дерево</span><small data-i18n="tpSub">меняется вместе с расчётом</small></summary>
+      <div class="tp-body">
+        <label class="tp"><span><span data-i18n="cS">Стартовая сумма</span><b id="tpSv"></b></span><input type="range" id="tpS" min="0" max="100000000" step="500000"></label>
+        <label class="tp"><span><span data-i18n="cM">Взнос в месяц</span><b id="tpMv"></b></span><input type="range" id="tpM" min="0" max="10000000" step="100000"></label>
+        <label class="tp"><span><span data-i18n="cR">Доходность</span><b id="tpRv"></b></span><input type="range" id="tpR" min="0" max="30" step="0.5"></label>
+        <label class="tp"><span><span data-i18n="cY">Срок</span><b id="tpYv"></b></span><input type="range" id="tpY" min="1" max="40" step="1"></label>
+        <dl class="tp-map">
+          <div><dt data-i18n="mp1">Толщина ствола</dt><dd data-i18n="mp1v">стартовая сумма</dd></div>
+          <div><dt data-i18n="mp2">Густота листвы</dt><dd data-i18n="mp2v">взнос в месяц</dd></div>
+          <div><dt data-i18n="mp3">Размер кроны</dt><dd data-i18n="mp3v">итоговый капитал</dd></div>
+          <div><dt data-i18n="mp4">Плоды-монеты</dt><dd data-i18n="mp4v">доля процентов в итоге</dd></div>
+          <div><dt data-i18n="mp5">Свечение</dt><dd data-i18n="mp5v">ставка</dd></div>
+        </dl>
+        <button type="button" class="tp-reset" id="tpReset">Вернуть пример</button>
+      </div>
+    </details>
+    <div class="ttools" role="group" data-i18n-aria="ttA">
+      <button type="button" id="tZin" data-i18n-aria="tZin">+</button>
+      <button type="button" id="tZout" data-i18n-aria="tZout">−</button>
+      <button type="button" id="tRst" data-i18n-aria="tRst"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button>
+      <button type="button" id="tQ" class="tq"></button>
+    </div>
+    <p class="thint" data-i18n="thint">Тяните, чтобы вращать · Ctrl + колесо — приблизить</p>
+  </div>
+</section>
+
+<section class="band" id="habits">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="hbEb">Как вырастить своё</div>
+    <h2 class="rv" data-i18n="hbT"></h2>
+    <p class="lead rv" data-i18n="hbS"></p>
+    <div class="grid3">
+      <article class="habit rv"><div class="hnum">01<svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></div><h3 data-i18n="h1t"></h3><p data-i18n="h1s"></p></article>
+      <article class="habit rv" style="--d:80ms"><div class="hnum">02<svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><h3 data-i18n="h2t"></h3><p data-i18n="h2s"></p></article>
+      <article class="habit rv" style="--d:160ms"><div class="hnum">03<svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></div><h3 data-i18n="h3t"></h3><p data-i18n="h3s"></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="wait">
+  <div class="wrap cmp">
+    <div>
+      <div class="eyebrow rv" data-i18n="cmEb">Цена ожидания</div>
+      <h2 class="rv" data-i18n="cmT"></h2>
+      <p class="lead rv" data-i18n="cmS"></p>
+    </div>
+    <div class="card rv" id="cmpCard">
+      <div class="rows" id="cmpRows"></div>
+      <div class="legend"><span><i class="lg-em"></i><span data-i18n="lgIn">Ваши взносы</span></span><span><i class="lg-am"></i><span data-i18n="lgPct">Доход от процентов</span></span></div>
+      <div class="loss"><span data-i18n="cmLoss">Отложить старт на 3 года стоит</span><b id="lossV">—</b></div>
+      <p class="small" id="cmNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calc">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="clEb">Калькулятор</div>
+    <h2 class="rv" data-i18n="clT"></h2>
+    <p class="lead rv" data-i18n="clS"></p>
+    <div class="calc">
+      <form class="card fields rv" id="cf" novalidate>
+        <div class="field"><div class="f-top"><label for="nS" data-i18n="fS"></label><span class="num"><input class="num-in" id="nS" inputmode="decimal" autocomplete="off" value="0"><span class="unit" data-unit></span></span></div><input type="range" id="rS" min="0" max="100000000" step="500000" value="0" data-i18n-aria="fS"></div>
+        <div class="field"><div class="f-top"><label for="nM" data-i18n="fM"></label><span class="num"><input class="num-in" id="nM" inputmode="decimal" autocomplete="off" value="300 000"><span class="unit" data-unit></span></span></div><input type="range" id="rM" min="0" max="10000000" step="100000" value="300000" data-i18n-aria="fM"></div>
+        <div class="field"><div class="f-top"><label for="nY" data-i18n="fY"></label><span class="num"><input class="num-in sm" id="nY" inputmode="numeric" autocomplete="off" value="10"><span class="unit" data-i18n="yrs">лет</span></span></div><input type="range" id="rY" min="1" max="40" step="1" value="10" data-i18n-aria="fY"></div>
+        <div class="field"><div class="f-top"><label for="nR" data-i18n="fR"></label><span class="num"><input class="num-in sm" id="nR" inputmode="decimal" autocomplete="off" value="10"><span class="unit">%</span></span></div><input type="range" id="rR" min="0" max="30" step=".5" value="10" data-i18n-aria="fR"></div>
+      </form>
+      <div class="card rv" style="--d:80ms">
+        <div class="out lead1" aria-live="polite">
+          <div class="hl"><span data-i18n="rTot">Итого</span><strong id="oT">—</strong></div>
+          <div><span data-i18n="rIn">Ваши вложения</span><strong id="oI">—</strong></div>
+          <div><span data-i18n="rPct">Доход от процентов</span><strong id="oP">—</strong></div>
+        </div>
+        <div class="fig" id="fig"><svg id="cs" role="img" data-i18n-aria="a_chart"></svg></div>
+        <div class="legend"><span><i class="lg-em"></i><span data-i18n="lgIn">Ваши взносы</span></span><span><i class="lg-am"></i><span data-i18n="lgPct">Доход от процентов</span></span></div>
+        <p class="small" data-i18n="clNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div class="eyebrow rv" data-i18n="fqEb">Вопросы</div>
+    <h2 class="rv" data-i18n="fqT"></h2>
+    <div class="rv">
+      <details><summary><span data-i18n="q1"></span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p id="a1"></p></details>
+      <details><summary><span data-i18n="q2"></span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p data-i18n="a2"></p></details>
+      <details><summary><span data-i18n="q3"></span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p data-i18n="a3"></p></details>
+      <details><summary><span data-i18n="q4"></span><span class="pl" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p data-i18n="a4"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="cta card rv">
+      <div>
+        <h2 data-i18n="ctT"></h2>
+        <p data-i18n="ctS"></p>
+        <div class="row">
+          <a class="btn" id="ctaCalc" href="index.html#calc"><span data-i18n="back">Вернуться к расчёту</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="./"><span data-i18n="ctB"></span></a>
+        </div>
+      </div>
+      <svg viewBox="0 0 300 220" aria-hidden="true">
+        <defs><pattern id="ctAm" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--am);stroke-width:1.1"/></pattern></defs>
+        <circle class="c-orb" cx="150" cy="110" r="78"/>
+        <path class="c-ink" d="M150 200V120M150 150C128 140 112 122 110 98M150 135C170 126 186 108 190 86M150 120C150 100 158 84 170 72"/>
+        <g class="c-leaf"><path d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z" transform="translate(110 98) rotate(-120) scale(1.4)"/><path d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z" transform="translate(190 86) rotate(-60) scale(1.4)"/><path d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z" transform="translate(170 72) rotate(-75) scale(1.3)"/><path d="M0 0C5-6.5 13-7.5 20 0C13 7.5 5 6.5 0 0Z" transform="translate(132 128) rotate(-150) scale(1.1)"/></g>
+        <circle class="c-coin" cx="150" cy="200" r="13"/>
+        <line class="c-gr" x1="40" y1="200" x2="260" y2="200"/>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="tFoot"><p data-i18n="copy">© Капитал без суеты</p><p data-i18n="foot"></p><button type="button" class="bp-btn" id="bpBtn" aria-pressed="false" aria-keyshortcuts="Shift+G" data-i18n="bp_btn">Blueprint / Под капотом</button></footer>
+
+<script src="finance.js?v=14"></script>
+<script src="tree.js?v=16"></script>
+<script type="module" src="tree3d.js?v=17"></script>
+</body>
+</html>
