@@ -4,7 +4,8 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  { ignores: ["vendor/**", "dist/**", "node_modules/**", ".lighthouse/**"] },
+  // assets/ — минифицированная сборка другой версии сайта в репозитории tests, не исходники
+  { ignores: ["vendor/**", "dist/**", "assets/**", "node_modules/**", ".lighthouse/**"] },
   js.configs.recommended,
   {
     rules: {
