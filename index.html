@@ -24,8 +24,8 @@
 <meta property="og:image:alt" content="Гравюрное дерево из монет и график сложного процента">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var s=JSON.parse(localStorage.getItem('kbs3')||'{}'),t=s.theme,d=document.documentElement;if(t==='light'||t==='dark')d.dataset.theme=t;if(['ru','en','uz'].indexOf(s.lang)>=0)d.lang=s.lang;if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.querySelector('meta[name=theme-color]').content='#0F1D18'}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/index-BobtwH5e.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xX-y-aiZ.css">
+  <script type="module" crossorigin src="./assets/index-BuHu6jHV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BoH7aH1g.css">
 </head>
 <body>
 <!-- decorative engraving vignettes for the section heads (strokes follow the theme through currentColor / var()) -->
@@ -38,6 +38,7 @@
   <nav id="nav" data-t-aria="a_nav">
     <a href="#calc" data-t="nav_calc">Калькуляторы</a><a href="#learn" data-t="nav_learn">Уроки</a><a href="#quiz" data-t="nav_quiz">Квиз</a><a href="#gloss" data-t="nav_gloss">Глоссарий</a><a href="#team" data-t="nav_team">Создатели</a><a href="#reviews" data-t="nav_reviews">Отзывы</a>
   </nav>
+  <button id="sndBtn" class="snd" type="button" aria-pressed="false" data-t-aria="snd_a" aria-label="Звуки интерфейса" aria-describedby="sndTip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="spk" d="M3.5 9.5h3.8L12 5.2v13.6l-4.7-4.3H3.5z"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.4 6.8a7.4 7.4 0 010 10.4"/><path class="off" d="M15.5 9.5l5 5m0-5l-5 5"/></svg><span class="snd-tip" id="sndTip">Звук: выключен</span></button>
   <button id="setBtn" class="link" type="button" aria-expanded="false" aria-controls="setPanel"><span data-t="set">Настройки</span></button>
   <button id="menuBtn" class="link" type="button" aria-expanded="false" aria-controls="nav"><span data-t="menu">Меню</span></button>
   <div id="setPanel" role="group" aria-labelledby="setTtl" hidden>
@@ -47,6 +48,7 @@
     <fieldset><legend data-t="set_cur">Валюта</legend><div class="seg" id="cur"><button data-c="UZS" data-t="unit_sum">сум</button><button data-c="USD">$</button></div>
       <label class="rate"><span data-t="set_rate">Курс</span><input id="rate" inputmode="numeric" autocomplete="off"></label><span class="fine rate-hint" id="rateHint" data-t="rate_hint"></span></fieldset>
     <fieldset class="gfx"><legend data-t="gfx_legend">Графика</legend><label class="tgl"><input type="checkbox" id="lowgfx" aria-describedby="gfxHint"><span data-t="gfx_low">Упрощённая графика (без 3D)</span></label><span class="fine" id="gfxHint" data-t="gfx_hint"></span></fieldset>
+    <fieldset class="gfx snd-set"><legend data-t="snd_legend">Звук</legend><label class="tgl"><input type="checkbox" id="sndChk" aria-describedby="sndHint"><span data-t="snd_set">Тихие звуки интерфейса</span></label><span class="fine" id="sndHint" data-t="snd_hint"></span></fieldset>
     <button id="showBtn" class="btn ghost" data-t="show">Режим показа</button>
     <button id="instBtn" class="btn ghost" data-t="install" hidden>Установить приложение</button>
   </div>
@@ -68,7 +70,8 @@
     <div class="hud-bar">
       <nav class="steps" id="steps" data-t-aria="story_nav" aria-label="Шаги истории"><ol><li><a href="#b1">1</a></li><li><a href="#b2">2</a></li><li><a href="#b3">3</a></li><li><a href="#b4">4</a></li><li><a href="#b5">5</a></li></ol></nav>
       <div class="hud" id="hud" aria-hidden="true">
-        <span class="hud-y"><span data-t="hud_y">Год</span> <b id="hudY">0</b> <span id="hudOf"></span></span>
+        <span class="hud-g" data-t="eng_orb">Потяните дерево, чтобы повернуть · ← →</span>
+        <span class="hud-y"><span data-t="hud_y">Год</span> <b id="hudY">0</b> <span id="hudOf"></span> <span class="hud-x" id="hudX" hidden></span></span>
         <span class="hud-c" id="hudC">0</span>
         <span class="hud-i"><span data-t="hud_in">вложено</span> <span id="hudI">0</span></span>
       </div>
@@ -91,17 +94,25 @@
       </div>
       <div class="out">
         <figure class="chart" id="chart">
+          <div class="rf-ctl">
+            <fieldset class="opt rf-stress"><legend data-t="rf_whatif">А что если…?</legend><div class="opt-seg"><label><input type="radio" name="stress" value="base"><span data-t="rf_base">Обычный расчёт</span></label><label><input type="radio" name="stress" value="crisis"><span data-t="rf_crisis">Кризис −30 %</span></label></div></fieldset>
+            <label class="rf-tg"><input type="checkbox" id="duelTg" aria-controls="duelSet"><span data-t="rf_duel">Сравнить две стратегии</span></label>
+          </div>
+          <p class="rf-hint" id="stressHint"></p>
+          <fieldset class="opt rf-presets" id="duelSet" hidden><legend class="c-sr" data-t="rf_duel_pick">Какие стратегии сравнить</legend><div class="opt-seg rf-seg" id="duelSeg"></div></fieldset>
           <p class="readout" id="chRead" aria-live="polite"></p>
-          <div class="slot" id="slot" tabindex="0" role="group" data-t-aria="ch_aria"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" aria-hidden="true" hidden></div></div>
-          <figcaption><span class="lg"><span class="k own"></span><span data-s="lgIn"></span></span> <span class="lg"><span class="k int"></span><span data-s="lgPct"></span></span> <span class="lg" id="lgReal" hidden><span class="k real"></span><span data-t="lg_real"></span></span></figcaption>
+          <div class="slot" id="slot" tabindex="0" role="group" data-t-aria="ch_aria"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" aria-hidden="true" hidden></div><div class="rf-scrub" id="scrub" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" data-t-aria="rf_scrub" hidden><span class="rf-grip" aria-hidden="true"></span></div></div>
+          <div class="rf-card" id="duelCard" hidden></div>
+          <figcaption><span class="lg" id="lgA" hidden><span class="k l-a"></span><span id="lgAt"></span></span> <span class="lg" id="lgB" hidden><span class="k l-b"></span><span id="lgBt"></span></span> <span class="lg"><span class="k own"></span><span data-s="lgIn"></span></span> <span class="lg"><span class="k int"></span><span data-s="lgPct"></span></span> <span class="lg" id="lgReal" hidden><span class="k real"></span><span data-t="lg_real"></span></span> <span class="lg" id="lgPause" hidden><span class="k pause"></span><span data-t="rf_lg_pause"></span></span> <span class="lg" id="lgLoss" hidden><span class="k loss"></span><span data-t="rf_lg_loss"></span></span></figcaption>
         </figure>
         <div class="c-blank">
         <p class="note warn" id="oWarn" hidden></p>
         <dl class="sum">
-          <div class="big"><dt id="oTk"></dt><dd id="oT" class="num red"></dd></div>
+          <div class="big"><dt id="oTk"></dt><dd id="oT" class="num red"></dd><dd class="rf-free" id="oFree" hidden></dd></div>
           <div><dt data-t="c1_out_o"></dt><dd id="oO" class="num"></dd></div>
           <div><dt data-t="c1_out_i"></dt><dd id="oI" class="num"></dd></div>
         </dl>
+        <p class="rf-ins" id="oCross" hidden></p>
         <p class="fine" id="oEff"></p>
         <p class="note" id="oReal" hidden></p>
         <details class="yt" id="yt"><summary data-t="yt_title">Таблица по годам</summary><div class="yt-body" id="ytBody" tabindex="0" role="region" data-t-aria="yt_title"></div></details>
@@ -165,7 +176,7 @@
         <details class="yt" id="lTab"><summary data-t="x2_tab">График платежей по месяцам</summary><div class="c2-pager" id="lPager"></div><div class="yt-body" id="lTabBody" tabindex="0" role="region" data-t-aria="x2_tab"></div></details>
       </div>
     </div>
-    <p class="acts"><button class="btn" id="planBtn" data-t="plan_btn">Мой финансовый план</button><button class="link" id="shareBtn" data-t="share">Поделиться расчётом</button></p>
+    <p class="acts"><button class="btn" id="planBtn" data-t="plan_btn">Мой финансовый план</button><button class="btn ghost" id="mintBtn" type="button" data-t="mint_btn">Отчеканить банкноту</button><button class="link" id="shareBtn" data-t="share">Поделиться расчётом</button></p>
   </section>
 
   <section id="learn" class="sec band">
@@ -259,6 +270,7 @@
       <p class="ft-h" data-t="tech_contact_label">Связаться</p>
       <p><a href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer"><span data-t="foot_tg">Telegram</span> @ss1zenxxx</a></p>
       <p class="fine" data-t="footer"></p>
+      <p class="ft-bp"><button id="bpBtn" class="bp-go" type="button" aria-expanded="false" aria-keyshortcuts="Shift+G"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 2.5h15v15h-15zM2.5 7.5h15M7.5 2.5v15"/><path class="g" d="M10 10h5v5h-5z"/></svg><span data-t="bp_btn">Blueprint · Под капотом</span><kbd>Shift+G</kbd></button></p>
       <p class="ft-top"><a class="link" href="#home" data-t="foot_top">Наверх</a></p>
     </div>
   </div>
