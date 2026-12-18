@@ -5,39 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Капитал Без Суеты — финансовая грамотность для молодых</title>
 <meta name="description" content="Калькуляторы накоплений, бюджета, целей и кредитов, короткие уроки, квиз и глоссарий. Сложный процент — наглядно, на гравюрном 3D-дереве.">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E3E7DE">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- the site address below is filled in from the SITE_URL env variable (see vite.config.ts) -->
+<link rel="canonical" href="https://s1zen888.github.io/tests/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Капитал Без Суеты">
+<meta property="og:site_name" content="Капитал Без Суеты">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Капитал Без Суеты — финансовая грамотность для молодых">
 <meta property="og:description" content="Сложный процент — наглядно: дерево растёт из вашего расчёта и превращается в график.">
-<meta property="og:url" content="https://s1zen888.github.io/Economy-Project/">
-<meta property="og:image" content="https://s1zen888.github.io/Economy-Project/og.png">
+<meta property="og:url" content="https://s1zen888.github.io/tests/">
+<meta property="og:image" content="https://s1zen888.github.io/tests/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Гравюрное дерево из монет и график сложного процента">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://s1zen888.github.io/Economy-Project/">
-<script>try{var t=JSON.parse(localStorage.getItem('kbs3')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;document.documentElement.lang=JSON.parse(localStorage.getItem('kbs3')||'{}').lang||'ru'}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/index-Cbj101Bj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BBKw27sY.css">
+<script>try{var s=JSON.parse(localStorage.getItem('kbs3')||'{}'),t=s.theme,d=document.documentElement;if(t==='light'||t==='dark')d.dataset.theme=t;if(['ru','en','uz'].indexOf(s.lang)>=0)d.lang=s.lang;if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.querySelector('meta[name=theme-color]').content='#0F1D18'}catch(e){}</script>
+  <script type="module" crossorigin src="./assets/index-PQCfz5DB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CMIjdgiW.css">
 </head>
 <body>
 <a class="skip" href="#calc" data-t="a_skip">Перейти к содержанию</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <header id="hdr">
-  <a class="brand" href="#home" data-t-aria="a_home"><svg class="rosette" viewBox="-50 -50 100 100" aria-hidden="true"><path id="ros"/></svg><span data-t="brand">Капитал Без Суеты</span></a>
+  <a class="brand" href="#home"><svg class="rosette" viewBox="-50 -50 100 100" aria-hidden="true"><path id="ros"/></svg><span data-t="brand">Капитал Без Суеты</span></a>
   <nav id="nav" data-t-aria="a_nav">
     <a href="#calc" data-t="nav_calc">Калькуляторы</a><a href="#learn" data-t="nav_learn">Уроки</a><a href="#quiz" data-t="nav_quiz">Квиз</a><a href="#gloss" data-t="nav_gloss">Глоссарий</a><a href="#team" data-t="nav_team">Создатели</a><a href="#reviews" data-t="nav_reviews">Отзывы</a>
   </nav>
-  <button id="setBtn" class="link" aria-expanded="false" aria-controls="setPanel"><span data-t="set">Настройки</span></button>
-  <button id="menuBtn" class="link" aria-expanded="false" aria-controls="nav"><span data-t="menu">Меню</span></button>
-  <div id="setPanel" hidden>
-    <fieldset><legend data-t="set_lang">Язык</legend><div class="seg" id="lang"><button data-l="ru">Рус</button><button data-l="en">Eng</button><button data-l="uz">O‘zb</button></div></fieldset>
+  <button id="setBtn" class="link" type="button" aria-expanded="false" aria-controls="setPanel"><span data-t="set">Настройки</span></button>
+  <button id="menuBtn" class="link" type="button" aria-expanded="false" aria-controls="nav"><span data-t="menu">Меню</span></button>
+  <div id="setPanel" role="group" aria-labelledby="setTtl" hidden>
+    <div class="set-h"><span id="setTtl" data-t="set">Настройки</span><button id="setX" class="set-x" type="button" data-t-aria="close" aria-label="Закрыть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+    <fieldset><legend data-t="set_lang">Язык</legend><div class="seg" id="lang"><button type="button" data-l="ru" lang="ru" aria-label="Русский">Рус</button><button type="button" data-l="en" lang="en" aria-label="English">Eng</button><button type="button" data-l="uz" lang="uz" aria-label="O‘zbekcha">O‘zb</button></div></fieldset>
     <fieldset><legend data-t="set_theme">Оформление</legend><div class="seg" id="theme"><button data-th="auto" data-t="th_auto"></button><button data-th="light" data-t="th_light"></button><button data-th="dark" data-t="th_dark"></button></div></fieldset>
     <fieldset><legend data-t="set_cur">Валюта</legend><div class="seg" id="cur"><button data-c="UZS" data-t="unit_sum">сум</button><button data-c="USD">$</button></div>
-      <label class="rate"><span data-t="set_rate">Курс</span><input id="rate" inputmode="numeric" autocomplete="off"></label></fieldset>
+      <label class="rate"><span data-t="set_rate">Курс</span><input id="rate" inputmode="numeric" autocomplete="off"></label><span class="fine rate-hint" id="rateHint" data-t="rate_hint"></span></fieldset>
+    <fieldset class="gfx"><legend data-t="gfx_legend">Графика</legend><label class="tgl"><input type="checkbox" id="lowgfx" aria-describedby="gfxHint"><span data-t="gfx_low">Упрощённая графика (без 3D)</span></label><span class="fine" id="gfxHint" data-t="gfx_hint"></span></fieldset>
     <button id="showBtn" class="btn ghost" data-t="show">Режим показа</button>
     <button id="instBtn" class="btn ghost" data-t="install" hidden>Установить приложение</button>
   </div>
@@ -47,18 +54,21 @@
   <section id="home" class="story">
     <div class="beat hero" data-beat="0">
       <h1 id="h1"><span data-t="h1a">Капитал</span><em data-t="h1b">без суеты</em></h1>
-      <p class="lead" id="heroLead"></p>
-      <p class="acts"><a class="btn" href="#calc" data-t="go_calc">Посчитать свой план</a><a class="link" href="#b1" data-t="go_story">Смотреть, как растёт</a></p>
+      <p class="lead" id="heroLead">Откладывайте 1 млн сум в месяц и листайте вниз. За 10 лет при 14% годовых дерево вырастет из одной монеты. Цифры берутся из вашего расчёта.</p>
+      <p class="acts"><a class="btn" href="#calc" data-t="go_skip">Пропустить к калькуляторам</a><a class="link" href="#b1" data-t="go_story">Смотреть, как растёт</a></p>
     </div>
-    <div class="beat" id="b1" data-beat="1"><h2 data-s="c1t"></h2><p id="b1s"></p></div>
-    <div class="beat" data-beat="2"><h2 data-s="c2t"></h2><p data-s="c2s"></p></div>
-    <div class="beat" data-beat="3"><h2 data-s="c3t"></h2><p data-s="c3s"></p></div>
-    <div class="beat" data-beat="4"><h2 id="b5t"></h2><p id="b5s"></p></div>
-    <div class="beat" data-beat="5"><h2 data-t="m_t"></h2><p data-t="m_s"></p><p class="legend"><i class="k own"></i><span data-s="lgIn"></span><i class="k int"></i><span data-s="lgPct"></span></p></div>
-    <div class="hud" id="hud" aria-hidden="true">
-      <span class="hud-y"><span data-t="hud_y">Год</span> <b id="hudY">0</b> <span id="hudOf"></span></span>
-      <span class="hud-c" id="hudC">0</span>
-      <span class="hud-i"><span data-t="hud_in">вложено</span> <span id="hudI">0</span></span>
+    <div class="beat" id="b1" data-beat="1"><div class="bt"><h2 data-s="c1t"></h2><p id="b1s"></p></div></div>
+    <div class="beat" id="b2" data-beat="2"><div class="bt"><h2 data-s="c2t"></h2><p data-s="c2s"></p></div></div>
+    <div class="beat" id="b3" data-beat="3"><div class="bt"><h2 data-s="c3t"></h2><p data-s="c3s"></p></div></div>
+    <div class="beat" id="b4" data-beat="4"><div class="bt"><h2 id="b5t"></h2><p id="b5s"></p></div></div>
+    <div class="beat" id="b5" data-beat="5"><div class="bt"><h2 data-t="m_t"></h2><p data-t="m_s"></p><p class="legend"><i class="k own"></i><span data-s="lgIn"></span><i class="k int"></i><span data-s="lgPct"></span></p></div></div>
+    <div class="hud-bar">
+      <nav class="steps" id="steps" data-t-aria="story_nav" aria-label="Шаги истории"><ol><li><a href="#b1">1</a></li><li><a href="#b2">2</a></li><li><a href="#b3">3</a></li><li><a href="#b4">4</a></li><li><a href="#b5">5</a></li></ol></nav>
+      <div class="hud" id="hud" aria-hidden="true">
+        <span class="hud-y"><span data-t="hud_y">Год</span> <b id="hudY">0</b> <span id="hudOf"></span></span>
+        <span class="hud-c" id="hudC">0</span>
+        <span class="hud-i"><span data-t="hud_in">вложено</span> <span id="hudI">0</span></span>
+      </div>
     </div>
     <svg class="fallback" id="fb" viewBox="-3 -0.2 6 3.4" preserveAspectRatio="xMidYMax meet" aria-hidden="true" hidden></svg>
   </section>
@@ -72,38 +82,77 @@
       <button role="tab" id="t-loan" aria-controls="p-loan" data-t="tab_loan">Кредит</button>
     </div>
     <div class="panel" role="tabpanel" id="p-comp" aria-labelledby="t-comp">
-      <div class="fields" data-f="s m y r inf"></div>
+      <div class="fields" data-f="s m y r inf cp tm"></div>
       <div class="out">
         <figure class="chart" id="chart">
-          <div class="slot" id="slot"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" hidden></div></div>
-          <figcaption><span class="k own"></span><span data-s="lgIn"></span> <span class="k int"></span><span data-s="lgPct"></span></figcaption>
+          <p class="readout" id="chRead" aria-live="polite"></p>
+          <div class="slot" id="slot" tabindex="0" role="group" data-t-aria="ch_aria"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" aria-hidden="true" hidden></div></div>
+          <figcaption><span class="lg"><span class="k own"></span><span data-s="lgIn"></span></span> <span class="lg"><span class="k int"></span><span data-s="lgPct"></span></span> <span class="lg" id="lgReal" hidden><span class="k real"></span><span data-t="lg_real"></span></span></figcaption>
         </figure>
+        <p class="note warn" id="oWarn" hidden></p>
         <dl class="sum">
           <div class="big"><dt id="oTk"></dt><dd id="oT" class="num red"></dd></div>
           <div><dt data-t="c1_out_o"></dt><dd id="oO" class="num"></dd></div>
           <div><dt data-t="c1_out_i"></dt><dd id="oI" class="num"></dd></div>
         </dl>
+        <p class="fine" id="oEff"></p>
         <p class="note" id="oReal" hidden></p>
+        <details class="yt" id="yt"><summary data-t="yt_title">Таблица по годам</summary><div class="yt-body" id="ytBody" tabindex="0" role="region" data-t-aria="yt_title"></div></details>
         <h3 data-t="st_cmp">Сравните сценарии</h3>
         <table class="scn" id="scn"></table>
+        <p class="note" id="scnMsg" hidden></p>
         <p class="fine" data-t="c1_disc"></p>
       </div>
     </div>
     <div class="panel" role="tabpanel" id="p-bud" aria-labelledby="t-bud" hidden>
-      <div class="fields" data-f="inc ess pct"></div>
+      <div class="fcol">
+        <div class="fields" data-f="inc ess"></div>
+        <details class="c2-more" id="bParts"><summary data-t="x2_parts">Разбить обязательные траты по статьям</summary><div class="fields" data-f="eH eF eT eO"></div></details>
+        <div class="fields" data-f="bm pct bA"></div>
+      </div>
       <div class="out">
-        <div class="bar3" id="bBar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <figure class="b-fig"><figcaption class="c-sr" data-t="x2_bcap">Как делится доход</figcaption>
+          <div class="b-pct" id="bPct" aria-hidden="true"></div>
+          <div class="bar3" id="bBar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul class="b-leg" id="bLeg"></ul>
+        </figure>
         <dl class="sum" id="bSum"></dl>
         <p class="note" id="bNote"></p>
       </div>
     </div>
     <div class="panel" role="tabpanel" id="p-goal" aria-labelledby="t-goal" hidden>
-      <div class="fields" data-f="gT gN gS gR"></div>
-      <div class="out"><p class="hint" data-t="goal_hint"></p><dl class="sum" id="gSum"></dl><p class="note" id="gNote"></p></div>
+      <div class="fcol">
+        <div class="fields" data-f="gT gN gS gR gI gF"></div>
+        <div class="inc2" data-inc="g" data-share="inc"></div>
+      </div>
+      <div class="out">
+        <p class="hint" data-t="goal_hint"></p>
+        <dl class="sum" id="gSum"></dl>
+        <p class="note" id="gNote"></p>
+        <figure class="c2-fig" id="gFig"><svg id="gSvg" class="c2-svg" role="img" aria-labelledby="gSvgT gSvgD"></svg>
+          <figcaption><span class="lg"><span class="k"></span><span data-t="x2_lg_own"></span></span><span class="lg"><span class="k int"></span><span data-t="x2_lg_int"></span></span><span class="lg"><span class="k dash"></span><span data-t="x2_lg_goal"></span></span></figcaption>
+        </figure>
+      </div>
     </div>
     <div class="panel" role="tabpanel" id="p-loan" aria-labelledby="t-loan" hidden>
-      <div class="fields" data-f="lS lR lN"></div>
-      <div class="out"><p class="hint" data-t="loan_hint"></p><dl class="sum" id="lSum"></dl><p class="note" id="lNote"></p></div>
+      <div class="fcol">
+        <div class="fields" data-f="lS lR lN lT"></div>
+        <p class="f-hint" data-t="x2_lT_h"></p>
+        <details class="c2-more" id="lFees" data-keep><summary><span data-t="x2_fees">Комиссии и страховка</span><span class="c2-st" id="lFeesS"></span></summary><div class="fields" data-f="lF lM"></div></details>
+        <details class="c2-more" id="lEx" data-keep><summary><span data-t="x2_early">Досрочное погашение</span><span class="c2-st" id="lExS"></span></summary><div class="fields" data-f="lX"></div></details>
+        <div class="inc2" data-inc="l" data-share="inc"></div>
+      </div>
+      <div class="out">
+        <p class="hint" data-t="loan_hint"></p>
+        <dl class="sum" id="lSum"></dl>
+        <p class="note" id="lNote"></p>
+        <p class="note" id="lPsk"></p>
+        <p class="note" id="lEarly"></p>
+        <figure class="c2-fig" id="lFig"><svg id="lSvg" class="c2-svg" role="img" aria-labelledby="lSvgT lSvgD"></svg>
+          <figcaption><span class="lg"><span class="k"></span><span data-t="x2_lg_p"></span></span><span class="lg"><span class="k int"></span><span data-t="x2_lg_i"></span></span></figcaption>
+        </figure>
+        <details class="yt" id="lTab"><summary data-t="x2_tab">График платежей по месяцам</summary><div class="c2-pager" id="lPager"></div><div class="yt-body" id="lTabBody" tabindex="0" role="region" data-t-aria="x2_tab"></div></details>
+      </div>
     </div>
     <p class="acts"><button class="btn" id="planBtn" data-t="plan_btn">Мой финансовый план</button><button class="link" id="shareBtn" data-t="share">Поделиться расчётом</button></p>
   </section>
@@ -112,12 +161,12 @@
     <header class="sh"><h2 data-t="learn_title">Восемь коротких уроков</h2><p data-t="learn_lead"></p></header>
     <div class="start" id="start">
       <h3 data-t="st_title">С чего начать?</h3>
-      <div class="q"><span data-t="st_q1"></span><div class="chips" id="stS"></div></div>
-      <div class="q"><span data-t="st_q2"></span><div class="chips" id="stG"></div></div>
+      <div class="q"><span data-t="st_q1" id="stQ1"></span><div class="chips" id="stS" role="radiogroup" aria-labelledby="stQ1"></div></div>
+      <div class="q"><span data-t="st_q2" id="stQ2"></span><div class="chips" id="stG" role="radiogroup" aria-labelledby="stQ2"></div></div>
       <div id="stRes" aria-live="polite"></div>
     </div>
-    <div class="deck-wrap"><ol class="deck" id="deck"></ol>
-      <p class="deck-nav"><span id="lProg"></span><button class="link" id="dPrev" data-t="prev">Назад</button><button class="link" id="dNext" data-t="next">Вперёд</button></p></div>
+    <div class="deck-wrap"><ol class="deck" id="deck" data-t-aria="l_deck"></ol>
+      <div class="deck-nav"><span id="lProg"></span><div class="dots" id="dDots" role="group" data-t-aria="l_dots"></div><button type="button" class="link" id="dPrev" data-t="prev">Назад</button><button type="button" class="link" id="dNext" data-t="next">Вперёд</button></div></div>
     <div class="ach"><h3><span data-t="ach_title">Достижения</span> <span id="achCount"></span></h3><ul id="achRow"></ul></div>
   </section>
 
@@ -128,8 +177,10 @@
 
   <section id="gloss" class="sec">
     <header class="sh"><h2 data-t="gloss_title">Термины простыми словами</h2><p data-t="gloss_lead"></p></header>
-    <div class="gl-tools"><input id="glQ" type="search" autocomplete="off" data-t-ph="gloss_ph"><div class="chips" id="glCats"></div><span id="glCount" aria-live="polite"></span></div>
+    <div class="gl-tools"><input id="glQ" type="search" autocomplete="off" data-t-ph="gloss_ph" data-t-aria="gl_search"><div class="chips" id="glCats" role="radiogroup" data-t-aria="a_glcat"></div>
+      <label class="gl-sort"><span data-t="gl_sort">Порядок</span><select id="glSort"></select></label><span id="glCount" aria-live="polite"></span><button type="button" class="link" id="glReset" data-t="gl_reset" hidden>Снять выделение</button></div>
     <dl class="gl" id="glList"></dl>
+    <div class="gl-back" id="glBack" role="region" data-t-aria="l_back_r" hidden><button type="button" class="btn" id="glBackGo"></button><button type="button" class="link" id="glBackX" data-t-aria="l_back_x">&times;</button></div>
   </section>
 
   <section id="team" class="sec">
@@ -142,14 +193,29 @@
     <header class="sh"><h2 data-t="rv_title">Оцените платформу</h2><p data-t="rv_lead"></p></header>
     <div class="rv">
       <form id="rvForm" novalidate>
-        <fieldset class="stars" id="rvStars"><legend data-t="rv_rate">Ваша оценка</legend></fieldset>
-        <label><span data-t="rv_name"></span><input id="rvName" maxlength="40" autocomplete="nickname" data-t-ph="rv_name_ph"></label>
-        <label><span data-t="rv_text"></span><textarea id="rvText" maxlength="500" rows="4" data-t-ph="rv_text_ph"></textarea></label>
-        <input id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <p class="row"><span id="rvChars">0 / 500</span><button class="btn" id="rvSubmit"><span data-t="rv_send">Отправить</span></button></p>
+        <fieldset class="rv-rate" id="rvStars"><legend data-t="rv_rate">Ваша оценка</legend><span class="rv-stars" id="rvStarRow"></span><p class="rv-err" id="rvRateErr"></p></fieldset>
+        <label class="rv-f"><span data-t="rv_name"></span><input id="rvName" maxlength="40" autocomplete="nickname" data-t-ph="rv_name_ph"></label>
+        <div class="rv-f">
+          <label for="rvText" data-t="rv_text">Текст отзыва (необязательно)</label>
+          <textarea id="rvText" maxlength="500" rows="4" data-t-ph="rv_text_ph" aria-describedby="rvTextHint rvTextErr"></textarea>
+          <p class="rv-hint"><span id="rvTextHint" data-t="rv_text_hint"></span><span id="rvChars" class="num">0 / 500</span></p>
+          <p class="rv-err" id="rvTextErr"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input id="rvHp" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div id="rvTs" class="rv-ts" role="group" data-t-aria="rv_cap" hidden></div>
+        <p class="rv-go"><button class="btn" id="rvSubmit" type="submit"><span data-t="rv_send">Отправить</span></button></p>
         <p class="note" id="rvMsg" hidden role="status"></p>
       </form>
-      <div><p class="rv-sum" id="rvSum"></p><ul class="rv-list" id="rvList"></ul><button class="link" id="rvMore" data-t="rv_more" hidden></button></div>
+      <div class="rv-side">
+        <p class="rv-sum" id="rvSum" aria-live="polite" tabindex="-1"></p>
+        <div class="rv-tools" id="rvTools" hidden>
+          <label id="rvLangF"><span data-t="rv_f">Язык отзывов</span><select id="rvLang"><option value="all" data-t="rv_f_all">Все языки</option><option value="cur" data-t="rv_f_cur">На текущем языке</option></select></label>
+          <label><span data-t="rv_o">Порядок</span><select id="rvSort"><option value="new" data-t="rv_o_new">Сначала новые</option><option value="top" data-t="rv_o_top">По оценке</option></select></label>
+        </div>
+        <div class="note warn rv-fail" id="rvErr" role="alert" hidden><p id="rvErrT"></p><button class="btn ghost" id="rvRetry" type="button" data-t="rv_retry">Попробовать снова</button></div>
+        <ul class="rv-list" id="rvList"></ul>
+        <button class="link" id="rvMore" type="button" data-t="rv_more" hidden></button>
+      </div>
     </div>
   </section>
 </main>
