@@ -87,7 +87,7 @@ for (const f of ["index.html", "tree.html", "robots.txt"]) await edit(f, swapUrl
 const today = (env.SITE_LASTMOD || new Date().toISOString().slice(0, 10)).trim();
 if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) fail("SITE_LASTMOD должен быть в формате ГГГГ-ММ-ДД");
 await edit("sitemap.xml", s => swapUrl(s).replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`));
-await edit("404.html", s => s.replace('<base href="/">', `<base href="${BASE_PATH}">`));
+await edit("404.html", s => s.replace(/<base href="[^"]*">/, `<base href="${BASE_PATH}">`));
 if (hasReviewsEnv) {
   await edit("script.js", s => {
     const re = /const REVIEWS_CFG = \{[^}]*\};/;
