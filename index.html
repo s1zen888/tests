@@ -24,10 +24,12 @@
 <meta property="og:image:alt" content="Гравюрное дерево из монет и график сложного процента">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var s=JSON.parse(localStorage.getItem('kbs3')||'{}'),t=s.theme,d=document.documentElement;if(t==='light'||t==='dark')d.dataset.theme=t;if(['ru','en','uz'].indexOf(s.lang)>=0)d.lang=s.lang;if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.querySelector('meta[name=theme-color]').content='#0F1D18'}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/index-PQCfz5DB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CMIjdgiW.css">
+  <script type="module" crossorigin src="./assets/index-BobtwH5e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xX-y-aiZ.css">
 </head>
 <body>
+<!-- decorative engraving vignettes for the section heads (strokes follow the theme through currentColor / var()) -->
+<svg class="vsp" aria-hidden="true" focusable="false"><symbol id="vig-calc" viewBox="0 0 64 64"><circle cx="24" cy="40" r="17"/><circle stroke-dasharray="1 2.2" cx="24" cy="40" r="14.5"/><circle cx="24" cy="40" r="12"/><path style="stroke:var(--gold)" d="M16 44l11-11M18 47l12-12M15 40l9-9M21 48l10-10"/><path d="M2 60h60M44 58V46m14 12V46M44 58a7 2 0 0014 0m-14-4a7 2 0 0014 0m-14-4a7 2 0 0014 0m-14-4a7 2 0 0014 0 7 2 0 00-14 0"/><path style="stroke:var(--red)" d="M6 30l9-6 7 3 11-10 6 3 17-14M48 6h8v8"/></symbol><symbol id="vig-learn" viewBox="0 0 64 64"><path d="M32 18C24 13 13 13 5 16v32c8-3 19-3 27 2 8-5 19-5 27-2V16c-8-3-19-3-27 2zm0 0v32M5 48v4c8-3 19-3 27 2 8-5 19-5 27-2v-4"/><path style="stroke:var(--gold)" d="M10 24c6-2 12-2 17 0m-17 6c6-2 12-2 17 0m-17 6c6-2 12-2 17 0m10-12c5-2 11-2 17 0m-17 6c5-2 11-2 17 0m-17 6c5-2 11-2 17 0"/><path style="stroke:var(--red)" d="M46 14v20l3-3 3 3V15"/></symbol><symbol id="vig-quiz" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><circle stroke-dasharray="1 2.2" cx="32" cy="32" r="24"/><path d="M32 2v6m0 48v6M2 32h6m48 0h6M32 8l5 19 19 5-19 5-5 19-5-19-19-5 19-5z"/><path style="stroke:var(--gold)" d="M42 22l-6 10 6 10-10-6-10 6 6-10-6-10 10 6z"/><path style="stroke:var(--red)" d="M32 8l5 19h-10z"/><circle cx="32" cy="32" r="2"/></symbol><symbol id="vig-gloss" viewBox="0 0 64 64"><path style="stroke:var(--gold)" d="M4 10h8m3 0h15M4 16h20M4 50h8m3 0h11M4 56h22"/><circle cx="32" cy="32" r="15"/><circle stroke-dasharray="1 2.2" cx="32" cy="32" r="12"/><path style="stroke:var(--red)" d="M24 27a9 9 0 017-5"/><path d="M43 45l12 12 3-3-12-12z"/></symbol><symbol id="vig-reviews" viewBox="0 0 64 64"><circle style="stroke:var(--red)" stroke-dasharray="1 2.2" cx="26" cy="41" r="16"/><circle style="stroke:var(--red)" cx="26" cy="41" r="12"/><path d="M26 34l1.7 4.7 5 .1-3.9 3.1 1.3 4.8-4.1-2.8-4.1 2.8 1.3-4.8-3.9-3.1 5-.1zM16 54l-4 8 5-2 3 4 3-8m13-2l4 8-5-2-3 4-3-8"/><path d="M34 30C40 18 50 8 62 2c-2 12-12 24-24 30zM62 2L30 36"/><path style="stroke:var(--gold)" d="M54 8l1 7m-7-1l1 7m-7-1l1 6"/></symbol></svg>
 <a class="skip" href="#calc" data-t="a_skip">Перейти к содержанию</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -48,6 +50,7 @@
     <button id="showBtn" class="btn ghost" data-t="show">Режим показа</button>
     <button id="instBtn" class="btn ghost" data-t="install" hidden>Установить приложение</button>
   </div>
+  <i class="hdr-prog" id="hdrProg" aria-hidden="true"></i>
 </header>
 
 <main id="main">
@@ -74,21 +77,25 @@
   </section>
 
   <section id="calc" class="sec">
-    <header class="sh"><h2 data-s="clT">Посчитайте своё дерево</h2><p data-s="clS"></p></header>
+    <header class="sh"><h2 data-s="clT">Посчитайте своё дерево</h2><p data-s="clS"></p><svg class="vig" aria-hidden="true" focusable="false"><use href="#vig-calc"/></svg></header>
     <div class="tabs" role="tablist" data-t-aria="a_ctabs">
-      <button role="tab" id="t-comp" aria-controls="p-comp" data-t="ct_comp">Сложный процент</button>
-      <button role="tab" id="t-bud" aria-controls="p-bud" data-t="ct_bud">Бюджет</button>
-      <button role="tab" id="t-goal" aria-controls="p-goal" data-t="tab_goal">Цель</button>
-      <button role="tab" id="t-loan" aria-controls="p-loan" data-t="tab_loan">Кредит</button>
+      <button role="tab" id="t-comp" aria-controls="p-comp"><svg class="tg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 17.5h15M3 15.5c5-.4 9.5-3.6 13.5-11"/><path d="M13.6 4.2l2.9.3.3 2.9"/><path class="tg-h" d="M6 15.2l1.6-2.4M9 14.4l2-3.2M12 13l2.2-3.6"/></svg><span data-t="ct_comp">Сложный процент</span></button>
+      <button role="tab" id="t-bud" aria-controls="p-bud"><svg class="tg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 6.5h15v7h-15zM9.5 6.5v7M14.5 6.5v7"/><path class="tg-h" d="M3.5 12.5l4-5M5.5 13.5l4-5M10.5 12.5l3-4"/></svg><span data-t="ct_bud">Бюджет</span></button>
+      <button role="tab" id="t-goal" aria-controls="p-goal"><svg class="tg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="10" r="4.5"/><circle class="tg-d" cx="10" cy="10" r="1.4"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3"/></svg><span data-t="tab_goal">Цель</span></button>
+      <button role="tab" id="t-loan" aria-controls="p-loan"><svg class="tg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 2.5h8l3 3v12h-11z"/><path d="M12.5 2.5v3h3"/><path d="M7.5 14.5l5-6"/><circle cx="7.9" cy="9.2" r="1.2"/><circle cx="12.1" cy="13.8" r="1.2"/></svg><span data-t="tab_loan">Кредит</span></button>
     </div>
     <div class="panel" role="tabpanel" id="p-comp" aria-labelledby="t-comp">
-      <div class="fields" data-f="s m y r inf cp tm"></div>
+      <div class="fcol">
+        <p class="cb-cap" data-t="cb_in">Исходные данные</p>
+        <div class="fields" data-f="s m y r inf cp tm"></div>
+      </div>
       <div class="out">
         <figure class="chart" id="chart">
           <p class="readout" id="chRead" aria-live="polite"></p>
           <div class="slot" id="slot" tabindex="0" role="group" data-t-aria="ch_aria"><svg id="chartSvg" preserveAspectRatio="none" role="img"></svg><div class="tip" id="tip" aria-hidden="true" hidden></div></div>
           <figcaption><span class="lg"><span class="k own"></span><span data-s="lgIn"></span></span> <span class="lg"><span class="k int"></span><span data-s="lgPct"></span></span> <span class="lg" id="lgReal" hidden><span class="k real"></span><span data-t="lg_real"></span></span></figcaption>
         </figure>
+        <div class="c-blank">
         <p class="note warn" id="oWarn" hidden></p>
         <dl class="sum">
           <div class="big"><dt id="oTk"></dt><dd id="oT" class="num red"></dd></div>
@@ -102,10 +109,12 @@
         <table class="scn" id="scn"></table>
         <p class="note" id="scnMsg" hidden></p>
         <p class="fine" data-t="c1_disc"></p>
+        </div>
       </div>
     </div>
     <div class="panel" role="tabpanel" id="p-bud" aria-labelledby="t-bud" hidden>
       <div class="fcol">
+        <p class="cb-cap" data-t="cb_in">Исходные данные</p>
         <div class="fields" data-f="inc ess"></div>
         <details class="c2-more" id="bParts"><summary data-t="x2_parts">Разбить обязательные траты по статьям</summary><div class="fields" data-f="eH eF eT eO"></div></details>
         <div class="fields" data-f="bm pct bA"></div>
@@ -122,6 +131,7 @@
     </div>
     <div class="panel" role="tabpanel" id="p-goal" aria-labelledby="t-goal" hidden>
       <div class="fcol">
+        <p class="cb-cap" data-t="cb_in">Исходные данные</p>
         <div class="fields" data-f="gT gN gS gR gI gF"></div>
         <div class="inc2" data-inc="g" data-share="inc"></div>
       </div>
@@ -136,6 +146,7 @@
     </div>
     <div class="panel" role="tabpanel" id="p-loan" aria-labelledby="t-loan" hidden>
       <div class="fcol">
+        <p class="cb-cap" data-t="cb_in">Исходные данные</p>
         <div class="fields" data-f="lS lR lN lT"></div>
         <p class="f-hint" data-t="x2_lT_h"></p>
         <details class="c2-more" id="lFees" data-keep><summary><span data-t="x2_fees">Комиссии и страховка</span><span class="c2-st" id="lFeesS"></span></summary><div class="fields" data-f="lF lM"></div></details>
@@ -157,12 +168,14 @@
     <p class="acts"><button class="btn" id="planBtn" data-t="plan_btn">Мой финансовый план</button><button class="link" id="shareBtn" data-t="share">Поделиться расчётом</button></p>
   </section>
 
-  <section id="learn" class="sec">
-    <header class="sh"><h2 data-t="learn_title">Восемь коротких уроков</h2><p data-t="learn_lead"></p></header>
-    <div class="start" id="start">
+  <section id="learn" class="sec band">
+    <header class="sh"><h2 data-t="learn_title">Восемь коротких уроков</h2><p data-t="learn_lead"></p><svg class="vig" aria-hidden="true" focusable="false"><use href="#vig-learn"/></svg></header>
+    <div class="start sheet" id="start">
       <h3 data-t="st_title">С чего начать?</h3>
-      <div class="q"><span data-t="st_q1" id="stQ1"></span><div class="chips" id="stS" role="radiogroup" aria-labelledby="stQ1"></div></div>
-      <div class="q"><span data-t="st_q2" id="stQ2"></span><div class="chips" id="stG" role="radiogroup" aria-labelledby="stQ2"></div></div>
+      <ol class="st-steps">
+        <li class="st-step"><span class="st-n" aria-hidden="true">01</span><div class="st-b"><span class="st-q" data-t="st_q1" id="stQ1"></span><div class="chips" id="stS" role="radiogroup" aria-labelledby="stQ1"></div></div></li>
+        <li class="st-step"><span class="st-n" aria-hidden="true">02</span><div class="st-b"><span class="st-q" data-t="st_q2" id="stQ2"></span><div class="chips" id="stG" role="radiogroup" aria-labelledby="stQ2"></div></div></li>
+      </ol>
       <div id="stRes" aria-live="polite"></div>
     </div>
     <div class="deck-wrap"><ol class="deck" id="deck" data-t-aria="l_deck"></ol>
@@ -171,28 +184,39 @@
   </section>
 
   <section id="quiz" class="sec">
-    <header class="sh"><h2 data-t="quiz_title">Проверьте свои привычки</h2><p data-t="quiz_lead"></p></header>
+    <header class="sh"><h2 data-t="quiz_title">Проверьте свои привычки</h2><p data-t="quiz_lead"></p><svg class="vig" aria-hidden="true" focusable="false"><use href="#vig-quiz"/></svg></header>
     <div class="quiz" id="quizBox" aria-live="polite"></div>
   </section>
 
   <section id="gloss" class="sec">
-    <header class="sh"><h2 data-t="gloss_title">Термины простыми словами</h2><p data-t="gloss_lead"></p></header>
+    <div class="gl-wrap"><div class="gl-side">
+    <header class="sh"><h2 data-t="gloss_title">Термины простыми словами</h2><p data-t="gloss_lead"></p><svg class="vig" aria-hidden="true" focusable="false"><use href="#vig-gloss"/></svg></header>
     <div class="gl-tools"><input id="glQ" type="search" autocomplete="off" data-t-ph="gloss_ph" data-t-aria="gl_search"><div class="chips" id="glCats" role="radiogroup" data-t-aria="a_glcat"></div>
-      <label class="gl-sort"><span data-t="gl_sort">Порядок</span><select id="glSort"></select></label><span id="glCount" aria-live="polite"></span><button type="button" class="link" id="glReset" data-t="gl_reset" hidden>Снять выделение</button></div>
-    <dl class="gl" id="glList"></dl>
+      <div class="gl-meta"><label class="gl-sort"><span data-t="gl_sort">Порядок</span><select id="glSort"></select></label><span id="glCount" aria-live="polite"></span></div><button type="button" class="link" id="glReset" data-t="gl_reset" hidden>Снять выделение</button></div>
+    </div>
+    <dl class="gl" id="glList"></dl><p class="empty gl-empty" id="glEmpty" role="status" hidden></p></div>
     <div class="gl-back" id="glBack" role="region" data-t-aria="l_back_r" hidden><button type="button" class="btn" id="glBackGo"></button><button type="button" class="link" id="glBackX" data-t-aria="l_back_x">&times;</button></div>
   </section>
 
-  <section id="team" class="sec">
-    <header class="sh"><h2 data-t="team_t">Над проектом работали</h2><p data-t="team_lead"></p></header>
-    <ul class="sig" id="sig"></ul>
-    <p class="tech"><span data-t="tech_desc"></span> <a href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer">@ss1zenxxx</a></p>
+  <section id="team" class="sec band">
+    <div class="tm">
+      <div class="tm-side">
+        <header class="sh"><h2 data-t="tm_t">Редакционная коллегия</h2><p data-t="team_lead"></p></header>
+        <div class="tm-tg sheet dbl">
+          <p class="tm-k" data-t="tm_tg_k">Связь с редакцией</p>
+          <p class="tm-tx" data-t="tech_desc"></p>
+          <a class="tm-go" href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer"><svg class="tm-pl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 11.2L21.5 3.5 17.6 20.5 11 15.4 7.5 19v-5.6L18 6.2"/><path d="M11 15.4l-3.5-2"/></svg><span><span class="tm-go-t" data-t="tm_tg_go">Написать в Telegram</span><span class="tm-at">@ss1zenxxx</span></span></a>
+        </div>
+      </div>
+      <ul class="sig" id="sig" data-t-aria="tm_list"></ul>
+    </div>
   </section>
 
   <section id="reviews" class="sec">
-    <header class="sh"><h2 data-t="rv_title">Оцените платформу</h2><p data-t="rv_lead"></p></header>
+    <header class="sh"><h2 data-t="rv_title">Оцените платформу</h2><p data-t="rv_lead"></p><svg class="vig" aria-hidden="true" focusable="false"><use href="#vig-reviews"/></svg></header>
     <div class="rv">
-      <form id="rvForm" novalidate>
+      <form id="rvForm" class="sheet dbl" novalidate aria-labelledby="rvFormT">
+        <div class="rv-fh"><p class="rv-fk" data-t="rv_form_k">Бланк отзыва</p><h3 id="rvFormT" data-t="rv_form_t">Ваш отзыв</h3></div>
         <fieldset class="rv-rate" id="rvStars"><legend data-t="rv_rate">Ваша оценка</legend><span class="rv-stars" id="rvStarRow"></span><p class="rv-err" id="rvRateErr"></p></fieldset>
         <label class="rv-f"><span data-t="rv_name"></span><input id="rvName" maxlength="40" autocomplete="nickname" data-t-ph="rv_name_ph"></label>
         <div class="rv-f">
@@ -202,17 +226,16 @@
           <p class="rv-err" id="rvTextErr"></p>
         </div>
         <div class="hp" aria-hidden="true"><label>Website <input id="rvHp" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div id="rvTs" class="rv-ts" role="group" data-t-aria="rv_cap" hidden></div>
         <p class="rv-go"><button class="btn" id="rvSubmit" type="submit"><span data-t="rv_send">Отправить</span></button></p>
         <p class="note" id="rvMsg" hidden role="status"></p>
       </form>
       <div class="rv-side">
-        <p class="rv-sum" id="rvSum" aria-live="polite" tabindex="-1"></p>
+        <div class="rv-sum sheet" id="rvSum" aria-live="polite" tabindex="-1"></div>
         <div class="rv-tools" id="rvTools" hidden>
           <label id="rvLangF"><span data-t="rv_f">Язык отзывов</span><select id="rvLang"><option value="all" data-t="rv_f_all">Все языки</option><option value="cur" data-t="rv_f_cur">На текущем языке</option></select></label>
           <label><span data-t="rv_o">Порядок</span><select id="rvSort"><option value="new" data-t="rv_o_new">Сначала новые</option><option value="top" data-t="rv_o_top">По оценке</option></select></label>
         </div>
-        <div class="note warn rv-fail" id="rvErr" role="alert" hidden><p id="rvErrT"></p><button class="btn ghost" id="rvRetry" type="button" data-t="rv_retry">Попробовать снова</button></div>
+        <div class="rv-fail sheet sunk" id="rvErr" role="alert" hidden><p id="rvErrT"></p><button class="btn ghost" id="rvRetry" type="button" data-t="rv_retry">Попробовать снова</button></div>
         <ul class="rv-list" id="rvList"></ul>
         <button class="link" id="rvMore" type="button" data-t="rv_more" hidden></button>
       </div>
@@ -221,9 +244,25 @@
 </main>
 
 <footer id="foot">
+  <div class="guil" aria-hidden="true"><i class="guil-m"></i></div>
+  <div class="ft">
+    <div class="ft-brand">
+      <svg class="rosette big" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#ros"/></svg>
+      <p class="ft-name" data-t="brand">Капитал Без Суеты</p>
+      <p class="ft-imp" data-t="foot_imprint">Учебный проект о личных финансах.</p>
+    </div>
+    <nav class="ft-nav" data-t-aria="foot_nav_aria" aria-label="Разделы сайта (подвал)">
+      <p class="ft-h" data-t="foot_nav">Разделы</p>
+      <ul><li><a href="#calc" data-t="nav_calc">Калькуляторы</a></li><li><a href="#learn" data-t="nav_learn">Уроки</a></li><li><a href="#quiz" data-t="nav_quiz">Квиз</a></li><li><a href="#gloss" data-t="nav_gloss">Глоссарий</a></li><li><a href="#team" data-t="nav_team">Создатели</a></li><li><a href="#reviews" data-t="nav_reviews">Отзывы</a></li></ul>
+    </nav>
+    <div class="ft-meta">
+      <p class="ft-h" data-t="tech_contact_label">Связаться</p>
+      <p><a href="https://t.me/ss1zenxxx" target="_blank" rel="noopener noreferrer"><span data-t="foot_tg">Telegram</span> @ss1zenxxx</a></p>
+      <p class="fine" data-t="footer"></p>
+      <p class="ft-top"><a class="link" href="#home" data-t="foot_top">Наверх</a></p>
+    </div>
+  </div>
   <details id="src"><summary><span data-t="src_title">Источники и методика</span> <span class="fine" data-t="src_checked"></span></summary><div id="srcBody"></div></details>
-  <p class="fine" data-t="footer"></p>
-  <svg class="rosette big" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#ros"/></svg>
 </footer>
 
 <dialog id="dlg"><div class="dlg-in" id="dlgIn"></div></dialog>
