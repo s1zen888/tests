@@ -1,15 +1,16 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v15";
-const CORE = ["./", "index.html", "style.css?v=15", "garden.css?v=15", "garden.webp", "garden-900.webp", "seed.svg",
-  "finance.js?v=13", "script.js?v=15", "init.js?v=14", "tree.html", "tree-init.js?v=14", "tree.js?v=14", "tree3d.js?v=13",
+const CACHE = "kbs-v17";
+// Всё, что нужно для работы без сети. Каждый файл из списка должен существовать.
+const CORE = ["./", "index.html", "style.css?v=17", "garden.webp", "garden-900.webp", "seed.svg",
+  "finance.js?v=14", "script.js?v=16", "init.js?v=14",
+  "tree.html", "tree.css?v=2", "tree-init.js?v=15", "tree.js?v=16", "tree3d.js?v=16", "blueprint.js?v=1",
   "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js",
   "fonts/source-serif-4-cyrillic-standard-normal.woff2", "fonts/source-serif-4-cyrillic-standard-italic.woff2",
   "fonts/source-serif-4-latin-standard-normal.woff2", "fonts/source-serif-4-latin-standard-italic.woff2",
   "fonts/onest-cyrillic-wght-normal.woff2", "fonts/onest-latin-wght-normal.woff2", "fonts/onest-latin-ext-wght-normal.woff2",
-  "fonts/unbounded-cyrillic-wght-normal.woff2", "fonts/unbounded-latin-wght-normal.woff2",
-  "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+  "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

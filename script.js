@@ -41,7 +41,7 @@ ru: {
   basis: (s, r) => `Пример расчёта · на старте ${s} · ${r}% годовых`,
   harvest: (amount, part) => `Из них ${amount} — проценты (${part}%)`,
   menu: "Меню", a_menu: "Открыть меню разделов и настроек",
-  a_ctabs: "Калькуляторы", ct_comp: "Сложный процент", ct_bud: "Бюджет", ct_gl: "Цель и кредит", st_time: "Влияние времени", st_real: "С учётом инфляции", st_total: y => `Итого через ${y}`,
+  a_ctabs: "Калькуляторы", ct_comp: "Сложный процент", ct_bud: "Бюджет и подушка", st_time: "Влияние времени", st_real: "С учётом инфляции", st_total: y => `Итого через ${y}`,
   st_cmp: "Сравните сценарии", st_cmp_h: "тот же взнос — другая ставка или старт позже", scn_you: "Ваш план", scn_low: r => `Ставка ${r}%`, scn_late: y => `Старт через ${y}`, scn_int: x => `+${x} процентов`, scn_lr: x => `−${x} из-за ставки`, scn_ld: x => `−${x} из-за ожидания`, scn_tag: "ваш",
   tip_yr: y => y, tip_own: x => `вложено ${x}`, tip_real: x => `по ценам сегодня: ${x}`,
   home_lead: "Меняйте взнос и срок. Чем больше доля процентов в накоплениях, тем больше гранатов на дереве.",
@@ -51,8 +51,6 @@ ru: {
   p3_t: "Сложный процент", p3_d: "Время работает на вас: если начать рано с небольших сумм, часто выйдет больше, чем если начать поздно с крупных.",
   p4_t: "Защита от импульсивных покупок", p4_d: "Пауза в 48 часов перед покупкой и отписка от рекламы помогают меньше тратить — без силы воли.",
   calc_title: "Финансовые калькуляторы",
-  calc_lead_pre: "Курс для пересчёта",
-  calc_lead_post: "сум за $1.",
   c1_title: "Сложный процент и накопления", c1_hint: "Например: откладывать 1 млн сум в месяц с первой зарплаты на вклад.",
   c1_s: "Стартовая сумма", c1_m: "Взнос каждый месяц", c1_y: "Срок", c1_r: "Доходность в год", c1_inf: "Инфляция в год",
   c1_out_t: "Итого", c1_out_o: "Ваши вложения", c1_out_i: "Доход от процентов",
@@ -63,20 +61,37 @@ ru: {
   c2_inc: "Доход в месяц", c2_ess: "Обязательные траты (жильё, еда, проезд, связь)", c2_pct: "Откладывать на цели",
   c2_leg_e: "Обязательное", c2_leg_g: "Цели", c2_leg_f: "Свободное",
   c2_c3: "Подушка на 3 месяца", c2_c6: "Подушка на 6 месяцев",
-  c3_title: "Цель и кредит", c3_hint: "Сколько откладывать на мечту и во что обойдётся кредит.",
-  tab_goal: "Цель", tab_loan: "Кредит",
+  ct_goal: "Цель", ct_loan: "Кредит и рассрочка", cg_title: "Накопить на цель", cl_title: "Кредит и рассрочка",
+  calc_lead: "Двигайте ползунки или впишите точное число — результат пересчитается сразу.",
+  a_settings: "Настройки: тема, валюта, курс", rate_l: "Курс доллара", rate_u: "сум за $1", rate_hint: "от 1 000 до 100 000 сумов",
+  cap_l: "Капитализация", cap_m: "Ежемесячно", cap_y: "Раз в год", cap_e: "В конце срока",
+  cap_gain: x => `+${x} за счёт капитализации`, cap_none: "Без капитализации доход начисляется только на вложенные деньги.",
+  pre_l: "Примеры", pre_student: x => `Студент: ${x}/мес`, pre_first: x => `Первый старт: ${x}/мес`, pre_mort: "Ипотечный горизонт: 15 лет",
+  g_inf: "Рост цены в год (инфляция)", g_inf_h: "0% — цена не меняется. Поставьте ожидаемую инфляцию, чтобы увидеть цену к моменту покупки.",
+  g_out_tr: "Цена к моменту покупки", goal_inf: (t0, t, n) => ` Сегодня цель стоит ${t0}, через ${n} — около ${t}.`,
+  l_type: "Схема платежей", l_ann: "Аннуитетная", l_diff: "Дифференцированная", l_range: (lo, hi) => `от ${lo} в последний месяц до ${hi} в первый`,
+  l_fees: "Комиссии и страховка", l_fee1: "Разовая комиссия или страховка", l_feem: "Комиссия каждый месяц",
+  l_early: "Что если гасить досрочно?", l_extra: "Сверх платежа каждый месяц", l_x10: "+10% к платежу",
+  l_early_out: (m, x) => `Кредит закроется на ${m} раньше, процентов уйдёт на ${x} меньше.`,
+  l_early_none: "Впишите сумму сверх платежа — покажем, сколько месяцев и процентов это сэкономит.",
+  l_apr: "ПСК", l_apr_t: "Полная стоимость кредита: ставка, комиссии и страховка одним процентом годовых", l_apr_v: x => `${x}% годовых`, l_apr_na: "не считается",
+  l_body: "Тело кредита", l_cost: "Проценты и комиссии",
+  l_cmp_ann: (x, d) => `При дифференцированной схеме переплата была бы ${x} — на ${d} меньше, но первые платежи выше.`,
+  l_cmp_diff: (x, d) => `При аннуитете переплата была бы ${x} — на ${d} больше, зато платёж одинаковый весь срок.`,
+  l_lesson: "Урок 8: как читать условия вклада и рассрочки",
+  fr_ripe: (x, n) => `Созрело плодов: ${x} из ${n}`, a_est: "Изменить стартовую сумму и доходность", est_done: "Готово",
   goal_hint: "Узнайте, сколько откладывать каждый месяц, чтобы накопить нужную сумму к сроку.",
   g_t: "Сколько нужно накопить", g_n: "Срок", g_s: "Уже накоплено",
   g_out_p: "Откладывать в месяц", g_out_o: "Всего внесёте",
   goal_done: "Цель уже достигнута: текущих накоплений с процентами хватит к сроку.",
   goal_msg: (p, n, t) => `Если откладывать <b>${p}</b> в месяц, через ${n} у вас будет <b>${t}</b>.`,
-  goal_share: p => ` Это <b>${p}%</b> дохода из блока «Бюджет».`,
-  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из блока «Бюджет». Платёж аннуитетный, ставка не меняется, комиссии и страховки не учтены.",
+  goal_share: p => ` Это <b>${p}%</b> дохода из вкладки «Бюджет и подушка».`,
+  loan_hint: "Посчитайте платёж и переплату по кредиту или рассрочке. Долговая нагрузка считается от дохода из вкладки «Бюджет и подушка». Ставка постоянна весь срок; комиссии и страховку можно добавить ниже.",
   l_s: "Сумма кредита", l_r: "Ставка в год",
   l_out_p: "Платёж в месяц", l_out_o: "Переплата", l_out_t: "Всего заплатите",
   loan_load: p => `Платёж — <b>${p}%</b> дохода.`,
   loan_ok: " Это комфортная нагрузка (до 20%).", loan_mid: " Допустимо, но запас небольшой (20–30%).", loan_bad: " Опасная нагрузка (больше 30%): уменьшите сумму или увеличьте срок.",
-  loan_noinc: "Укажите доход в блоке «Бюджет», чтобы увидеть долговую нагрузку.",
+  loan_noinc: "Укажите доход на вкладке «Бюджет и подушка», чтобы увидеть долговую нагрузку.",
   loan_zero: " При ставке 0% переплаты нет — но это всё равно долг.",
   unit_trn: "трлн", unit_bln: "млрд", unit_mln: "млн", unit_k: "тыс.", unit_sum: "сум", unit_sep: " ", unit_mo: "мес.",
   chart_tip: (yr, tot, own, intr) => `${yr}: всего <strong>${tot}</strong> (вложено ${own}, проценты ${intr})`,
@@ -178,7 +193,7 @@ en: {
   basis: (s, r) => `Example · initial deposit ${s} · ${r}% a year`,
   harvest: (amount, part) => `Includes ${amount} in interest (${part}%)`,
   menu: "Menu", a_menu: "Open sections and settings",
-  a_ctabs: "Calculators", ct_comp: "Compound interest", ct_bud: "Budget", ct_gl: "Goal & loan", st_time: "The power of time", st_real: "Adjusted for inflation", st_total: y => `Total in ${y}`,
+  a_ctabs: "Calculators", ct_comp: "Compound interest", ct_bud: "Budget & cushion", st_time: "The power of time", st_real: "Adjusted for inflation", st_total: y => `Total in ${y}`,
   st_cmp: "Compare scenarios", st_cmp_h: "same contribution — a lower rate or a later start", scn_you: "Your plan", scn_low: r => `${r}% rate`, scn_late: y => `Start ${y} later`, scn_int: x => `+${x} interest`, scn_lr: x => `−${x} from the lower rate`, scn_ld: x => `−${x} from waiting`, scn_tag: "yours",
   tip_yr: y => y, tip_own: x => `deposited ${x}`, tip_real: x => `in today's prices: ${x}`,
   home_lead: "Adjust the deposit and the term. As interest makes up more of your savings, more pomegranates appear on the tree.",
@@ -188,8 +203,6 @@ en: {
   p3_t: "Compound Interest", p3_d: "Time is on your side: starting early with small amounts often beats starting late with big ones.",
   p4_t: "Protection from Impulse Buys", p4_d: "A 48-hour pause before buying and unsubscribing from ads help you spend less — no willpower needed.",
   calc_title: "Run the numbers",
-  calc_lead_pre: "Exchange rate",
-  calc_lead_post: "UZS per $1.",
   c1_title: "Compound Interest & Savings", c1_hint: "Example: putting 1M UZS a month from your first paycheck into a deposit.",
   c1_s: "Starting amount", c1_m: "Monthly contribution", c1_y: "Period", c1_r: "Annual return", c1_inf: "Annual inflation",
   c1_out_t: "Total", c1_out_o: "Your contributions", c1_out_i: "Interest earned",
@@ -200,20 +213,37 @@ en: {
   c2_inc: "Monthly income", c2_ess: "Essential costs (housing, food, transport, phone)", c2_pct: "Save for goals",
   c2_leg_e: "Essentials", c2_leg_g: "Goals", c2_leg_f: "Free to spend",
   c2_c3: "3-month cushion", c2_c6: "6-month cushion",
-  c3_title: "Goal & Loan", c3_hint: "How much to save for a dream and what a loan will really cost.",
-  tab_goal: "Goal", tab_loan: "Loan",
+  ct_goal: "Goal", ct_loan: "Loans & installments", cg_title: "Save for a goal", cl_title: "Loans & installments",
+  calc_lead: "Move the sliders or type an exact number — the result updates right away.",
+  a_settings: "Settings: theme, currency, rate", rate_l: "Dollar rate", rate_u: "UZS per $1", rate_hint: "from 1,000 to 100,000 UZS",
+  cap_l: "Compounding", cap_m: "Monthly", cap_y: "Yearly", cap_e: "At the end",
+  cap_gain: x => `+${x} thanks to compounding`, cap_none: "Without compounding, interest is earned only on the money you put in.",
+  pre_l: "Examples", pre_student: x => `Student: ${x}/mo`, pre_first: x => `First start: ${x}/mo`, pre_mort: "Mortgage horizon: 15 years",
+  g_inf: "Price growth per year (inflation)", g_inf_h: "0% means the price stays the same. Enter expected inflation to see the price at the time of purchase.",
+  g_out_tr: "Price at purchase", goal_inf: (t0, t, n) => ` Today the goal costs ${t0}; in ${n} it will be about ${t}.`,
+  l_type: "Payment schedule", l_ann: "Annuity", l_diff: "Differentiated", l_range: (lo, hi) => `from ${lo} in the last month to ${hi} in the first`,
+  l_fees: "Fees & insurance", l_fee1: "One-off fee or insurance", l_feem: "Monthly fee",
+  l_early: "What if I repay early?", l_extra: "Extra on top of each payment", l_x10: "+10% to the payment",
+  l_early_out: (m, x) => `The loan closes ${m} earlier, and you pay ${x} less interest.`,
+  l_early_none: "Enter an extra amount to see how many months and how much interest it saves.",
+  l_apr: "APR", l_apr_t: "Full cost of credit: rate, fees and insurance as one annual percentage", l_apr_v: x => `${x}% a year`, l_apr_na: "n/a",
+  l_body: "Principal", l_cost: "Interest & fees",
+  l_cmp_ann: (x, d) => `With a differentiated schedule you would overpay ${x} — ${d} less, but the first payments are higher.`,
+  l_cmp_diff: (x, d) => `With an annuity you would overpay ${x} — ${d} more, but the payment stays the same.`,
+  l_lesson: "Lesson 8: how to read deposit and installment terms",
+  fr_ripe: (x, n) => `Fruits ripened: ${x} of ${n}`, a_est: "Change the starting amount and return", est_done: "Done",
   goal_hint: "Find out how much to save each month to reach the amount you need on time.",
   g_t: "Amount to save", g_n: "Period", g_s: "Already saved",
   g_out_p: "Save per month", g_out_o: "Total you put in",
   goal_done: "Goal already reached: your current savings plus interest will be enough in time.",
   goal_msg: (p, n, t) => `If you save <b>${p}</b> a month, in ${n} you will have <b>${t}</b>.`,
-  goal_share: p => ` That is <b>${p}%</b> of the income in the Budget block.`,
-  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget block. Equal (annuity) payments, a fixed rate, no fees or insurance.",
+  goal_share: p => ` That is <b>${p}%</b> of the income in the Budget & cushion tab.`,
+  loan_hint: "Work out the monthly payment and total interest on a loan or installment plan. Debt load is based on the income in the Budget & cushion tab. The rate is fixed for the whole term; you can add fees and insurance below.",
   l_s: "Loan amount", l_r: "Annual rate",
   l_out_p: "Monthly payment", l_out_o: "Total interest", l_out_t: "Total you pay",
   loan_load: p => `The payment is <b>${p}%</b> of your income.`,
   loan_ok: " That is a comfortable load (up to 20%).", loan_mid: " Acceptable, but the margin is thin (20–30%).", loan_bad: " Risky load (over 30%): borrow less or choose a longer period.",
-  loan_noinc: "Enter your income in the Budget block to see your debt load.",
+  loan_noinc: "Enter your income in the Budget & cushion tab to see your debt load.",
   loan_zero: " At 0% there is no interest — but it is still debt.",
   unit_trn: "T", unit_bln: "B", unit_mln: "M", unit_k: "K", unit_sum: "UZS", unit_sep: "", unit_mo: "mo.",
   chart_tip: (yr, tot, own, intr) => `${yr}: total <strong>${tot}</strong> (invested ${own}, interest ${intr})`,
@@ -315,7 +345,7 @@ uz: {
   basis: (s, r) => `Misol · boshida ${s} · yillik ${r}%`,
   harvest: (amount, part) => `Shundan ${amount} foiz daromadi (${part}%)`,
   menu: "Menyu", a_menu: "Bo‘limlar va sozlamalar menyusini ochish",
-  a_ctabs: "Kalkulyatorlar", ct_comp: "Murakkab foiz", ct_bud: "Byudjet", ct_gl: "Maqsad va kredit", st_time: "Vaqtning kuchi", st_real: "Inflyatsiyani hisobga olib", st_total: y => `${y}dan keyin jami`,
+  a_ctabs: "Kalkulyatorlar", ct_comp: "Murakkab foiz", ct_bud: "Byudjet va yostiqcha", st_time: "Vaqtning kuchi", st_real: "Inflyatsiyani hisobga olib", st_total: y => `${y}dan keyin jami`,
   st_cmp: "Ssenariylarni solishtiring", st_cmp_h: "badal o‘sha — stavka boshqa yoki kechroq boshlash", scn_you: "Sizning rejangiz", scn_low: r => `Stavka ${r}%`, scn_late: y => `${y} kechroq boshlash`, scn_int: x => `+${x} foiz`, scn_lr: x => `stavka tufayli −${x}`, scn_ld: x => `kutish tufayli −${x}`, scn_tag: "siz",
   tip_yr: y => y, tip_own: x => `qo‘yildi ${x}`, tip_real: x => `bugungi narxlarda: ${x}`,
   home_lead: "Badal va muddatni o‘zgartiring. Jamg‘armadagi foiz ulushi oshgan sari daraxtda anorlar ko‘payadi.",
@@ -325,8 +355,6 @@ uz: {
   p3_t: "Murakkab foiz", p3_d: "Vaqt siz tomonda: kichik summa bilan erta boshlash ko‘pincha katta summa bilan kech boshlashdan foydaliroq.",
   p4_t: "O‘ylamay xarid qilishdan himoya", p4_d: "Xariddan oldin 48 soat kutish va reklamalardan obunani bekor qilish iroda kuchisiz ham kamroq sarflashga yordam beradi.",
   calc_title: "Pulingizni hisoblang",
-  calc_lead_pre: "Ayirboshlash kursi",
-  calc_lead_post: "so‘m = $1.",
   c1_title: "Murakkab foiz va jamg‘arma", c1_hint: "Masalan: birinchi maoshdan har oy 1 mln so‘mni omonatga qo‘yish.",
   c1_s: "Boshlang‘ich summa", c1_m: "Har oylik badal", c1_y: "Muddat", c1_r: "Yillik daromadlilik", c1_inf: "Yillik inflyatsiya",
   c1_out_t: "Jami", c1_out_o: "O‘z mablag‘ingiz", c1_out_i: "Foizlardan daromad",
@@ -337,20 +365,37 @@ uz: {
   c2_inc: "Oylik daromad", c2_ess: "Majburiy xarajatlar (uy-joy, ovqat, yo‘l, aloqa)", c2_pct: "Maqsadlar uchun ajratish",
   c2_leg_e: "Majburiy", c2_leg_g: "Maqsadlar", c2_leg_f: "Erkin",
   c2_c3: "3 oylik yostiqcha", c2_c6: "6 oylik yostiqcha",
-  c3_title: "Maqsad va kredit", c3_hint: "Orzu uchun qancha yig‘ish kerak va kredit aslida qanchaga tushadi.",
-  tab_goal: "Maqsad", tab_loan: "Kredit",
+  ct_goal: "Maqsad", ct_loan: "Kredit va muddatli to‘lov", cg_title: "Maqsad uchun jamg‘arish", cl_title: "Kredit va muddatli to‘lov",
+  calc_lead: "Slayderlarni suring yoki aniq sonni yozing — natija darhol qayta hisoblanadi.",
+  a_settings: "Sozlamalar: mavzu, valyuta, kurs", rate_l: "Dollar kursi", rate_u: "so‘m = $1", rate_hint: "1 000 dan 100 000 so‘mgacha",
+  cap_l: "Kapitallashtirish", cap_m: "Har oy", cap_y: "Yilda bir marta", cap_e: "Muddat oxirida",
+  cap_gain: x => `kapitallashtirish hisobiga +${x}`, cap_none: "Kapitallashtirishsiz daromad faqat qo‘yilgan pulga hisoblanadi.",
+  pre_l: "Misollar", pre_student: x => `Talaba: oyiga ${x}`, pre_first: x => `Birinchi qadam: oyiga ${x}`, pre_mort: "Ipoteka ufqi: 15 yil",
+  g_inf: "Narxning yillik o‘sishi (inflyatsiya)", g_inf_h: "0% — narx o‘zgarmaydi. Xarid paytidagi narxni ko‘rish uchun kutilayotgan inflyatsiyani kiriting.",
+  g_out_tr: "Xarid paytidagi narx", goal_inf: (t0, t, n) => ` Bugun maqsad ${t0} turadi, ${n}dan keyin — taxminan ${t}.`,
+  l_type: "To‘lov sxemasi", l_ann: "Annuitet", l_diff: "Differensial", l_range: (lo, hi) => `oxirgi oyda ${lo} dan birinchi oyda ${hi} gacha`,
+  l_fees: "Komissiya va sug‘urta", l_fee1: "Bir martalik komissiya yoki sug‘urta", l_feem: "Har oylik komissiya",
+  l_early: "Muddatidan oldin to‘lansa-chi?", l_extra: "Har oy to‘lovdan tashqari", l_x10: "To‘lovga +10%",
+  l_early_out: (m, x) => `Kredit ${m} oldin yopiladi, foizlarga ${x} kam ketadi.`,
+  l_early_none: "To‘lovdan tashqari summani kiriting — necha oy va qancha foiz tejalishini ko‘rsatamiz.",
+  l_apr: "To‘liq qiymat", l_apr_t: "Kreditning to‘liq qiymati: stavka, komissiya va sug‘urta yillik bitta foizda", l_apr_v: x => `yillik ${x}%`, l_apr_na: "hisoblanmaydi",
+  l_body: "Asosiy qarz", l_cost: "Foizlar va komissiyalar",
+  l_cmp_ann: (x, d) => `Differensial sxemada ortiqcha to‘lov ${x} bo‘lardi — ${d} kam, lekin birinchi to‘lovlar yuqoriroq.`,
+  l_cmp_diff: (x, d) => `Annuitetda ortiqcha to‘lov ${x} bo‘lardi — ${d} ko‘p, lekin to‘lov butun muddat bir xil.`,
+  l_lesson: "8-dars: omonat va muddatli to‘lov shartlarini qanday o‘qish kerak",
+  fr_ripe: (x, n) => `Pishgan mevalar: ${n} tadan ${x} ta`, a_est: "Boshlang‘ich summa va daromadlilikni o‘zgartirish", est_done: "Tayyor",
   goal_hint: "Kerakli summani muddatida yig‘ish uchun har oy qancha ajratish kerakligini bilib oling.",
   g_t: "Qancha yig‘ish kerak", g_n: "Muddat", g_s: "Hozir bor",
   g_out_p: "Oyiga ajratish", g_out_o: "Jami kiritasiz",
   goal_done: "Maqsadga erishilgan: hozirgi jamg‘arma foizlari bilan muddatga yetadi.",
   goal_msg: (p, n, t) => `Har oy <b>${p}</b> ajratsangiz, ${n}dan keyin sizda <b>${t}</b> bo‘ladi.`,
-  goal_share: p => ` Bu «Byudjet» blokidagi daromadning <b>${p}%</b>i.`,
-  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet» blokidagi daromaddan hisoblanadi. To‘lov annuitet, stavka o‘zgarmaydi, komissiya va sug‘urta hisobga olinmagan.",
+  goal_share: p => ` Bu «Byudjet va yostiqcha» bo‘limidagi daromadning <b>${p}%</b>i.`,
+  loan_hint: "Kredit yoki muddatli to‘lov bo‘yicha oylik to‘lov va ortiqcha to‘lovni hisoblang. Qarz yuki «Byudjet va yostiqcha» bo‘limidagi daromaddan hisoblanadi. Stavka butun muddat o‘zgarmaydi; komissiya va sug‘urtani pastda qo‘shish mumkin.",
   l_s: "Kredit summasi", l_r: "Yillik stavka",
   l_out_p: "Oylik to‘lov", l_out_o: "Ortiqcha to‘lov", l_out_t: "Jami to‘laysiz",
   loan_load: p => `To‘lov daromadingizning <b>${p}%</b>ini tashkil qiladi.`,
   loan_ok: " Bu qulay yuk (20% gacha).", loan_mid: " Maqbul, lekin zaxira kam (20–30%).", loan_bad: " Xavfli yuk (30% dan ko‘p): summani kamaytiring yoki muddatni uzaytiring.",
-  loan_noinc: "Qarz yukini ko‘rish uchun «Byudjet» blokida daromadni kiriting.",
+  loan_noinc: "Qarz yukini ko‘rish uchun «Byudjet va yostiqcha» bo‘limida daromadni kiriting.",
   loan_zero: " 0% stavkada ortiqcha to‘lov yo‘q — lekin bu baribir qarz.",
   unit_trn: "trln", unit_bln: "mlrd", unit_mln: "mln", unit_k: "ming", unit_sum: "so‘m", unit_sep: " ", unit_mo: "oy",
   chart_tip: (yr, tot, own, intr) => `${yr}: jami <strong>${tot}</strong> (kiritilgan ${own}, foizlar ${intr})`,
@@ -451,20 +496,10 @@ const moStr = m => m + " " + tr("unit_mo");
 
 /* ===== Числа и валюта ===== */
 const nf = (n, d) => Number(n).toLocaleString(LOC(), { maximumFractionDigits: d || 0 });
-function rate() { const v = parseInt(String(store.rate || "").replace(/\D/g, ""), 10); return v > 0 ? v : 12000; }
-function short(v) {
-  const s = tr("unit_sep");
-  if (v >= 1e12) return nf(v / 1e12, 2) + s + tr("unit_trn");
-  if (v >= 1e9) return nf(v / 1e9, 2) + s + tr("unit_bln");
-  if (v >= 1e6) return nf(v / 1e6, 2) + s + tr("unit_mln");
-  return null;
-}
-function fmt(u) {
-  if (!Number.isFinite(u)) return "∞";
-  const sign = u < 0 ? "−" : ""; u = Math.abs(u);
-  if (cur === "USD") { const v = u / rate(); return sign + "$" + (short(v) || nf(v, v < 10 ? 2 : v < 100 ? 1 : 0)); }
-  return sign + (short(u) || nf(u)) + " " + tr("unit_sum");
-}
+/* Курс и формат денег — общие для обеих страниц, живут в finance.js */
+const rate = () => FIN.parseRate(store.rate);
+const unitsFor = () => ({ cur, rate: rate(), loc: LOC(), sum: tr("unit_sum"), sep: tr("unit_sep"), mln: tr("unit_mln"), bln: tr("unit_bln"), trn: tr("unit_trn") });
+const fmt = u => FIN.formatMoney(u, unitsFor());
 function fmtAxis(u) {
   let v = cur === "USD" ? u / rate() : u; const p = cur === "USD" ? "$" : "", s = tr("unit_sep");
   if (v >= 1e12) return p + nf(v / 1e12, 1) + s + tr("unit_trn");
@@ -506,6 +541,7 @@ function withVT(cls, fn, origin) {
   add();
   let vt;
   try { vt = document.startViewTransition(fn); } catch (e) { rem(); fn(); return; }
+  vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {});
   if (origin) vt.ready.then(() => {
     const x = origin.x, y = origin.y, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: "cubic-bezier(.65,0,.25,1)", pseudoElement: "::view-transition-new(root)" });
@@ -569,21 +605,31 @@ const FIELDS = {
   r: { k: "pct", d: 14, max: 1000 }, inf: { k: "pct", d: 0, max: 1000 },
   inc: { k: "money", d: 6e6 }, ess: { k: "money", d: 3.3e6 }, pct: { k: "pct", d: 20, max: 100 },
   gT: { k: "money", d: 24e6 }, gN: { k: "mo", d: 24, min: 1, max: 1200, int: 1 }, gS: { k: "money", d: 2e6 }, gR: { k: "pct", d: 12, max: 1000 },
-  lS: { k: "money", d: 9e6 }, lR: { k: "pct", d: 24, max: 1000 }, lN: { k: "mo", d: 12, min: 1, max: 1200, int: 1 }
+  gF: { k: "pct", d: 0, max: 1000 },
+  lS: { k: "money", d: 9e6 }, lR: { k: "pct", d: 24, max: 1000 }, lN: { k: "mo", d: 12, min: 1, max: 1200, int: 1 },
+  lF: { k: "money", d: 0 }, lM: { k: "money", d: 0 }, lX: { k: "money", d: 0 }
 };
+const FREQS = ["month", "year", "end"];
+const freq = () => (FREQS.includes(store.freq) ? store.freq : "month");
+const ltype = () => (store.lt === "diff" ? "diff" : "ann");
+const CTABS = ["comp", "bud", "goal", "loan"];
 const clampF = (f, x) => { x = Math.min(Math.max(x, f.min || 0), f.max || MONEY_MAX); return f.int ? Math.round(x) : x; };
 const V = {};
 Object.keys(FIELDS).forEach(k => { const sv = store.v && store.v[k]; V[k] = typeof sv === "number" && Number.isFinite(sv) ? clampF(FIELDS[k], sv) : FIELDS[k].d; });
 
-/* Открытие по ссылке «Поделиться расчётом»: ?s=…&m=…&cur=…#calc */
+/* Открытие по ссылке: ?s=…&m=…&cur=…&rate=…&tab=…#calc.
+   Параметры ссылки важнее сохранённого расчёта; числа проверяются и ограничиваются. Суммы в ссылке — в сумах. */
 (function applyShared() {
   let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  if (!Object.keys(FIELDS).some(k => q.has(k))) return;
-  Object.keys(FIELDS).forEach(k => { if (!q.has(k)) return; const x = parseFloat(q.get(k)); if (Number.isFinite(x)) V[k] = clampF(FIELDS[k], x); });
-  const c = q.get("cur"); if (c === "USD" || c === "UZS") { cur = c; store.cur = c; }
-  const r = parseInt(q.get("rate"), 10); if (r > 0 && r < 1e9) store.rate = String(r);
-  const tb = q.get("tab"); if (tb === "loan" || tb === "goal") { store.tab = tb; store.ctab = "gl"; }
-  store.v = Object.assign({}, V);
+  let hit = false, vals = false;
+  Object.keys(FIELDS).forEach(k => { if (!q.has(k)) return; const x = parseFloat(q.get(k)); if (Number.isFinite(x)) { V[k] = clampF(FIELDS[k], x); vals = hit = true; } });
+  const c = q.get("cur"); if (c === "USD" || c === "UZS") { cur = c; store.cur = c; store.vz = {}; hit = true; }
+  const r = parseFloat(q.get("rate")); if (r >= FIN.RATE_MIN && r <= FIN.RATE_MAX) { store.rate = String(Math.round(r)); hit = true; }
+  const tb = q.get("tab"); if (CTABS.includes(tb)) { store.ctab = tb; hit = true; }
+  const fq = q.get("cap"); if (FREQS.includes(fq)) { store.freq = fq; hit = true; }
+  const lt = q.get("lt"); if (lt === "ann" || lt === "diff") { store.lt = lt; hit = true; }
+  if (!hit) return;
+  if (vals) store.v = Object.assign({}, V);
   try { history.replaceState(null, "", location.pathname + (location.hash || "#calc")); } catch (e) {}
 })();
 
@@ -600,20 +646,37 @@ function parseNum(str) {
   return parseFloat(s);
 }
 const isMoney = k => FIELDS[k].k === "money";
-const toDisp = k => isMoney(k) && cur === "USD" ? V[k] / rate() : V[k];
-const fromDisp = (k, x) => isMoney(k) && cur === "USD" ? x * rate() : x;
+// внутри всегда сумы; ползунки и поля показывают единицы выбранной валюты
+const toDisp = k => (isMoney(k) ? FIN.toDisplay(V[k], cur, rate()) : V[k]);
+const fromDisp = (k, x) => (isMoney(k) ? FIN.fromDisplay(x, cur, rate()) : x);
 const fracFor = k => FIELDS[k].int ? 0 : isMoney(k) ? (cur === "USD" ? 2 : 0) : 2;
+const unitWord = k => cur === "USD" ? "$" : tr("unit_sum");
 function setIn(k, force) { const el = $(k + "_in"); if (!force && document.activeElement === el) return; el.value = nf(toDisp(k), fracFor(k)); }
 function setUnit(k) {
   const f = FIELDS[k], u = $(k + "_u");
-  u.textContent = f.k === "money" ? (cur === "USD" ? "$" : tr("unit_sum")) : f.k === "pct" ? "%" : f.k === "yr" ? yrWord(V[k]) : tr("unit_mo");
+  u.textContent = f.k === "money" ? unitWord(k) : f.k === "pct" ? "%" : f.k === "yr" ? yrWord(V[k]) : tr("unit_mo");
 }
 function paintRange(r) { const mn = +r.min, mx = +r.max, v = Math.min(Math.max(+r.value, mn), mx); r.style.setProperty("--p", (mx > mn ? (v - mn) / (mx - mn) * 100 : 0) + "%"); }
-function setRange(k) { const r = $(k); r.value = V[k]; paintRange(r); }
+/* Шкала ползунка в единицах показа: для денег — таблица шагов из finance.js, для остального — из разметки. */
+function scaleOf(k, r) {
+  if (isMoney(k)) return FIN.scale(k, cur);
+  if (!r.dataset.max0) r.dataset.max0 = r.max;
+  return { min: +r.min, max: +r.dataset.max0, step: +r.step || 1 };
+}
+/* Число больше шкалы, но в допустимых пределах: шкала расширяется, чтобы следующее движение ползунка не сбросило введённое значение. */
+function fitRange(r, sc, d) { r.min = sc.min; r.step = sc.step; r.max = Math.max(sc.max, Math.ceil(d / sc.step) * sc.step); r.value = d; paintRange(r); }
+function setRange(k) { const r = $(k); fitRange(r, scaleOf(k, r), toDisp(k)); }
 function refreshFields() { Object.keys(FIELDS).forEach(k => { setIn(k); setUnit(k); setRange(k); }); }
+/* Шаг стрелок ↑/↓ в поле: тот же, что у ползунка ($10, $50, $100 …); значение встаёт на сетку шага. */
+function stepField(k, dir) {
+  const st = scaleOf(k, $(k)).step;
+  const nd = isMoney(k) ? FIN.snap(toDisp(k) + dir * st, st) : toDisp(k) + dir * st;
+  V[k] = clampF(FIELDS[k], fromDisp(k, Math.max(0, nd)));
+}
 
 const GROUPS = { s: [calc1], m: [calc1], y: [calc1], r: [calc1], inf: [calc1], inc: [calc2, calcGoal, calcLoan], ess: [calc2], pct: [calc2],
-  gT: [calcGoal], gN: [calcGoal], gS: [calcGoal], gR: [calcGoal], lS: [calcLoan], lR: [calcLoan], lN: [calcLoan] };
+  gT: [calcGoal], gN: [calcGoal], gS: [calcGoal], gR: [calcGoal], gF: [calcGoal],
+  lS: [calcLoan], lR: [calcLoan], lN: [calcLoan], lF: [calcLoan], lM: [calcLoan], lX: [calcLoan] };
 const pending = new Set(); let pendRaf = 0;
 function changed(k) {
   GROUPS[k].forEach(f => pending.add(f));
@@ -624,7 +687,7 @@ function changed(k) {
 function bindFields() {
   Object.keys(FIELDS).forEach(k => {
     const f = FIELDS[k], r = $(k), inp = $(k + "_in"), box = inp.parentNode;
-    r.addEventListener("input", () => { V[k] = clampF(f, +r.value); paintRange(r); setIn(k, true); setUnit(k); changed(k); });
+    r.addEventListener("input", () => { V[k] = clampF(f, fromDisp(k, +r.value)); paintRange(r); setIn(k, true); setUnit(k); changed(k); });
     inp.addEventListener("input", () => {
       const x = parseNum(inp.value);
       if (Number.isNaN(x)) { box.classList.add("bad"); return; }
@@ -637,38 +700,113 @@ function bindFields() {
     inp.addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); inp.blur(); return; }
       if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-        e.preventDefault(); const st = +r.step || 1;
-        V[k] = clampF(f, V[k] + (e.key === "ArrowUp" ? st : -st)); setRange(k); setIn(k, true); setUnit(k); changed(k);
+        e.preventDefault(); stepField(k, e.key === "ArrowUp" ? 1 : -1); setRange(k); setIn(k, true); setUnit(k); changed(k);
       }
     });
     box.addEventListener("click", e => { if (e.target !== inp) inp.focus(); });
   });
-  const rt = $("rate");
-  rt.value = rate();
+  /* Курс доллара — в настройках. Неверное значение подсвечивается и не сохраняется. */
+  const rt = $("rate"), rtBox = rt.parentNode;
+  rt.value = nf(rate());
   rt.addEventListener("input", () => {
-    const d = rt.value.replace(/\D/g, "").slice(0, 9);
-    if (rt.value !== d) rt.value = d;
-    store.rate = d; save();
-    if (cur === "USD") renderMoney();
+    const d = rt.value.replace(/\D/g, "").slice(0, 6), x = +d, ok = x >= FIN.RATE_MIN && x <= FIN.RATE_MAX;
+    rtBox.classList.toggle("bad", !ok); rt.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (ok) setRate(x);
   });
-  rt.addEventListener("blur", () => { rt.value = rate(); });
+  rt.addEventListener("blur", () => { rtBox.classList.remove("bad"); rt.removeAttribute("aria-invalid"); rt.value = nf(rate()); });
+  rt.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); rt.blur(); } });
+}
+/* Новый курс. В режиме долларов суммы в долларах остаются прежними, меняется их цена в сумах. */
+function setRate(x) {
+  const old = rate(); if (x === old) return;
+  if (cur === "USD") Object.keys(FIELDS).forEach(k => { if (isMoney(k)) V[k] = clampF(FIELDS[k], V[k] / old * x); });
+  store.rate = String(x); store.vz = {}; store.v = Object.assign({}, V); save();
+  if (cur === "USD") renderMoney();
+}
+/* Смена валюты. В долларах суммы встают на шаг ползунка; исходные суммы в сумах запоминаются,
+   и при возврате в сумы без правок восстанавливаются точно — без дрейфа UZS → USD → UZS. */
+function switchCur(next) {
+  if (next === cur) return;
+  const R = rate(), memo = {}, old = store.vz && typeof store.vz === "object" ? store.vz : {};
+  Object.keys(FIELDS).forEach(k => {
+    if (!isMoney(k)) return;
+    if (next === "USD") {
+      const nv = clampF(FIELDS[k], FIN.snap(V[k] / R, FIN.scale(k, "USD").step) * R);
+      if (nv !== V[k]) memo[k] = [V[k], nv];
+      V[k] = nv;
+    } else {
+      const m = old[k];
+      if (Array.isArray(m) && Number.isFinite(m[0]) && Math.abs(m[1] - V[k]) < 1e-6) V[k] = clampF(FIELDS[k], m[0]);
+    }
+  });
+  store.vz = memo; cur = next; store.cur = cur; store.v = Object.assign({}, V); save();
+  renderAll();
 }
 
 /* ===== Калькулятор сложного процента ===== */
 let lastPts = [], selIdx = -1;
 function calc1() {
-  const y = V.y, R = FIN.compound(V.s, V.m, y, V.r, V.inf), pts = R.points, huge = !R.finite;
+  const y = V.y, R = FIN.compound(V.s, V.m, y, V.r, V.inf, freq()), pts = R.points, huge = !R.finite;
   lastPts = pts;
   put("oT", R.total); put("oO", R.own); put("oI", R.interest);
   $("oTk").textContent = tr("st_total")(yrStr(y));
   const share = R.finite && R.total > 0 ? Math.max(0, Math.min(1, R.own / R.total)) : 1;
   $("oSo").style.flexGrow = share.toFixed(4); $("oSi").style.flexGrow = (1 - share).toFixed(4);
   scenariosRender();
+  $("oCap").textContent = huge ? "" : freq() === "end" ? tr("cap_none") : tr("cap_gain")(fmt(R.capGain));
+  $("treeLink").href = treeHref(); $("heroTree").href = treeHref();
+  presetsRender();
   const rb = $("oReal");
   if (V.inf > 0 && !huge) { rb.hidden = false; rb.innerHTML = tr("inf_msg")(esc(pctStr(V.inf)), esc(yrStr(y)), esc(fmt(R.real))); }
   else rb.hidden = true;
   drawChart(pts, huge);
   renderGarden(R, 1 - share);
+}
+
+/* Ссылка на 3D-дерево с текущим расчётом: валюта, курс, срок, старт, взнос и ставка */
+function treeHref() {
+  const p = new URLSearchParams({ s: String(Math.round(V.s)), m: String(Math.round(V.m)), y: String(V.y), r: String(V.r), cur, rate: String(rate()) });
+  return "tree.html?" + p.toString();
+}
+
+/* Переключатели-радиогруппы (капитализация, схема кредита): стрелки, Home/End, aria-checked */
+function radioGroup(box, attr, get, set) {
+  const btns = $$("button", box);
+  const paint = () => { const v = get(); btns.forEach(b => { const on = b.dataset[attr] === v; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; }); segThumb(box); };
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => { set(b.dataset[attr]); paint(); });
+    b.addEventListener("keydown", e => {
+      const k = e.key, n = btns.length;
+      const j = k === "ArrowRight" || k === "ArrowDown" ? (i + 1) % n : k === "ArrowLeft" || k === "ArrowUp" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+      if (j < 0) return;
+      e.preventDefault(); set(btns[j].dataset[attr]); paint(); btns[j].focus();
+    });
+  });
+  paint();
+  return paint;
+}
+const paintCap = radioGroup($("capSeg"), "f", freq, v => { store.freq = v; save(); calc1(); });
+const paintLType = radioGroup($("lType"), "lt", ltype, v => { store.lt = v; save(); calcLoan(); });
+
+/* Примеры расчёта. В долларах сумма переводится по курсу и встаёт на шаг ползунка. */
+const presetVal = (k, uzs) => isMoney(k) && cur === "USD" ? FIN.snap(uzs / rate(), FIN.scale(k, "USD").step) * rate() : uzs;
+const PRESETS = [
+  { set: { m: 300e3 }, label: () => tr("pre_student")(fmtAxis(presetVal("m", 300e3))) },
+  { set: { m: 1e6 }, label: () => tr("pre_first")(fmtAxis(presetVal("m", 1e6))) },
+  { set: { y: 15 }, label: () => tr("pre_mort") }
+];
+function presetsRender() {
+  const box = $("presets");
+  if (!box.children.length) PRESETS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.p = i;
+    b.addEventListener("click", () => { Object.entries(p.set).forEach(([k, v]) => { V[k] = clampF(FIELDS[k], presetVal(k, v)); setIn(k, true); setRange(k); setUnit(k); changed(k); }); });
+    box.appendChild(b);
+  });
+  $$("button", box).forEach(b => {
+    const p = PRESETS[+b.dataset.p], on = Object.entries(p.set).every(([k, v]) => Math.abs(V[k] - presetVal(k, v)) < 1e-6);
+    b.textContent = p.label(); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 
 /* Плоды размещены в развилках ветвей, в координатах иллюстрации.
@@ -689,27 +827,60 @@ const fruits = branches.map(([x, y], i) => {
 const gardenInputs = { m: $("gardenM"), y: $("gardenY") };
 Object.entries(gardenInputs).forEach(([key, slider]) => {
   slider.addEventListener("input", () => {
-    V[key] = clampF(FIELDS[key], +slider.value);
+    V[key] = clampF(FIELDS[key], fromDisp(key, +slider.value));
     setRange(key); setUnit(key); setIn(key, true);
     changed(key);
   });
 });
 function renderGarden(result, share) {
-  const monthly = cur === "USD" ? "$" + nf(toDisp("m"), 2) : nf(V.m) + " " + tr("unit_sum");
+  const d = toDisp("m"), monthly = cur === "USD" ? "$" + nf(d, d < 100 ? 2 : 0) : nf(V.m) + " " + tr("unit_sum");
   $("monthly").textContent = monthly;
   $("duration").textContent = yrStr(V.y);
-  for (const [key, slider] of Object.entries(gardenInputs)) {
-    slider.value = V[key];
-    slider.setAttribute("aria-valuetext", key === "m" ? monthly : yrStr(V.y));
-    paintRange(slider);
-  }
+  fitRange(gardenInputs.m, FIN.scale("gm", cur), d);
+  gardenInputs.y.value = V.y; paintRange(gardenInputs.y);
+  gardenInputs.m.setAttribute("aria-valuetext", monthly);
+  gardenInputs.y.setAttribute("aria-valuetext", yrStr(V.y));
   $("basis").textContent = tr("basis")(fmt(V.s), pctStr(V.r));
   $("hcK").textContent = tr("st_total")(yrStr(V.y));
   $("hcT").textContent = fmt(result.total);
   $("hcI").textContent = result.finite ? tr("harvest")(fmt(result.interest), nf(share * 100, 1)) : tr("c1_huge");
-  const count = result.finite ? Math.round(share * fruits.length) : 0;
+  const count = FIN.ripeFruits(result.finite ? share : 0, fruits.length);
   fruits.forEach((fruit, i) => fruit.classList.toggle("ripe", i < count));
+  $("hcF").textContent = tr("fr_ripe")(count, fruits.length);
+  if (!estPop.hidden) estFill(false);
 }
+
+/* Быстрая правка стартовой суммы и доходности прямо на первом экране — общие значения с калькулятором */
+const estPop = $("estPop"), condBtn = $("conditions");
+function estFill(force) {
+  const s = $("es_in"), r = $("er_in");
+  if (force || document.activeElement !== s) s.value = nf(toDisp("s"), fracFor("s"));
+  if (force || document.activeElement !== r) r.value = nf(V.r, 2);
+  $("es_u").textContent = unitWord("s");
+}
+function estOpen(open) {
+  if (estPop.hidden === !open) return;
+  estPop.hidden = !open; condBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) { estFill(true); const i = $("es_in"); i.focus(); i.select(); }
+}
+[["es_in", "s"], ["er_in", "r"]].forEach(([id, k]) => {
+  const inp = $(id), box = inp.parentNode;
+  const apply = () => { setIn(k, true); setRange(k); setUnit(k); changed(k); };
+  inp.addEventListener("input", () => {
+    const x = parseNum(inp.value);
+    if (Number.isNaN(x)) { box.classList.add("bad"); return; }
+    box.classList.remove("bad"); V[k] = clampF(FIELDS[k], fromDisp(k, x)); apply();
+  });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); estOpen(false); condBtn.focus(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); stepField(k, e.key === "ArrowUp" ? 1 : -1); apply(); estFill(true); }
+  });
+  inp.addEventListener("blur", () => { box.classList.remove("bad"); estFill(true); });
+});
+condBtn.addEventListener("click", () => estOpen(estPop.hidden));
+$("estDone").addEventListener("click", () => { estOpen(false); condBtn.focus(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !estPop.hidden) { estOpen(false); condBtn.focus(); } });
+document.addEventListener("click", e => { if (!estPop.hidden && !estPop.contains(e.target) && !condBtn.contains(e.target)) estOpen(false); });
 function openEstimate() {
   menu(false);
   setCTab("comp");
@@ -718,12 +889,11 @@ function openEstimate() {
   $("ctComp").focus({preventScroll: true});
 }
 $("explore").addEventListener("click", openEstimate);
-$("conditions").addEventListener("click", openEstimate);
 /* График «Влияние времени»: вложения (снизу), доход от процентов (сверху), пунктир — с учётом инфляции */
 let chartGeo = null;
 function drawChart(pts, huge) {
   const svg = $("chart");
-  if (huge) { svg.innerHTML = ""; chartGeo = null; $("chartTip").textContent = tr("c1_huge"); $("chartTip").classList.add("on", "static"); return; }
+  if (huge) { svg.innerHTML = ""; chartGeo = null; $("chartTip").textContent = tr("c1_huge"); $("chartTip").style.transform = ""; $("chartTip").classList.add("on", "static"); return; }
   $("chartTip").classList.remove("static");
   const cw = Math.round(svg.getBoundingClientRect().width) || 640, W = Math.max(280, Math.min(820, cw)), H = W < 480 ? 220 : 270;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -780,7 +950,7 @@ function setChartTip(i) { markBar(i); }
 })();
 /* Сравнение сценариев: ставка ниже на 6 п. п. и старт на 3 года позже — те же формулы finance.js */
 function scenariosRender() {
-  const box = $("scn"), S = FIN.scenarios(V.s, V.m, V.y, V.r), b = S.base;
+  const box = $("scn"), S = FIN.scenarios(V.s, V.m, V.y, V.r, freq()), b = S.base;
   if (!b.finite) { box.innerHTML = ""; return; }
   const rows = [];
   if (V.r > 0) rows.push({ n: tr("scn_low")(pctStr(S.low.rate)), v: S.low.total, d: tr("scn_lr")(fmt(b.total - S.low.total)) });
@@ -815,63 +985,76 @@ function setNote(el, content, cls, html) {
 
 /* ===== Цель ===== */
 function calcGoal() {
-  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), n = V.gN, T = V.gT, pmt = G.pmt;
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR, V.gF), n = V.gN, T = G.target, pmt = G.pmt;
   put("gP", pmt); put("gO", G.own); put("gI", G.interest);
+  const infOn = V.gF > 0 && G.status !== "empty";
+  $("gTrRow").hidden = !infOn; if (infOn) put("gTr", T);
   if (G.status === "empty") setNote($("gNote"), tr("goal_empty"), "", false);
   else if (G.status === "done") setNote($("gNote"), tr("goal_done"), "ok", false);
   else {
     let t = tr("goal_msg")(esc(fmt(pmt)), esc(moStr(n)), esc(fmt(T)));
+    if (infOn) t += esc(tr("goal_inf")(fmt(G.today), fmt(T), moStr(n)));
     if (V.inc > 0) t += tr("goal_share")(esc(pctStr(pmt / V.inc * 100)));
     setNote($("gNote"), t, pmt / Math.max(V.inc, 1) > .5 && V.inc > 0 ? "warn" : "", true);
   }
 }
 
 /* ===== Кредит ===== */
+const loanOpt = (type, extra) => ({ type, feeOnce: V.lF, feeMonthly: V.lM, extra });
+let lastLoan = null;
 function calcLoan() {
-  const S = V.lS, Lr = FIN.loan(S, V.lR, V.lN), A = Lr.pmt;
-  put("lP", A); put("lO", Lr.over); put("lT", Lr.total);
-  const bar = $("lBar");
+  const S = V.lS, t = ltype(), L = FIN.loan(S, V.lR, V.lN, loanOpt(t, V.lX)), alt = FIN.loan(S, V.lR, V.lN, loanOpt(t === "diff" ? "ann" : "diff", 0));
+  lastLoan = L;
+  put("lP", L.first); put("lO", L.over); put("lT", L.total);
+  const pr = $("lPr");
+  pr.hidden = !(t === "diff" && S > 0); if (!pr.hidden) pr.textContent = tr("l_range")(fmt(L.last), fmt(L.first));
+  $("lApr").textContent = L.apr === null ? tr("l_apr_na") : tr("l_apr_v")(pctStr(L.apr));
+  // тело кредита — сплошной заливкой, проценты и комиссии — штриховкой
+  const tot = S + L.over, bs = tot > 0 ? S / tot : 1;
+  $("lSb").style.flexGrow = bs.toFixed(4); $("lSi").style.flexGrow = (1 - bs).toFixed(4);
+  $("lSbv").textContent = fmt(S); $("lSiv").textContent = fmt(L.over);
+  const d = Math.abs(alt.over - L.over);
+  $("lCmp").textContent = S > 0 && d > 0.5 ? tr(t === "ann" ? "l_cmp_ann" : "l_cmp_diff")(fmt(alt.over), fmt(d)) : "";
+  $("lEarly").textContent = L.early ? tr("l_early_out")(moStr(L.early.monthsSaved), fmt(L.early.interestSaved)) : tr("l_early_none");
+  const bar = $("lBar"), A = L.first + L.feeMonthly;
   if (V.inc > 0 && S > 0) {
     const D = FIN.debtLoad(A, V.inc), p = D.pct, lvl = D.level === "ok" ? "" : D.level;
     bar.style.width = Math.min(100, p / 50 * 100) + "%"; bar.className = lvl;
-    let t = tr("loan_load")(esc(pctStr(p))) + (lvl === "" ? tr("loan_ok") : lvl === "mid" ? tr("loan_mid") : tr("loan_bad"));
-    if (V.lR === 0) t += tr("loan_zero");
-    setNote($("lNote"), t, lvl === "bad" ? "warn" : lvl === "" ? "ok" : "", true);
+    let tx = tr("loan_load")(esc(pctStr(p))) + (lvl === "" ? tr("loan_ok") : lvl === "mid" ? tr("loan_mid") : tr("loan_bad"));
+    if (V.lR === 0) tx += tr("loan_zero");
+    setNote($("lNote"), tx, lvl === "bad" ? "warn" : lvl === "" ? "ok" : "", true);
   } else {
     bar.style.width = "0%"; bar.className = "";
     setNote($("lNote"), tr("loan_noinc"), "", false);
   }
 }
+/* «+10% к платежу»: досрочный взнос на шаге ползунка */
+$("lX10").addEventListener("click", () => {
+  if (!lastLoan) return;
+  const st = FIN.scale("lX", cur).step, x = Math.max(st, FIN.snap(FIN.toDisplay(lastLoan.first * .1, cur, rate()), st));
+  V.lX = clampF(FIELDS.lX, fromDisp("lX", x)); setIn("lX", true); setRange("lX"); setUnit("lX"); changed("lX");
+});
+$("lLesson").addEventListener("click", () => openLessonAt(7));
 
-/* Вкладки калькуляторов */
-const CT = { comp: "cpComp", bud: "budgetCard", gl: "glCard" };
+/* Вкладки калькуляторов: выбранная запоминается, открывается по ссылке ?tab=…#calc */
+const CT = { comp: "cpComp", bud: "budgetCard", goal: "goalCard", loan: "loanCard" };
 function setCTab(t, focus) {
+  if (t === "gl") t = store.tab === "loan" ? "loan" : "goal";   // старое сохранение: общая вкладка «Цель и кредит»
   if (!CT[t]) t = "comp";
   Object.keys(CT).forEach(k => { $(CT[k]).hidden = k !== t; });
   $$("#calcTabs button").forEach(b => { const on = b.dataset.ct === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
   store.ctab = t; save();
   segThumb($("calcTabs"));
-  if (t === "comp") { calc1(); growChart(); } else if (t === "gl") segThumb($("c3tabs"));
+  if (t === "comp") { calc1(); growChart(); paintCap(); } else if (t === "loan") paintLType();
 }
 $$("#calcTabs button").forEach((b, i, all) => {
   b.addEventListener("click", () => setCTab(b.dataset.ct));
   b.addEventListener("keydown", e => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault(); const j = (i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length; setCTab(all[j].dataset.ct, true);
+    const k = e.key, n = all.length;
+    const j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault(); setCTab(all[j].dataset.ct, true);
   });
-});
-
-/* Вкладки «Цель / Кредит» */
-function setTab(t) {
-  const goal = t !== "loan";
-  $("pGoal").hidden = !goal; $("pLoan").hidden = goal;
-  $$("#c3tabs button").forEach(b => { const on = (b.dataset.tab === "goal") === goal; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
-  store.tab = goal ? "goal" : "loan"; save();
-  segThumb($("c3tabs"));
-}
-$$("#c3tabs button").forEach(b => {
-  b.addEventListener("click", () => setTab(b.dataset.tab));
-  b.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); const t = b.dataset.tab === "goal" ? "loan" : "goal"; setTab(t); $(t === "goal" ? "tabGoal" : "tabLoan").focus(); } });
 });
 
 /* ===== Уроки ===== */
@@ -886,7 +1069,7 @@ ru: [
   ex: "Жасур, 24 года, тратит на обязательное [[3500000]] в месяц. Подушка на 3 месяца — [[10500000]], на 6 месяцев — [[21000000]]. Он хранит деньги на вкладе, который можно пополнять и снимать без потери процентов: доход чуть ниже, зато деньги доступны в тот же день.",
   ch: ["Посчитайте обязательные расходы за месяц и умножьте на 3", "Откройте отдельный счёт, не связанный с повседневной картой", "Выберите вклад или счёт, с которого деньги можно снять за 1–2 дня", "Сначала соберите подушку и только потом инвестируйте", "Если вы студент без дохода — начните с запаса на один месяц"] },
 { t: "Кредиты, рассрочки и ловушка «купи сейчас — плати потом»", tag: "Долги", min: 7,
-  intro: "Рассрочка «без переплат» кажется удобной, но незаметно забирает будущий доход. Главное — долговая нагрузка: какая часть дохода уходит на платежи по долгам. До 30% считается допустимым, до 15–20% — комфортным. Платёж можно посчитать в калькуляторе «Цель и кредит».",
+  intro: "Рассрочка «без переплат» кажется удобной, но незаметно забирает будущий доход. Главное — долговая нагрузка: какая часть дохода уходит на платежи по долгам. До 30% считается допустимым, до 15–20% — комфортным. Платёж можно посчитать на вкладке «Кредит и рассрочка».",
   ex: "Мадина, 21 год, студентка, купила смартфон за [[9000000]] в рассрочку на 12 месяцев — по [[750000]] в месяц. Потом добавила наушники и ноутбук. При доходе [[4000000]] платежи выросли до [[1900000]] в месяц — почти половина дохода. Теперь ей нечем пополнять подушку.",
   ch: ["Складывайте все ежемесячные платежи, а не только крупные", "Следите, чтобы платежи по долгам были не больше 30% дохода", "Смотрите на итоговую стоимость и штрафы за просрочку", "Спросите себя: купил(а) бы я это, если бы платил(а) всю сумму сразу?", "Не берите новую рассрочку, пока не закрыли прошлую"] },
 { t: "Инвестиции и инфляция простыми словами", tag: "Инвестиции", min: 8,
@@ -920,7 +1103,7 @@ en: [
   ex: "Jasur, 24, spends [[3500000]] a month on essentials. A 3-month cushion is [[10500000]], a 6-month one is [[21000000]]. He keeps it in a deposit he can top up and withdraw from without losing interest: a slightly lower return, but the money is available the same day.",
   ch: ["Add up a month of essential costs and multiply by 3", "Open a separate account not linked to your everyday card", "Choose a deposit or account you can withdraw from in 1–2 days", "Build the cushion first, then invest", "If you're a student without income, start with one month of costs"] },
 { t: "Loans, Installments & the “Buy Now, Pay Later” Trap", tag: "Debt", min: 7,
-  intro: "A “0% interest” installment plan feels easy, but it quietly takes away future income. What matters is your debt load — the share of income that goes to debt payments. Up to 30% is acceptable, up to 15–20% is comfortable. You can work out the payment in the Goal & Loan calculator.",
+  intro: "A “0% interest” installment plan feels easy, but it quietly takes away future income. What matters is your debt load — the share of income that goes to debt payments. Up to 30% is acceptable, up to 15–20% is comfortable. You can work out the payment on the Loans & Installments tab.",
   ex: "Madina, 21, a student, bought a phone for [[9000000]] on a 12-month plan — [[750000]] a month. Then she added headphones and a laptop. On a [[4000000]] income, her payments grew to [[1900000]] a month — almost half. Now she has nothing left for her cushion.",
   ch: ["Add up all monthly payments, not just the big ones", "Keep debt payments at no more than 30% of your income", "Check the total price and late-payment fees", "Ask yourself: would I buy this if I had to pay the full price now?", "Don't take a new installment plan until the last one is paid off"] },
 { t: "Investing & Inflation in Plain Words", tag: "Investing", min: 8,
@@ -954,7 +1137,7 @@ uz: [
   ex: "24 yoshli Jasur har oy majburiy xarajatlarga [[3500000]] sarflaydi. 3 oylik yostiqcha — [[10500000]], 6 oylik — [[21000000]]. U pulni foizini yo‘qotmasdan to‘ldirish va yechib olish mumkin bo‘lgan omonatda saqlaydi: daromadi biroz past, lekin pul o‘sha kuniyoq qo‘lida bo‘ladi.",
   ch: ["Bir oylik majburiy xarajatlarni hisoblang va 3 ga ko‘paytiring", "Kundalik kartaga bog‘lanmagan alohida hisob oching", "Pulni 1–2 kunda yechib olish mumkin bo‘lgan omonat yoki hisobni tanlang", "Avval yostiqchani yig‘ing, keyin investitsiya qiling", "Daromadsiz talaba bo‘lsangiz — bir oylik zaxiradan boshlang"] },
 { t: "Kreditlar, muddatli to‘lovlar va «hozir ol — keyin to‘la» tuzog‘i", tag: "Qarzlar", min: 7,
-  intro: "«Ortiqcha to‘lovsiz» muddatli to‘lov qulay ko‘rinadi, lekin kelajakdagi daromadni sezdirmay olib qo‘yadi. Eng muhimi — qarz yuki: daromadning qancha qismi qarz to‘lovlariga ketishi. 30% gacha — maqbul, 15–20% gacha — qulay. To‘lovni «Maqsad va kredit» kalkulyatorida hisoblash mumkin.",
+  intro: "«Ortiqcha to‘lovsiz» muddatli to‘lov qulay ko‘rinadi, lekin kelajakdagi daromadni sezdirmay olib qo‘yadi. Eng muhimi — qarz yuki: daromadning qancha qismi qarz to‘lovlariga ketishi. 30% gacha — maqbul, 15–20% gacha — qulay. To‘lovni «Kredit va muddatli to‘lov» bo‘limida hisoblash mumkin.",
   ex: "21 yoshli talaba Madina narxi [[9000000]] bo‘lgan smartfonni 12 oyga muddatli to‘lovga oldi — oyiga [[750000]] dan. Keyin quloqchin va noutbuk ham qo‘shildi. [[4000000]] daromadda oylik to‘lovlar [[1900000]] ga yetdi — deyarli yarmi. Endi yostiqchaga pul qolmayapti.",
   ch: ["Faqat kattalarini emas, barcha oylik to‘lovlarni qo‘shib hisoblang", "Qarz to‘lovlari daromadning 30% idan oshmasin", "Yakuniy narx va kechiktirish jarimalarini tekshiring", "O‘zingizdan so‘rang: butun summani hozir to‘lashim kerak bo‘lsa, buni olarmidim?", "Avvalgisini yopmaguncha yangi muddatli to‘lov olmang"] },
 { t: "Investitsiya va inflyatsiya oddiy tilda", tag: "Investitsiya", min: 8,
@@ -1217,7 +1400,7 @@ ru: [
   ["Подушка безопасности", "Запас денег на 3–6 месяцев обязательных расходов — на случай потери дохода или срочных трат."],
   ["Депозит (вклад)", "Деньги, которые вы кладёте в банк под процент на определённый срок. Надёжно, но доход ограничен."],
   ["BNPL", "«Купи сейчас — плати потом». Рассрочка, которая подталкивает покупать больше, чем позволяет бюджет."],
-  ["Финансовая цель", "Конкретная сумма и срок: «накопить [[12000000]] за 12 месяцев». Без суммы и даты цель остаётся мечтой. Посчитать взнос поможет калькулятор «Цель и кредит»."],
+  ["Финансовая цель", "Конкретная сумма и срок: «накопить [[12000000]] за 12 месяцев». Без суммы и даты цель остаётся мечтой. Посчитать взнос поможет вкладка «Цель»."],
   ["Капитализация процентов", "Начисленные проценты добавляются к вкладу, и дальше проценты считаются уже на бо́льшую сумму. Чем чаще капитализация, тем больше итог."],
   ["Реальная доходность", "Доходность за вычетом инфляции. Если вклад приносит 14% в год, а цены растут на 9%, на самом деле ваши деньги растут примерно на 4,6%."],
   ["Аннуитетный платёж", "Одинаковый ежемесячный платёж по кредиту на весь срок. В начале в нём больше процентов, в конце — больше основного долга."],
@@ -1237,7 +1420,7 @@ en: [
   ["Emergency Fund", "Savings for 3–6 months of essential costs — in case you lose income or face an urgent expense."],
   ["Bank Deposit", "Money you put in a bank at an interest rate for a set period. Safe, but the return is limited."],
   ["BNPL", "“Buy Now, Pay Later”. Installment plans that push you to buy more than your budget allows."],
-  ["Financial Goal", "A specific amount and deadline: “save [[12000000]] in 12 months”. Without an amount and a date, a goal is just a dream. The Goal & Loan calculator will work out the monthly amount."],
+  ["Financial Goal", "A specific amount and deadline: “save [[12000000]] in 12 months”. Without an amount and a date, a goal is just a dream. The Goal tab will work out the monthly amount."],
   ["Interest Capitalization", "Earned interest is added to the deposit, so next time interest is paid on a bigger amount. The more often it happens, the bigger the result."],
   ["Real Return", "Your return minus inflation. If a deposit pays 14% a year and prices rise 9%, your money really grows by about 4.6%."],
   ["Annuity Payment", "The same monthly loan payment for the whole period. Early payments are mostly interest; later ones are mostly the loan itself."],
@@ -1257,7 +1440,7 @@ uz: [
   ["Xavfsizlik yostiqchasi", "3–6 oylik majburiy xarajatlarga yetadigan pul zaxirasi — daromad yo‘qolganda yoki shoshilinch xarajat chiqqanda."],
   ["Depozit (omonat)", "Ma’lum muddatga foiz evaziga bankka qo‘yilgan pul. Ishonchli, lekin daromadi cheklangan."],
   ["BNPL", "«Hozir ol — keyin to‘la». Byudjetdan ko‘proq xarid qilishga undaydigan muddatli to‘lov."],
-  ["Moliyaviy maqsad", "Aniq summa va muddat: «12 oyda [[12000000]] yig‘ish». Summa va sanasiz maqsad shunchaki orzu bo‘lib qoladi. Oylik badalni «Maqsad va kredit» kalkulyatori hisoblab beradi."],
+  ["Moliyaviy maqsad", "Aniq summa va muddat: «12 oyda [[12000000]] yig‘ish». Summa va sanasiz maqsad shunchaki orzu bo‘lib qoladi. Oylik badalni «Maqsad» bo‘limi hisoblab beradi."],
   ["Foizlarni kapitallashtirish", "Hisoblangan foizlar omonatga qo‘shiladi va keyingi foizlar kattaroq summaga hisoblanadi. Bu qancha tez-tez bo‘lsa, natija shuncha katta."],
   ["Real daromadlilik", "Inflyatsiya chegirilgandagi daromad. Omonat yiliga 14% bersa-yu, narxlar 9% oshsa, aslida pulingiz taxminan 4,6% ga ko‘payadi."],
   ["Annuitet to‘lov", "Butun muddat davomida bir xil oylik kredit to‘lovi. Boshida unda foiz ko‘proq, oxirida esa asosiy qarz ko‘proq bo‘ladi."],
@@ -1458,25 +1641,36 @@ window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(()
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECS.includes(h)) goTo(h, true); });
 $$(".bar button[data-v]").forEach(b => b.addEventListener("click", () => { userScrolled = true; menu(false); goTo(b.dataset.v, true); }));
 
-/* ===== Мобильное меню ===== */
-const bar = document.querySelector("#hdr .bar"), menuBtn = $("menuBtn");
+/* ===== Меню и настройки =====
+   Шире 1024px: все разделы в строке, настройки (тема, валюта, курс) — во всплывающей панели.
+   До 1024px: одно меню с разделами и настройками; фон не прокручивается, пока оно открыто. */
+const bar = document.querySelector("#hdr .bar"), menuBtn = $("menuBtn"), setBtn = $("setBtn");
+const NARROW = "(max-width: 1024px)";
 function menu(open) {
   if (!bar.classList.contains("open") && !open) return;
   bar.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  if (open) {
-    allSegs();
-    const panel = innerWidth <= 900 ? $("nav") : $("extraMenu");
-    panel.querySelector("button").focus({ preventScroll: true });
-  }
+  root.classList.toggle("menu-lock", open);
+  if (open) { allSegs(); $("nav").querySelector("button").focus({ preventScroll: true }); }
+}
+function settings(open) {
+  if (!bar.classList.contains("set-open") && !open) return;
+  bar.classList.toggle("set-open", open);
+  setBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) { allSegs(); $("extraMenu").querySelector("button").focus({ preventScroll: true }); }
 }
 menuBtn.addEventListener("click", () => menu(!bar.classList.contains("open")));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && bar.classList.contains("open")) { menu(false); menuBtn.focus(); } });
-document.addEventListener("click", e => { if (bar.classList.contains("open") && !bar.contains(e.target)) menu(false); });
-bar.addEventListener("focusout", e => {
-  if (e.relatedTarget && !bar.contains(e.relatedTarget)) menu(false);
+setBtn.addEventListener("click", () => settings(!bar.classList.contains("set-open")));
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (bar.classList.contains("open")) { menu(false); menuBtn.focus(); }
+  else if (bar.classList.contains("set-open")) { settings(false); setBtn.focus(); }
 });
-matchMedia("(max-width: 900px)").addEventListener("change", () => menu(false));
+document.addEventListener("click", e => { if (!bar.contains(e.target)) { menu(false); settings(false); } });
+bar.addEventListener("focusout", e => {
+  if (e.relatedTarget && !bar.contains(e.relatedTarget)) { menu(false); settings(false); }
+});
+matchMedia(NARROW).addEventListener("change", () => { menu(false); settings(false); });
 
 $("logoBtn").addEventListener("click", () => { menu(false); goTo("home", true); });
 $("toTop").addEventListener("click", () => { menu(false); goTo("home", true); });
@@ -1531,7 +1725,8 @@ function unlock(id, silent) {
 function shareURL() {
   const p = new URLSearchParams();
   Object.keys(FIELDS).forEach(k => p.set(k, String(Math.round(V[k] * 100) / 100)));
-  p.set("cur", cur); p.set("rate", String(rate())); p.set("tab", store.tab === "loan" ? "loan" : "goal");
+  p.set("cur", cur); p.set("rate", String(rate())); p.set("tab", CTABS.includes(store.ctab) ? store.ctab : "comp");
+  p.set("cap", freq()); p.set("lt", ltype());
   return location.origin + location.pathname + "?" + p.toString() + "#calc";
 }
 function copyText(t) {
@@ -1551,10 +1746,10 @@ function flashEl(el) { if (!el || RM) return; el.classList.remove("flash"); void
 function openLessonAt(i) { goTo("learn", true); setTimeout(() => openL(i), RM ? 0 : 650); }
 function runTool(tool) {
   if (tool === "quiz") { goTo("quiz", true); return; }
-  if (tool === "loan" || tool === "goal") setTab(tool);
-  setCTab(tool === "budget" ? "bud" : "gl");
+  const t = tool === "budget" ? "bud" : tool === "loan" ? "loan" : "goal";
+  setCTab(t);
   goTo("calc", true);
-  setTimeout(() => flashEl($(tool === "budget" ? "budgetCard" : "glCard")), RM ? 0 : 700);
+  setTimeout(() => flashEl($(CT[t])), RM ? 0 : 700);
 }
 function startRender() {
   [["stStatus", "status"], ["stGoal", "goal"]].forEach(([id, key]) => $$("#" + id + " button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === START[key] ? "true" : "false")));
@@ -1677,10 +1872,12 @@ function planHTML() {
   const e = x => esc(x), f = x => esc(fmt(x));
   // все расчёты — из finance.js, те же, что в калькуляторах
   const B = FIN.budget(V.inc, V.ess, V.pct), inc = B.income, ess = B.essentials, goal = B.goal, free = B.free;
-  const C = FIN.compound(V.s, V.m, V.y, V.r, V.inf), b = C.total, real = V.inf > 0 && C.finite ? C.real : null;
-  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR), gp = G.pmt;
-  const LN = FIN.loan(V.lS, V.lR, V.lN), lp = LN.pmt;
-  const load = inc > 0 ? FIN.debtLoad(lp, inc).pct : null;
+  const C = FIN.compound(V.s, V.m, V.y, V.r, V.inf, freq()), b = C.total, real = V.inf > 0 && C.finite ? C.real : null;
+  const C0 = FIN.compound(V.s, V.m, V.y, V.r, 0, freq());
+  const G = FIN.goal(V.gT, V.gN, V.gS, V.gR, V.gF), gp = G.pmt;
+  const LN = FIN.loan(V.lS, V.lR, V.lN, loanOpt(ltype(), 0)), lp = LN.first;
+  const load = inc > 0 ? FIN.debtLoad(lp + LN.feeMonthly, inc).pct : null;
+  const site = ((document.querySelector('link[rel="canonical"]') || {}).href || location.origin + location.pathname).replace(/^https?:\/\//, "").replace(/\/$/, "");
   // рекомендации (до трёх)
   const recs = [];
   if (inc > 0 && free < 0) recs.push(tr("rec_over")); else if (inc > 0 && ess / inc > .6) recs.push(tr("rec_ess"));
@@ -1692,16 +1889,16 @@ function planHTML() {
   const pct = x => inc > 0 ? ` <small>(${e(pctStr(x / inc * 100))}%)</small>` : "";
   const date = new Date().toLocaleDateString(LOC(), { day: "numeric", month: "long", year: "numeric" });
   return `<div class="plan">
-    <div class="pl-head"><svg class="pl-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7"/><path d="M9 11v12h14"/><path d="M13 19l4-4 3 3 4-5"/></svg><div><h2>${e(tr("plan_title"))}</h2><p class="hint">${e(tr("plan_date")(date))}</p></div></div>
+    <div class="pl-head"><img class="pl-logo" src="seed.svg" width="32" height="35" alt=""><div><h2>${e(tr("plan_title"))}</h2><p class="hint">${e(tr("plan_date")(date))}</p></div></div>
     <div class="pl-grid">
       <section><h3>${e(tr("plan_s_budget"))}</h3>${row(tr("plan_income"), f(inc))}${row(tr("plan_ess"), f(ess) + pct(ess))}${row(tr("plan_goals"), f(goal) + pct(goal))}${row(tr("plan_free"), f(free) + pct(free), free < 0 ? "bad" : "")}</section>
       <section><h3>${e(tr("plan_s_cushion"))}</h3>${row(tr("plan_c3"), f(B.cushion3.target))}${row(tr("plan_c6"), f(B.cushion6.target))}<p class="pl-sub">${e(B.cushion3.months != null ? tr("plan_c_time")(B.cushion3.months) : tr("plan_c_none"))}</p></section>
-      <section><h3>${e(tr("plan_s_save"))}</h3><p class="pl-sub">${e(tr("plan_save_line")(fmt(V.m), yrStr(V.y), pctStr(V.r)))}</p>${row(tr("plan_total"), f(b), "hl")}${real !== null ? row(tr("plan_real"), f(real)) : ""}</section>
-      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(G.status === "empty" ? tr("goal_empty") : tr("plan_goal_done"))}</p>`}</section>
-      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("plan_pay"), f(lp), "hl")}${row(tr("plan_over"), f(LN.over))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
+      <section><h3>${e(tr("plan_s_save"))}</h3><p class="pl-sub">${e(tr("plan_save_line")(fmt(V.m), yrStr(V.y), pctStr(V.r)))}</p>${row(tr("plan_total"), f(b), "hl")}${C0.finite && freq() !== "end" ? `<p class="pl-sub">${e(tr("cap_gain")(fmt(C0.capGain)))} · ${e(tr("cap_l"))}: ${e(tr({ month: "cap_m", year: "cap_y", end: "cap_e" }[freq()]))}</p>` : ""}${real !== null ? row(tr("plan_real"), f(real)) : ""}</section>
+      <section><h3>${e(tr("plan_s_goal"))}</h3><p class="pl-sub">${e(tr("plan_goal_line")(fmt(V.gT), moStr(V.gN)))}</p>${V.gF > 0 && G.status !== "empty" ? row(tr("g_out_tr") + " (" + pctStr(V.gF) + "%)", f(G.target)) : ""}${gp > 0 ? row(tr("plan_goal_pm"), f(gp), "hl") + (inc > 0 ? `<p class="pl-sub">${tr("goal_share")(e(pctStr(gp / inc * 100)))}</p>` : "") : `<p class="pl-sub">${e(G.status === "empty" ? tr("goal_empty") : tr("plan_goal_done"))}</p>`}</section>
+      ${V.lS > 0 ? `<section><h3>${e(tr("plan_s_loan"))}</h3><p class="pl-sub">${e(tr("plan_loan_line")(fmt(V.lS), pctStr(V.lR), moStr(V.lN)))}</p>${row(tr("l_type"), e(tr(LN.type === "diff" ? "l_diff" : "l_ann")))}${row(tr("plan_pay"), f(lp), "hl")}${LN.type === "diff" ? `<p class="pl-sub">${e(tr("l_range")(fmt(LN.last), fmt(LN.first)))}</p>` : ""}${LN.fees > 0 ? row(tr("l_fees"), f(LN.fees)) : ""}${row(tr("plan_over"), f(LN.over))}${row(tr("l_apr"), e(LN.apr === null ? tr("l_apr_na") : tr("l_apr_v")(pctStr(LN.apr))))}${load !== null ? row(tr("plan_load"), e(pctStr(load)) + "%", load > 30 ? "bad" : "") : ""}</section>` : ""}
     </div>
     <section class="pl-recs"><h3>${e(tr("plan_s_recs"))}</h3><ol>${recs.slice(0, 3).map(x => `<li>${e(x)}</li>`).join("")}</ol></section>
-    <p class="pl-foot">${e(tr("plan_note"))} · s1zen888.github.io/Economy-Project</p>
+    <p class="pl-foot">${e(tr("plan_note"))} · ${e(site)}</p>
   </div>`;
 }
 function openPlan() {
@@ -1722,17 +1919,18 @@ $("planBtn").addEventListener("click", openPlan);
 dlg.addEventListener("close", () => dlg.classList.remove("wide-dlg"));
 
 /* ===== Общая перерисовка ===== */
-function renderMoney() { refreshFields(); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
+function renderMoney() { refreshFields(); $("rate").value = nf(rate()); calc1(); calc2(); calcGoal(); calcLoan(); quiz(false); gloss(); if (openIdx >= 0 && dlg.open) openL(openIdx); else if (openGl >= 0 && dlg.open) openGloss(openGl); }
 function renderAll() { glChips();
-  $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+  curPaint();
   renderMoney(); lessons(); rvRender(); updChars(); startRender(); achRender(); renderSources();
   requestAnimationFrame(() => { allSegs(); moveInd(); buildVine(); });
   if (!$("iosHint").hidden) renderInstallHint();
 }
-$$("#cur button").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.c === cur) return;
-  cur = b.dataset.c; store.cur = cur; save(); renderAll();
-}));
+function curPaint() {
+  $$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+  $("setCur").textContent = cur;
+}
+$$("#cur button").forEach(b => b.addEventListener("click", () => switchCur(b.dataset.c)));
 
 /* ===== Запуск =====
    Работа разбита на короткие шаги, чтобы браузер успевал отрисовать страницу и не «подвисал» на слабых телефонах. */
@@ -1740,9 +1938,8 @@ const later = f => setTimeout(f, 0);
 applyTheme(store.theme || DEF_THEME);
 bindFields();
 applyLang();
-setTab(store.tab);
 setCTab(store.ctab);
-$$("#cur button").forEach(x => { const on = x.dataset.c === cur; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+curPaint();
 root.style.setProperty("--hh", hh() + "px");
 root.classList.add("ready");
 onScroll();

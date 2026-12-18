@@ -191,7 +191,7 @@ def main():
         check("Дерево: этапы роста — 6 кнопок", pg.locator("#tline button").count() == 6)
         pg.click("#tparams summary"); pg.wait_for_timeout(300)
         pg.fill("#nM", "2 000 000"); pg.wait_for_timeout(600)
-        check("Дерево: панель «Ваше дерево» следует за калькулятором страницы", "2,0" in pg.inner_text("#tpMv"), pg.inner_text("#tpMv"))
+        check("Дерево: панель «Ваше дерево» следует за калькулятором страницы", "2 млн" in pg.inner_text("#tpMv"), pg.inner_text("#tpMv"))
         stored = pg.evaluate("JSON.parse(localStorage.getItem('kbs')).v.m")
         check("Дерево: расчёт сохраняется для основного сайта", stored == 2000000, str(stored))
 

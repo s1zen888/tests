@@ -14,8 +14,8 @@
 <meta property="og:description" content="Опора под ногами — без жёсткой экономии и тревоги. Простые расчёты, короткие уроки и честный разговор о деньгах.">
 <meta property="og:type" content="website">
 <!-- Превью ссылки в Telegram и соцсетях -->
-<meta property="og:url" content="https://s1zen888.github.io/Economy-Project/">
-<meta property="og:image" content="https://s1zen888.github.io/Economy-Project/og.png">
+<meta property="og:url" content="https://s1zen888.github.io/tests/">
+<meta property="og:image" content="https://s1zen888.github.io/tests/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Капитал Без Суеты — финансовая грамотность для молодых">
@@ -23,8 +23,8 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://s1zen888.github.io/Economy-Project/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Капитал Без Суеты","alternateName":["Calm Capital","Shoshmasdan Kapital"],"url":"https://s1zen888.github.io/Economy-Project/","inLanguage":["ru","en","uz"],"description":"Финансовая грамотность для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, уроки, квиз и глоссарий."}</script>
+<link rel="canonical" href="https://s1zen888.github.io/tests/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Капитал Без Суеты","alternateName":["Calm Capital","Shoshmasdan Kapital"],"url":"https://s1zen888.github.io/tests/","inLanguage":["ru","en","uz"],"description":"Финансовая грамотность для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, уроки, квиз и глоссарий."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,11 +33,10 @@
 <link rel="icon" type="image/svg+xml" href="seed.svg">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
-<link rel="stylesheet" href="garden.css?v=15">
+<link rel="stylesheet" href="style.css?v=17">
 <script src="init.js?v=14"></script>
-<script src="finance.js?v=13" defer></script>
-<script src="script.js?v=15" defer></script>
+<script src="finance.js?v=14" defer></script>
+<script src="script.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -57,6 +56,7 @@
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.8 4.5l-3.6 15"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h8.5"/><path d="M16.3 3.7a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.2 3 3 5-6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8l4.2 3.6L12 5l4.3 6.6L20.5 8l-1.8 10H5.3z"/><path d="M5.5 21h13"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
@@ -94,18 +94,17 @@
     <button type="button" data-v="learn"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="nav_learn">Уроки</span></button>
     <button type="button" data-v="quiz"><svg class="ic"><use href="#i-quiz"/></svg><span data-i18n="nav_quiz">Квиз</span></button>
     <button type="button" data-v="gloss"><svg class="ic"><use href="#i-gloss"/></svg><span data-i18n="nav_gloss">Глоссарий</span></button>
+    <button type="button" data-v="team"><svg class="ic"><use href="#i-team"/></svg><span data-i18n="nav_team">Создатели</span></button>
+    <button type="button" data-v="reviews"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="nav_reviews">Отзывы</span></button>
   </nav>
   <div class="languages" id="lang" role="group" data-i18n-aria="a_lang">
     <button type="button" data-l="ru" aria-label="Русский">RU</button>
     <button type="button" data-l="uz" aria-label="Oʻzbekcha">UZ</button>
     <button type="button" data-l="en" aria-label="English">EN</button>
   </div>
+  <button type="button" class="set-btn" id="setBtn" aria-expanded="false" aria-controls="extraMenu" data-i18n-aria="a_settings" data-i18n-title="a_settings"><svg class="ic"><use href="#i-sliders"/></svg><span class="set-cur" id="setCur" aria-hidden="true"></span></button>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav extraMenu" data-i18n-aria="a_menu"><span class="mb-l" aria-hidden="true"><i></i><i></i></span><span data-i18n="menu">Меню</span></button>
-  <div class="controls" id="extraMenu">
-    <div class="more-links">
-    <button type="button" data-v="team"><svg class="ic"><use href="#i-team"/></svg><span data-i18n="nav_team">Создатели</span></button>
-    <button type="button" data-v="reviews"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="nav_reviews">Отзывы</span></button>
-    </div>
+  <div class="controls" id="extraMenu" role="group" data-i18n-aria="a_settings">
     <div class="setting"><span data-i18n="a_theme"></span>
     <div class="seg" id="theme" role="group" data-i18n-aria="a_theme">
       <span class="seg-th" aria-hidden="true"></span>
@@ -121,6 +120,10 @@
       <button type="button" data-c="USD">USD</button>
     </div>
     </div>
+    <div class="setting rate-row"><label for="rate" data-i18n="rate_l">Курс доллара</label>
+      <span class="num rate-wrap"><input class="num-in rate" id="rate" type="text" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="rateHint"><span class="unit" data-i18n="rate_u">сум за $1</span></span>
+      <small class="hint" id="rateHint" data-i18n="rate_hint">от 1 000 до 100 000</small>
+    </div>
   </div>
 </div>
 <div class="prog-bar" aria-hidden="true"><span id="prog"></span></div>
@@ -135,7 +138,7 @@
       <p data-i18n="home_lead">Меняйте взнос и срок. Чем больше доля процентов в накоплениях, тем больше гранатов на дереве.</p>
       <div class="garden-links">
         <button type="button" class="btn" id="explore"><span data-i18n="home_btn1">Подробный расчёт</span><svg class="ic"><use href="#i-down"/></svg></button>
-        <a href="tree.html"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor"/><path d="M11 8.8v10.4L19 14z" fill="currentColor"/></svg><span data-i18n="home_tree">История в 3D</span></a>
+        <a href="tree.html" id="heroTree"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor"/><path d="M11 8.8v10.4L19 14z" fill="currentColor"/></svg><span data-i18n="home_tree">История в 3D</span></a>
       </div>
     </div>
     <div class="orchard" aria-hidden="true">
@@ -143,10 +146,10 @@
       <svg viewBox="0 0 1536 1024" focusable="false">
         <defs>
           <g id="fruit" stroke-linejoin="round">
-            <path d="M0 -19q-1 -9 6 -15" fill="none" stroke="#423b19" stroke-width="3"/>
-            <path d="M0 -22C-31 -27 -30 14 -7 20L-8 29L-2 24L2 31L5 24L10 27L7 19C31 12 28 -26 0 -22Z" stroke="#ffcd69" stroke-width="2.4" fill="#cf4422"/>
-            <path d="M10 -18Q28 9 1 19C22 18 32 -9 10 -18M-12 10Q-4 22 11 9Q0 16 -12 10" fill="#892d1c"/>
-            <path d="M-16 -2q0 -10 11 -14M-11 -6l3 -4" fill="none" stroke="#ffb452" stroke-width="3" stroke-linecap="round"/>
+            <path class="fr-stem" d="M0 -19q-1 -9 6 -15" fill="none" stroke-width="3"/>
+            <path class="fr-skin" d="M0 -22C-31 -27 -30 14 -7 20L-8 29L-2 24L2 31L5 24L10 27L7 19C31 12 28 -26 0 -22Z" stroke-width="2.4"/>
+            <path class="fr-shade" d="M10 -18Q28 9 1 19C22 18 32 -9 10 -18M-12 10Q-4 22 11 9Q0 16 -12 10"/>
+            <path class="fr-hi" d="M-16 -2q0 -10 11 -14M-11 -6l3 -4" fill="none" stroke-width="3" stroke-linecap="round"/>
           </g>
         </defs>
         <g id="harvest"></g>
@@ -168,8 +171,16 @@
       <span id="hcK"></span>
       <strong id="hcT"></strong>
       <span id="hcI"></span>
+      <span class="fr-count" id="hcF"></span>
     </div>
-    <button type="button" id="conditions"><span id="basis"></span><svg class="ic"><use href="#i-pen"/></svg></button>
+    <div class="est-edit">
+      <button type="button" id="conditions" aria-expanded="false" aria-controls="estPop" data-i18n-aria="a_est"><span id="basis"></span><svg class="ic"><use href="#i-pen"/></svg></button>
+      <div class="est-pop" id="estPop" role="group" data-i18n-aria="a_est" hidden>
+        <div class="field"><div class="f-top"><label for="es_in" data-i18n="c1_s">Стартовая сумма</label><span class="num"><input id="es_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="es_u"></span></span></div></div>
+        <div class="field"><div class="f-top"><label for="er_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="er_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit">%</span></span></div></div>
+        <button type="button" class="btn sm" id="estDone" data-i18n="est_done">Готово</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -178,29 +189,35 @@
   <div class="sec-head">
     <div class="eyebrow"><svg class="ic"><use href="#i-calc"/></svg><span data-i18n="nav_calc">Калькуляторы</span></div>
     <h2><span class="t" data-i18n="calc_title">Посчитайте свои деньги</span></h2>
-    <p class="lead">
-      <span data-i18n="calc_lead_pre">Двигайте ползунки или впишите точное число — результат пересчитается сразу. Курс доллара:</span>
-      <span class="num rate-wrap"><input class="num-in rate" id="rate" type="text" inputmode="numeric" autocomplete="off" maxlength="9" data-i18n-aria="a_rate"></span>
-      <span data-i18n="calc_lead_post">сум за $1.</span>
-    </p>
+    <p class="lead" data-i18n="calc_lead">Двигайте ползунки или впишите точное число — результат пересчитается сразу.</p>
     <div class="sec-actions"><button type="button" class="btn sm" id="planBtn"><svg class="ic"><use href="#i-doc"/></svg><span data-i18n="plan_btn">Мой финансовый план</span></button><button type="button" class="btn ghost sm" id="shareBtn"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Поделиться расчётом</span></button></div>
   </div>
   <div class="seg ctabs rv" id="calcTabs" role="tablist" data-i18n-aria="a_ctabs">
     <span class="seg-th" aria-hidden="true"></span>
     <button type="button" role="tab" id="ctComp" data-ct="comp" aria-controls="cpComp"><svg class="ic"><use href="#i-growth"/></svg><span data-i18n="ct_comp">Сложный процент</span></button>
-    <button type="button" role="tab" id="ctBud" data-ct="bud" aria-controls="budgetCard"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="ct_bud">Бюджет</span></button>
-    <button type="button" role="tab" id="ctGl" data-ct="gl" aria-controls="glCard"><svg class="ic"><use href="#i-target"/></svg><span data-i18n="ct_gl">Цель и кредит</span></button>
+    <button type="button" role="tab" id="ctBud" data-ct="bud" aria-controls="budgetCard"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="ct_bud">Бюджет и подушка</span></button>
+    <button type="button" role="tab" id="ctGoal" data-ct="goal" aria-controls="goalCard"><svg class="ic"><use href="#i-target"/></svg><span data-i18n="ct_goal">Цель</span></button>
+    <button type="button" role="tab" id="ctLoan" data-ct="loan" aria-controls="loanCard"><svg class="ic"><use href="#i-card"/></svg><span data-i18n="ct_loan">Кредит и рассрочка</span></button>
   </div>
   <div class="grid calc-grid">
     <!-- Сложный процент -->
     <div class="card calc-card wide studio" id="cpComp" role="tabpanel" aria-labelledby="ctComp">
       <div class="c-head"><span class="c-ic"><svg class="ic"><use href="#i-growth"/></svg></span><div><h3 data-i18n="c1_title">Сложный процент и накопления</h3><p class="hint" data-i18n="c1_hint"></p></div></div>
       <div class="c1-grid"><div class="c1-l">
+      <div class="presets" role="group" aria-labelledby="preL"><span class="f-lab" id="preL" data-i18n="pre_l">Примеры</span><span class="chips" id="presets"></span></div>
       <div class="field"><div class="f-top"><label for="s_in" data-i18n="c1_s">Стартовая сумма</label><span class="num"><input id="s_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="s_u"></span></span></div><input type="range" id="s" min="0" max="100000000" step="500000"></div>
       <div class="field"><div class="f-top"><label for="m_in" data-i18n="c1_m">Взнос каждый месяц</label><span class="num"><input id="m_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="m_u"></span></span></div><input type="range" id="m" min="0" max="10000000" step="100000"></div>
       <div class="field"><div class="f-top"><label for="y_in" data-i18n="c1_y">Срок</label><span class="num"><input id="y_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="y_u"></span></span></div><input type="range" id="y" min="1" max="40" step="1"></div>
       <div class="field"><div class="f-top"><label for="r_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="r_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="r_u"></span></span></div><input type="range" id="r" min="0" max="30" step="0.5"></div>
       <div class="field"><div class="f-top"><label for="inf_in" data-i18n="c1_inf">Инфляция в год</label><span class="num"><input id="inf_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="inf_u"></span></span></div><input type="range" id="inf" min="0" max="25" step="0.5"></div>
+      <div class="field pick"><span class="f-lab" id="capL" data-i18n="cap_l">Капитализация</span>
+        <div class="seg opts" id="capSeg" role="radiogroup" aria-labelledby="capL">
+          <span class="seg-th" aria-hidden="true"></span>
+          <button type="button" role="radio" data-f="month" data-i18n="cap_m">Ежемесячно</button>
+          <button type="button" role="radio" data-f="year" data-i18n="cap_y">Раз в год</button>
+          <button type="button" role="radio" data-f="end" data-i18n="cap_e">В конце срока</button>
+        </div>
+      </div>
       </div><div class="c1-r">
       <div class="st-top">
         <div class="st-main"><span class="k" id="oTk" data-i18n="c1_out_t">Итого</span><strong class="st-big" id="oT"></strong>
@@ -208,6 +225,7 @@
         <div class="st-mini"><span class="k" data-i18n="c1_out_o">Ваши вложения</span><strong id="oO"></strong></div>
         <div class="st-mini"><span class="k" data-i18n="c1_out_i">Доход от процентов</span><strong class="pos" id="oI"></strong></div>
       </div>
+      <p class="cap-gain" id="oCap" aria-live="polite"></p>
       <div class="note inf-note" id="oReal" hidden></div>
       <div class="st-lbl"><h4 data-i18n="st_time">Влияние времени</h4>
       <div class="legend">
@@ -221,12 +239,12 @@
       </div>
       <div class="st-lbl"><h4 data-i18n="st_cmp">Сравните сценарии</h4><span class="hint" data-i18n="st_cmp_h">тот же взнос — другая ставка или старт позже</span></div>
       <div class="scn" id="scn"></div>
-      <a class="tree-link" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="c1_tree">Посмотреть, как растёт капитал, — 3D-дерево</span><svg class="ic ar"><use href="#i-arrow"/></svg></a>
+      <a class="tree-link" id="treeLink" href="tree.html"><svg class="ic"><use href="#i-tree"/></svg><span data-i18n="c1_tree">Посмотреть, как растёт капитал, — 3D-дерево</span><svg class="ic ar"><use href="#i-arrow"/></svg></a>
       <p class="hint disc" data-i18n="c1_disc"></p>
       </div></div>
     </div>
 
-    <!-- Бюджет -->
+    <!-- Бюджет и подушка -->
     <div class="card calc-card" id="budgetCard" role="tabpanel" aria-labelledby="ctBud" hidden>
       <div class="c-head"><span class="c-ic"><svg class="ic"><use href="#i-wallet"/></svg></span><div><h3 data-i18n="c2_title">Бюджет и подушка безопасности</h3><p class="hint" data-i18n="c2_hint"></p></div></div>
       <div class="field"><div class="f-top"><label for="inc_in" data-i18n="c2_inc">Доход в месяц</label><span class="num"><input id="inc_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="inc_u"></span></span></div><input type="range" id="inc" min="0" max="30000000" step="100000"></div>
@@ -245,51 +263,69 @@
       <div class="note" id="bn" aria-live="polite"></div>
     </div>
 
-    <!-- Цель и кредит -->
-    <div class="card calc-card" id="glCard" role="tabpanel" aria-labelledby="ctGl" hidden>
-      <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-target"/></svg></span><div><h3 data-i18n="c3_title">Цель и кредит</h3><p class="hint" data-i18n="c3_hint"></p></div>
-        <div class="seg tabs" id="c3tabs" role="tablist">
-          <span class="seg-th" aria-hidden="true"></span>
-          <button type="button" role="tab" data-tab="goal" id="tabGoal" aria-controls="pGoal"><svg class="ic"><use href="#i-target"/></svg><span data-i18n="tab_goal">Цель</span></button>
-          <button type="button" role="tab" data-tab="loan" id="tabLoan" aria-controls="pLoan"><svg class="ic"><use href="#i-card"/></svg><span data-i18n="tab_loan">Кредит</span></button>
+    <!-- Цель -->
+    <div class="card calc-card" id="goalCard" role="tabpanel" aria-labelledby="ctGoal" hidden>
+      <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-target"/></svg></span><div><h3 data-i18n="cg_title">Накопить на цель</h3><p class="hint" data-i18n="goal_hint"></p></div></div>
+      <div class="pane-grid">
+        <div>
+          <div class="field"><div class="f-top"><label for="gT_in" data-i18n="g_t">Сколько нужно накопить</label><span class="num"><input id="gT_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gT_u"></span></span></div><input type="range" id="gT" min="0" max="200000000" step="1000000"></div>
+          <div class="field"><div class="f-top"><label for="gN_in" data-i18n="g_n">Срок</label><span class="num"><input id="gN_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="gN_u"></span></span></div><input type="range" id="gN" min="1" max="120" step="1"></div>
+          <div class="field"><div class="f-top"><label for="gS_in" data-i18n="g_s">Уже есть</label><span class="num"><input id="gS_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gS_u"></span></span></div><input type="range" id="gS" min="0" max="100000000" step="500000"></div>
+          <div class="field"><div class="f-top"><label for="gR_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="gR_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gR_u"></span></span></div><input type="range" id="gR" min="0" max="30" step="0.5"></div>
+          <div class="field"><div class="f-top"><label for="gF_in" data-i18n="g_inf">Рост цены в год (инфляция)</label><span class="num"><input id="gF_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gF_u"></span></span></div><input type="range" id="gF" min="0" max="25" step="0.5"><p class="hint f-note" data-i18n="g_inf_h">0% — цена не меняется. Поставьте ожидаемую инфляцию, чтобы увидеть цену к моменту покупки.</p></div>
+        </div>
+        <div>
+          <div class="out lead1">
+            <div class="hl"><span data-i18n="g_out_p">Откладывать в месяц</span><strong id="gP"></strong></div>
+            <div id="gTrRow" hidden><span data-i18n="g_out_tr">Цена к моменту покупки</span><strong id="gTr"></strong></div>
+            <div><span data-i18n="g_out_o">Всего внесёте</span><strong id="gO"></strong></div>
+            <div><span data-i18n="c1_out_i">Доход от процентов</span><strong id="gI"></strong></div>
+          </div>
+          <div class="note" id="gNote" aria-live="polite"></div>
         </div>
       </div>
-      <div class="pane" id="pGoal" role="tabpanel" aria-labelledby="tabGoal">
-        <p class="hint pane-hint" data-i18n="goal_hint"></p>
-        <div class="pane-grid">
-          <div>
-            <div class="field"><div class="f-top"><label for="gT_in" data-i18n="g_t">Сколько нужно накопить</label><span class="num"><input id="gT_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gT_u"></span></span></div><input type="range" id="gT" min="0" max="200000000" step="1000000"></div>
-            <div class="field"><div class="f-top"><label for="gN_in" data-i18n="g_n">Срок</label><span class="num"><input id="gN_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="gN_u"></span></span></div><input type="range" id="gN" min="1" max="120" step="1"></div>
-            <div class="field"><div class="f-top"><label for="gS_in" data-i18n="g_s">Уже есть</label><span class="num"><input id="gS_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gS_u"></span></span></div><input type="range" id="gS" min="0" max="100000000" step="500000"></div>
-            <div class="field"><div class="f-top"><label for="gR_in" data-i18n="c1_r">Доходность в год</label><span class="num"><input id="gR_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="gR_u"></span></span></div><input type="range" id="gR" min="0" max="30" step="0.5"></div>
-          </div>
-          <div>
-            <div class="out lead1">
-              <div class="hl"><span data-i18n="g_out_p">Откладывать в месяц</span><strong id="gP"></strong></div>
-              <div><span data-i18n="g_out_o">Всего внесёте</span><strong id="gO"></strong></div>
-              <div><span data-i18n="c1_out_i">Доход от процентов</span><strong id="gI"></strong></div>
+    </div>
+
+    <!-- Кредит и рассрочка -->
+    <div class="card calc-card" id="loanCard" role="tabpanel" aria-labelledby="ctLoan" hidden>
+      <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-card"/></svg></span><div><h3 data-i18n="cl_title">Кредит и рассрочка</h3><p class="hint" data-i18n="loan_hint"></p></div></div>
+      <div class="pane-grid">
+        <div>
+          <div class="field pick"><span class="f-lab" id="lTypeL" data-i18n="l_type">Схема платежей</span>
+            <div class="seg opts" id="lType" role="radiogroup" aria-labelledby="lTypeL">
+              <span class="seg-th" aria-hidden="true"></span>
+              <button type="button" role="radio" data-lt="ann" data-i18n="l_ann">Аннуитетная</button>
+              <button type="button" role="radio" data-lt="diff" data-i18n="l_diff">Дифференцированная</button>
             </div>
-            <div class="note" id="gNote" aria-live="polite"></div>
           </div>
+          <div class="field"><div class="f-top"><label for="lS_in" data-i18n="l_s">Сумма кредита</label><span class="num"><input id="lS_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lS_u"></span></span></div><input type="range" id="lS" min="0" max="200000000" step="500000"></div>
+          <div class="field"><div class="f-top"><label for="lR_in" data-i18n="l_r">Ставка в год</label><span class="num"><input id="lR_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lR_u"></span></span></div><input type="range" id="lR" min="0" max="60" step="0.5"></div>
+          <div class="field"><div class="f-top"><label for="lN_in" data-i18n="g_n">Срок</label><span class="num"><input id="lN_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="lN_u"></span></span></div><input type="range" id="lN" min="1" max="60" step="1"></div>
+          <details class="more" id="lFeesBox"><summary data-i18n="l_fees">Комиссии и страховка</summary>
+            <div class="field"><div class="f-top"><label for="lF_in" data-i18n="l_fee1">Разовая комиссия или страховка</label><span class="num"><input id="lF_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lF_u"></span></span></div><input type="range" id="lF" min="0" max="10000000" step="50000"></div>
+            <div class="field"><div class="f-top"><label for="lM_in" data-i18n="l_feem">Комиссия каждый месяц</label><span class="num"><input id="lM_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lM_u"></span></span></div><input type="range" id="lM" min="0" max="1000000" step="10000"></div>
+          </details>
+          <details class="more" id="lEarlyBox"><summary data-i18n="l_early">Что если гасить досрочно?</summary>
+            <div class="field"><div class="f-top"><label for="lX_in" data-i18n="l_extra">Сверх платежа каждый месяц</label><span class="num"><input id="lX_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lX_u"></span></span></div><input type="range" id="lX" min="0" max="10000000" step="100000"></div>
+            <button type="button" class="btn ghost sm" id="lX10" data-i18n="l_x10">+10% к платежу</button>
+            <p class="early-out" id="lEarly" aria-live="polite"></p>
+          </details>
         </div>
-      </div>
-      <div class="pane" id="pLoan" role="tabpanel" aria-labelledby="tabLoan" hidden>
-        <p class="hint pane-hint" data-i18n="loan_hint"></p>
-        <div class="pane-grid">
-          <div>
-            <div class="field"><div class="f-top"><label for="lS_in" data-i18n="l_s">Сумма кредита</label><span class="num"><input id="lS_in" class="num-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lS_u"></span></span></div><input type="range" id="lS" min="0" max="200000000" step="500000"></div>
-            <div class="field"><div class="f-top"><label for="lR_in" data-i18n="l_r">Ставка в год</label><span class="num"><input id="lR_in" class="num-in sm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit" id="lR_u"></span></span></div><input type="range" id="lR" min="0" max="60" step="0.5"></div>
-            <div class="field"><div class="f-top"><label for="lN_in" data-i18n="g_n">Срок</label><span class="num"><input id="lN_in" class="num-in sm" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit" id="lN_u"></span></span></div><input type="range" id="lN" min="1" max="60" step="1"></div>
+        <div>
+          <div class="out lead1">
+            <div class="hl"><span id="lPk" data-i18n="l_out_p">Платёж в месяц</span><strong id="lP"></strong><small id="lPr" hidden></small></div>
+            <div><span data-i18n="l_out_o">Переплата</span><strong id="lO"></strong></div>
+            <div><span data-i18n="l_out_t">Всего заплатите</span><strong id="lT"></strong></div>
+            <div><span><abbr data-i18n="l_apr" data-i18n-title="l_apr_t">ПСК</abbr></span><strong id="lApr"></strong></div>
           </div>
-          <div>
-            <div class="out lead1">
-              <div class="hl"><span data-i18n="l_out_p">Платёж в месяц</span><strong id="lP"></strong></div>
-              <div><span data-i18n="l_out_o">Переплата</span><strong id="lO"></strong></div>
-              <div><span data-i18n="l_out_t">Всего заплатите</span><strong id="lT"></strong></div>
-            </div>
-            <div class="load"><div class="load-bar"><span id="lBar"></span><i class="mk m20"></i><i class="mk m30"></i></div></div>
-            <div class="note" id="lNote" aria-live="polite"></div>
+          <div class="l-split">
+            <div class="st-split" aria-hidden="true"><i id="lSb"></i><i id="lSi"></i></div>
+            <div class="legend"><span><i class="lg-em"></i><span data-i18n="l_body">Тело кредита</span> <b id="lSbv"></b></span><span><i class="lg-am"></i><span data-i18n="l_cost">Проценты и комиссии</span> <b id="lSiv"></b></span></div>
           </div>
+          <p class="hint l-cmp" id="lCmp"></p>
+          <div class="load"><div class="load-bar"><span id="lBar"></span><i class="mk m20"></i><i class="mk m30"></i></div></div>
+          <div class="note" id="lNote" aria-live="polite"></div>
+          <button type="button" class="tree-link" id="lLesson"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="l_lesson">Урок 8: как читать условия рассрочки</span><svg class="ic ar"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
     </div>
@@ -309,10 +345,10 @@
   <h2 class="sr" data-i18n="p_title">Четыре принципа</h2>
   <div class="home-grid">
   <div class="grid p-grid rv-g">
-    <div class="card principle"><div class="p-top"><b>01</b></div><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint big" data-i18n="p1_d"></p></div>
-    <div class="card principle"><div class="p-top"><b>02</b></div><h3 data-i18n="p2_t">Учёт без самокритики</h3><p class="hint big" data-i18n="p2_d"></p></div>
-    <div class="card principle"><div class="p-top"><b>03</b></div><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint big" data-i18n="p3_d"></p></div>
-    <div class="card principle"><div class="p-top"><b>04</b></div><h3 data-i18n="p4_t">Защита от импульсивных покупок</h3><p class="hint big" data-i18n="p4_d"></p></div>
+    <div class="principle"><div class="p-top"><b>01</b></div><h3 data-i18n="p1_t">Подушка безопасности</h3><p class="hint big" data-i18n="p1_d"></p></div>
+    <div class="principle"><div class="p-top"><b>02</b></div><h3 data-i18n="p2_t">Учёт без самокритики</h3><p class="hint big" data-i18n="p2_d"></p></div>
+    <div class="principle"><div class="p-top"><b>03</b></div><h3 data-i18n="p3_t">Сложный процент</h3><p class="hint big" data-i18n="p3_d"></p></div>
+    <div class="principle"><div class="p-top"><b>04</b></div><h3 data-i18n="p4_t">Защита от импульсивных покупок</h3><p class="hint big" data-i18n="p4_d"></p></div>
   </div>
   <div class="card start-card rv" id="start">
     <div class="c-head"><span class="c-ic am"><svg class="ic"><use href="#i-compass"/></svg></span><div><h3 data-i18n="st_title">С чего начать?</h3><p class="hint" data-i18n="st_hint"></p></div></div>

@@ -5,6 +5,8 @@
    крона (рост ускоряется, как сложный процент) → плоды-монеты.
    Внешний вид зависит от расчёта: window.tree3d.setParams({thick, leaves, crown, fruits, glow}).
    Вращение мышью/пальцем и приближение — если у контейнера есть data-orbit.
+   Цвета света, свечения, частиц, листвы и монет берутся из CSS-переменных --sc-* (tree.css):
+   днём — тёплая бумага, ночью — лесная зелень. При смене темы они перечитываются без перезагрузки.
    ========================================================= */
 import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js';
@@ -16,7 +18,7 @@ if (!box || !canvas) throw new Error('tree3d: no scene');
 
 const MOBILE = matchMedia('(max-width: 900px)').matches || Math.min(screen.width, screen.height) < 600;
 // качество графики: «auto» (по умолчанию) сам снижает нагрузку, если кадры идут медленно
-const readStore = () => { try { return JSON.parse(localStorage.getItem('kbs') || '{}') || {}; } catch (e) { return {}; } };
+const readStore = () => { try { const s = JSON.parse(localStorage.getItem('kbs') || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; } };
 let QUALITY = ['high', 'low'].includes(readStore().q3d) ? readStore().q3d : 'auto';
 const WEAK = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,10 +47,24 @@ scene.environmentIntensity = 0.7;
 
 const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
 
+/* ---------- цвета сцены из CSS (--sc-*), с запасными значениями на случай, если tree.css не загрузился ---------- */
+const SC_FALLBACK = {
+  light: { sky: '#fff1d6', ground: '#4a3a22', sun: '#ffe6c2', rim: '#e3e6cc', warm: '#f0a35a', pulse: '#b2341b', halo: '#f3d9a4',
+    dust: '#8f6f34', spark: '#b2341b', leaf: '#2f6b40', 'leaf-young': '#8ab45f', 'leaf-gold': '#c9a24a', gold: '#e2b45e' },
+  dark: { sky: '#d6dcc6', ground: '#0c1a12', sun: '#f4d9a8', rim: '#9fc3a6', warm: '#f08a55', pulse: '#f07a5c', halo: '#2b5738',
+    dust: '#e8d6a6', spark: '#f5b48a', leaf: '#376f45', 'leaf-young': '#86b260', 'leaf-gold': '#d2b25a', gold: '#e6bd6c' }
+};
+function sceneColors(dark) {
+  const cs = getComputedStyle(document.documentElement), fb = SC_FALLBACK[dark ? 'dark' : 'light'], out = {};
+  for (const k in fb) { const v = cs.getPropertyValue('--sc-' + k).trim(); out[k] = /^#[0-9a-f]{3,8}$|^rgb/i.test(v) ? v : fb[k]; }
+  return out;
+}
+const setCol = (c, v) => { c.setStyle(v); return c; };
+
 /* ---------- свет ---------- */
-const hemi = new THREE.HemisphereLight(0xfff6e6, 0x3a3020, 0.85);
+const hemi = new THREE.HemisphereLight(0xfff1d6, 0x4a3a22, 0.85);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffecd0, 2.7);
+const sun = new THREE.DirectionalLight(0xffe6c2, 2.7);
 sun.position.set(3.4, 6.8, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
@@ -57,10 +73,10 @@ sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 sun.shadow.radius = 4;
 scene.add(sun);
-const rim = new THREE.DirectionalLight(0xc9ecdc, 1.0);      // холодный контровой
+const rim = new THREE.DirectionalLight(0xe3e6cc, 1.0);      // контровой свет
 rim.position.set(-4, 3.2, -3.6);
 scene.add(rim);
-const warm = new THREE.PointLight(0xffc46b, 0, 2.2, 1.6);  // тёплая вспышка при посадке монеты
+const warm = new THREE.PointLight(0xf0a35a, 0, 2.2, 1.6);  // тёплая вспышка при посадке монеты
 scene.add(warm);
 
 /* ---------- утилиты ---------- */
@@ -89,6 +105,8 @@ const idle = () => new Promise(r => setTimeout(r, 0));
 
 /* общий таймер для шейдеров (ветер, мерцание) */
 const U = { uTime: { value: 0 } };
+// режим «Под капотом»: текущий режим рендера и счётчик кадров (одно целое число — без аллокаций)
+const DBG = { mode: 'engraving', frames: 0, mats: null, hidden: [] };
 function addWind(mat, body) {
   mat.onBeforeCompile = sh => {
     sh.uniforms.uTime = U.uTime;
@@ -223,8 +241,8 @@ const radialTex = canvasTex(256, 256, (g, w, h) => {
 
 await idle();                                              // отдаём поток браузеру между этапами
 /* ---------- материалы ---------- */
-const gold = new THREE.MeshStandardMaterial({ color: 0xf0c46c, metalness: 1, roughness: 0.2, bumpMap: reedBump, bumpScale: 1.2 });
-const goldFace = new THREE.MeshStandardMaterial({ color: 0xf3c873, metalness: 1, roughness: 0.24, bumpMap: emblemBump, bumpScale: 4 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xe2b45e, metalness: 1, roughness: 0.2, bumpMap: reedBump, bumpScale: 1.2 });
+const goldFace = new THREE.MeshStandardMaterial({ color: 0xe2b45e, metalness: 1, roughness: 0.24, bumpMap: emblemBump, bumpScale: 4 });
 const groundMat = new THREE.MeshStandardMaterial({ map: groundTex, bumpMap: groundBump, bumpScale: 1.6, roughness: 0.95 });
 const soilMat = new THREE.MeshStandardMaterial({ color: 0x5a4131, roughness: 1 });
 const stoneMat = new THREE.MeshStandardMaterial({ color: 0x9a9183, roughness: 0.85 });
@@ -318,6 +336,7 @@ const contactMat = new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: radi
 #endif`);
   const GN = MOBILE ? 1800 : 5200;
   const grass = new THREE.InstancedMesh(bg, grassMat, GN);
+  grass.name = "grass";
   const GC = ['#4f8a3a', '#5f9944', '#6aa64b', '#467d35', '#78ad55', '#8cb862'].map(c => new THREE.Color(c));
   const col1 = new THREE.Color();
   for (let i = 0; i < GN; i++) {
@@ -467,20 +486,27 @@ for (const t of tips) bb.expandByPoint(t.p);
 const crownR = Math.max(bb.max.x, -bb.min.x, bb.max.z, -bb.min.z) + 0.15;
 const topY = bb.max.y + 0.12;
 
-// цвет: снизу и внутри темнее, сверху и снаружи — светлее, молодые — салатовые
-{
-  const GREENS = ['#145c40', '#1a6b48', '#1f7a50', '#268a58', '#2f9a5f', '#17654a', '#3aa266'].map(c => new THREE.Color(c));   // изумрудные оттенки
-  const YOUNG = new THREE.Color('#86c25e'), c = new THREE.Color();
-  leaves.forEach((l, i) => {
-    if (l.young) c.copy(YOUNG).offsetHSL((R() - 0.5) * 0.03, 0, (R() - 0.5) * 0.06);
-    else {
-      const h = clamp((l.p.y - bb.min.y) / (bb.max.y - bb.min.y)), o = clamp(Math.hypot(l.p.x, l.p.z) / crownR);
-      c.copy(GREENS[(R() * GREENS.length) | 0]).offsetHSL((h - 0.5) * 0.025, 0, (h - 0.45) * 0.09 + o * 0.04 + (R() - 0.5) * 0.06);
-      if (R() < 0.04) c.lerp(new THREE.Color('#c9b14a'), 0.45);  // редкий золотистый лист
-    }
+// цвет: снизу и внутри темнее, сверху и снаружи — светлее, молодые — светлее и желтее.
+// Случайные сдвиги считаются один раз (тот же порядок вызовов R(), форма дерева не меняется),
+// а сам тон листвы берётся из --sc-leaf / --sc-leaf-young / --sc-leaf-gold и перекрашивается при смене темы.
+const GREEN_STEPS = [-0.075, -0.05, -0.03, -0.01, 0.015, -0.06, 0.03];   // оттенки одной гравюрной зелени
+const leafTone = leaves.map(l => {
+  if (l.young) return { young: true, dh: (R() - 0.5) * 0.03, dl: (R() - 0.5) * 0.06 };
+  const h = clamp((l.p.y - bb.min.y) / (bb.max.y - bb.min.y)), o = clamp(Math.hypot(l.p.x, l.p.z) / crownR);
+  const k = (R() * GREEN_STEPS.length) | 0;
+  const dl = GREEN_STEPS[k] + (h - 0.45) * 0.09 + o * 0.04 + (R() - 0.5) * 0.06;
+  return { young: false, dh: (h - 0.5) * 0.025, dl, gold: R() < 0.04 };              // редкий золотистый лист
+});
+function paintLeaves(C) {
+  const base = setCol(new THREE.Color(), C.leaf), young = setCol(new THREE.Color(), C['leaf-young']), gold = setCol(new THREE.Color(), C['leaf-gold']), c = new THREE.Color();
+  leafTone.forEach((t, i) => {
+    c.copy(t.young ? young : base).offsetHSL(t.dh, 0, t.dl);
+    if (t.gold) c.lerp(gold, 0.45);
     lMesh.setColorAt(i, c);
   });
+  if (lMesh.instanceColor) lMesh.instanceColor.needsUpdate = true;
 }
+paintLeaves(sceneColors(false));
 
 await idle();
 /* ---------- плоды-монеты ---------- */
@@ -519,7 +545,7 @@ const coin = new THREE.Group();
 }
 scene.add(coin);
 const coinLand = new THREE.Vector3(0.06, groundY(0.06) + 0.012, 0.16);
-const pulse = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.MeshBasicMaterial({ color: 0xe0a640, transparent: true, depthTest: false, depthWrite: false, opacity: 0 }));
+const pulse = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.MeshBasicMaterial({ color: 0xb2341b, transparent: true, depthTest: false, depthWrite: false, opacity: 0 }));
 pulse.rotation.x = -Math.PI / 2; pulse.renderOrder = 5;
 pulse.position.copy(coinLand).setY(coinLand.y + 0.01);
 scene.add(pulse);
@@ -540,7 +566,7 @@ function stepParams() {
 }
 
 /* ---------- мягкое свечение за кроной ---------- */
-const haloMat = new THREE.SpriteMaterial({ map: radialTex, color: 0x10b981, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+const haloMat = new THREE.SpriteMaterial({ map: radialTex, color: 0xf3d9a4, transparent: true, opacity: 0, depthWrite: false });
 const halo = new THREE.Sprite(haloMat);
 halo.position.set(0, topY * 0.62, -0.6);
 halo.scale.set(crownR * 3.4, topY * 1.6, 1);
@@ -551,7 +577,7 @@ scene.add(halo);
 function pointsMat(rise, star) {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { uTime: U.uTime, uScale: { value: 400 }, uSize: { value: 0.03 }, uColor: { value: new THREE.Color(0xffd27a) }, uOp: { value: 0 }, uRise: { value: rise }, uH: { value: 3.2 }, uStar: { value: star } },
+    uniforms: { uTime: U.uTime, uScale: { value: 400 }, uSize: { value: 0.03 }, uColor: { value: new THREE.Color(0x8f6f34) }, uOp: { value: 0 }, uRise: { value: rise }, uH: { value: 3.2 }, uStar: { value: star } },
     vertexShader: `
       uniform float uTime, uScale, uSize, uRise, uH;
       attribute float aPh; attribute float aSp;
@@ -617,7 +643,13 @@ for (let i = 0; i < FL; i++) {
 }
 const flMesh = new THREE.InstancedMesh(lGeo, leafMat, FL);
 flMesh.frustumCulled = false; flMesh.castShadow = true;
-{ const c = new THREE.Color(); for (let i = 0; i < FL; i++) flMesh.setColorAt(i, c.set(R() < 0.5 ? '#c3a23f' : '#7fae4d')); }
+const flGold = Array.from({ length: FL }, () => R() < 0.5);   // осенний или молодой лист — цвет из CSS
+function paintFalling(C) {
+  const g = setCol(new THREE.Color(), C['leaf-gold']), y = setCol(new THREE.Color(), C['leaf-young']);
+  for (let i = 0; i < FL; i++) flMesh.setColorAt(i, flGold[i] ? g : y);
+  if (flMesh.instanceColor) flMesh.instanceColor.needsUpdate = true;
+}
+paintFalling(sceneColors(false));
 scene.add(flMesh);
 
 /* ---------- обновление сцены по прогрессу ---------- */
@@ -684,7 +716,7 @@ function updateTree(p, time) {
   const gl = 0.35 + 0.65 * PRM.glow;
   sparkMat.uniforms.uOp.value = eout(seg(p, 0.84, 0.95)) * gl;
   dustMat.uniforms.uOp.value = (0.45 + 0.55 * seg(p, 0.5, 0.85)) * gl;
-  haloMat.opacity = (isDark() ? 0.34 : 0.12) * seg(p, 0.35, 0.9) * (0.4 + 0.6 * PRM.glow);
+  haloMat.opacity = (isDark() ? 0.3 : 0.35) * seg(p, 0.35, 0.9) * (0.4 + 0.6 * PRM.glow);
 
   // падающие листья
   const fl = REDUCE ? 0 : seg(p, 0.86, 0.96);
@@ -719,7 +751,7 @@ function updateTree(p, time) {
   const pk = seg(p, 0.15, 0.3);
   pulse.visible = pk > 0 && pk < 1;
   pulse.scale.setScalar(lerp(0.12, 1.25, eout(pk)));
-  pulse.material.opacity = (1 - pk) * (isDark() ? 0.5 : 0.75);
+  pulse.material.opacity = (1 - pk) * (isDark() ? 0.55 : 0.6);
   warm.position.set(coinLand.x, coinLand.y + 0.12, coinLand.z);
   warm.intensity = Math.sin(Math.PI * seg(p, 0.14, 0.26)) * 2.2;
 
@@ -765,20 +797,29 @@ function updateCamera(p, time) {
 const darkQ = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && darkQ.matches); };
 function applyTheme() {
-  const d = isDark();
+  const d = isDark(), C = sceneColors(d);
   hemi.intensity = d ? 0.62 : 0.85;
-  hemi.groundColor.set(d ? 0x0b241b : 0x3a3020);
-  rim.intensity = d ? 1.5 : 1.0;
-  rim.color.set(d ? 0xa6ecc8 : 0xc9ecdc);                   // в тёмной теме — мятный контровой свет
-  sun.color.set(d ? 0xffe2a8 : 0xffecd0);                   // и тёплый золотистый ключевой
-  renderer.toneMappingExposure = d ? 1.08 : 1.0;
+  setCol(hemi.color, C.sky);
+  setCol(hemi.groundColor, C.ground);
+  rim.intensity = d ? 1.2 : 0.9;
+  setCol(rim.color, C.rim);                                 // ночью — приглушённый шалфейный контровой свет
+  setCol(sun.color, C.sun);                                 // ключевой свет — тёплая бумага
+  setCol(warm.color, C.warm);
+  setCol(pulse.material.color, C.pulse);
+  setCol(haloMat.color, C.halo);
+  haloMat.blending = d ? THREE.AdditiveBlending : THREE.NormalBlending; haloMat.needsUpdate = true;
+  for (const m of [gold, goldFace, fruitEdge, fruitFace]) setCol(m.color, C.gold);
+  paintLeaves(C); paintFalling(C);
+  renderer.toneMappingExposure = d ? 1.05 : 1.0;
   floorMat.opacity = d ? 0.34 : 0.14;
   contactMat.opacity = d ? 0.5 : 0.22;
-  for (const [m, light, dark] of [[dustMat, 0xb98a30, 0xffd98a], [sparkMat, 0xd99a2b, 0xfff1c4]]) {
-    m.uniforms.uColor.value.set(d ? dark : light);
+  for (const [m, col] of [[dustMat, C.dust], [sparkMat, C.spark]]) {
+    setCol(m.uniforms.uColor.value, col);
     m.blending = d ? THREE.AdditiveBlending : THREE.NormalBlending;
     m.needsUpdate = true;
   }
+  // отладочные материалы берут цвета из темы — пересобрать при смене
+  if (DBG.mats) { const m = DBG.mode; restoreMats(); for (const x of DBG.mats.all) x.dispose(); DBG.mats = null; DBG.mode = 'engraving'; if (m !== 'engraving') setDebugMode(m); }
   dirty = true; loop();
 }
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -834,6 +875,7 @@ function frame() {
     updateTree(p, time);
     updateCamera(p, time);
     renderer.render(scene, camera);
+    DBG.frames++;
     lastP = p; dirty = false;
     autoQuality(performance.now() - t0);
   }
@@ -858,6 +900,120 @@ box.classList.add('ready');
 sceneReady = true;
 if (loadEl) loadEl.classList.add('done');
 window.tree3dReady = true;
+
+
+/* ---------- режим «Под капотом»: отладочные материалы ----------
+   Собираются только при первом выборе режима, поэтому обычная гравюра не дорожает.
+   aHeat у инстансов: ветви — глубина ветвления и время появления, листья — время раскрытия,
+   плоды — 1 (это проценты). Чем позже часть дерева выросла, тем больше в ней сложного процента. */
+const BP_PARTS = [bMesh, jMesh, lMesh, fMesh, sMesh, flMesh];
+function heatAttrs() {
+  const maxD = Math.max(...branches.map(b => b.d)) || 1;
+  const segHeat = new Float32Array(segs.length);
+  segs.forEach((sg, i) => { const b = branches[sg.bi]; segHeat[i] = clamp(0.5 * b.d / maxD + 0.5 * b.t0 / TT); });
+  bGeo.setAttribute('aHeat', new THREE.InstancedBufferAttribute(segHeat, 1));
+  jMesh.geometry.setAttribute('aHeat', new THREE.InstancedBufferAttribute(segHeat, 1));
+  const leafHeat = new Float32Array(leaves.length);
+  leaves.forEach((l, i) => { leafHeat[i] = clamp(l.tA / TT); });
+  lGeo.setAttribute('aHeat', new THREE.InstancedBufferAttribute(leafHeat, 1));
+  const one = new Float32Array(fruits.length).fill(1);
+  cGeo.setAttribute('aHeat', new THREE.InstancedBufferAttribute(one, 1));
+  stemGeo.setAttribute('aHeat', new THREE.InstancedBufferAttribute(one, 1));
+}
+// raw = true: значения уходят в свой шейдер без перевода в линейное пространство (там нет sRGB-кодирования на выходе)
+function cssCol(name, fb, raw) { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return new THREE.Color().setStyle(v || fb, raw ? THREE.LinearSRGBColorSpace : THREE.SRGBColorSpace); }
+const HEAT_VS = `
+in float aHeat;
+out float vH;
+out vec2 vUv;
+void main() {
+  vH = aHeat; vUv = uv;
+  vec4 p = vec4(position, 1.0);
+#ifdef USE_INSTANCING
+  p = instanceMatrix * p;
+#endif
+  gl_Position = projectionMatrix * modelViewMatrix * p;
+}`;
+const HEAT_FS = `
+precision highp float;
+uniform sampler2D uMap;
+uniform float uUseMap;
+uniform vec3 uC0, uC1, uC2, uC3;
+in float vH;
+in vec2 vUv;
+out vec4 fragColor;
+vec3 ramp(float t) {
+  t = clamp(t, 0.0, 1.0);
+  if (t < 0.34) return mix(uC0, uC1, t / 0.34);
+  if (t < 0.67) return mix(uC1, uC2, (t - 0.34) / 0.33);
+  return mix(uC2, uC3, (t - 0.67) / 0.33);
+}
+void main() {
+  if (uUseMap > 0.5 && texture(uMap, vUv).a < 0.5) discard;
+  fragColor = vec4(ramp(vH), 1.0);
+}`;
+function heatMat(map) {
+  return new THREE.ShaderMaterial({
+    glslVersion: THREE.GLSL3, side: THREE.DoubleSide,
+    uniforms: { uMap: { value: map || null }, uUseMap: { value: map ? 1 : 0 },
+      uC0: { value: cssCol('--bp-h0', '#2c5d7c', true) }, uC1: { value: cssCol('--bp-h1', '#3f8f7a', true) },
+      uC2: { value: cssCol('--bp-h2', '#d9a441', true) }, uC3: { value: cssCol('--bp-h3', '#c2412a', true) } },
+    vertexShader: HEAT_VS, fragmentShader: HEAT_FS
+  });
+}
+function buildDebugMats() {
+  heatAttrs();
+  const ink = cssCol('--ink', '#1c2820'), em = cssCol('--em', '#2b5738'), am = cssCol('--am', '#cf4422'), mut = cssCol('--mut', '#6b6a5c');
+  const wire = c => new THREE.MeshBasicMaterial({ color: c, wireframe: true });
+  const wBark = wire(ink), wLeaf = wire(em), wFruit = wire(am), wRest = wire(mut);
+  wRest.transparent = true; wRest.opacity = 0.35;
+  const hBark = heatMat(null), hLeaf = heatMat(leafTex), hFruit = heatMat(null);
+  const hRest = new THREE.MeshBasicMaterial({ color: mut, transparent: true, opacity: 0.25 });
+  const pick = (o, m) => o === lMesh || o === flMesh ? m.leaf : o === fMesh || o === sMesh ? m.fruit : BP_PARTS.includes(o) ? m.bark : m.rest;
+  return {
+    wireframe: o => pick(o, { bark: wBark, leaf: wLeaf, fruit: wFruit, rest: wRest }),
+    heatmap: o => pick(o, { bark: hBark, leaf: hLeaf, fruit: hFruit, rest: hRest }),
+    all: [wBark, wLeaf, wFruit, wRest, hBark, hLeaf, hFruit, hRest]
+  };
+}
+function restoreMats() {
+  scene.traverse(o => { if (o.userData.bpMat) { o.material = o.userData.bpMat; delete o.userData.bpMat; } });
+  for (const o of DBG.hidden) o.visible = true;
+  DBG.hidden.length = 0;
+}
+// возвращает null или текст ошибки сборки шейдера (тогда сцена уже вернулась к гравюре)
+function setDebugMode(mode) {
+  if (!['engraving', 'wireframe', 'heatmap'].includes(mode)) mode = 'engraving';
+  if (!sceneReady) return 'not-ready';
+  restoreMats();
+  DBG.mode = 'engraving';
+  if (mode !== 'engraving') {
+    if (!DBG.mats) DBG.mats = buildDebugMats();
+    const pick = DBG.mats[mode];
+    scene.traverse(o => {
+      if (o.isPoints || o.isSprite || o === pulse || o.name === "grass") { if (o.visible) { o.visible = false; DBG.hidden.push(o); } return; }
+      if (o.isMesh && !o.material.isShadowMaterial) { o.userData.bpMat = o.material; o.material = pick(o); }
+    });
+    // ошибки GLSL ловим сами: без вывода в консоль и с откатом на гравюру
+    let err = null;
+    const prev = renderer.debug.onShaderError;
+    renderer.debug.onShaderError = (gl, program, vs, fs) => {
+      err = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || '') + (gl.getProgramInfoLog(program) || '') || 'link error';
+    };
+    try { renderer.compile(scene, camera); } catch (e) { err = String(e && e.message || e); }
+    renderer.debug.onShaderError = prev;
+    if (err) {
+      restoreMats();
+      for (const m of DBG.mats.all) m.dispose();
+      DBG.mats = null;
+      dirty = true; loop();
+      return err.trim();
+    }
+    DBG.mode = mode;
+  }
+  dirty = true; loop();
+  return null;
+}
 
 /* ---------- управление: вращение, приближение, API ---------- */
 const clampZoom = z => clamp(z, 0.62, 1.5);
@@ -906,7 +1062,21 @@ window.tree3d = {
   setQuality(q) { QUALITY = ['high', 'low'].includes(q) ? q : 'auto'; autoLow = false; const st = readStore(); st.q3d = QUALITY; try { localStorage.setItem('kbs', JSON.stringify(st)); } catch (e) {} applyQuality(); loop(); },
   get quality() { return QUALITY; },
   get effectiveQuality() { return box.dataset.quality; },
-  wake() { dirty = true; loop(); }
+  wake() { dirty = true; loop(); },
+  setDebugMode,
+  get debugMode() { return DBG.mode; },
+  // снимок для панели «Под капотом»: заполняет переданный объект, новых объектов не создаёт
+  debugInfo(o) {
+    const p = typeof window.treeProgress === 'number' ? window.treeProgress : 0;
+    o.frames = DBG.frames; o.mode = DBG.mode;
+    o.w = canvas.width; o.h = canvas.height; o.dpr = renderer.getPixelRatio();
+    o.nSeg = segs.length; o.nLeaf = leaves.length; o.nFruit = fruits.length;
+    o.progress = p; o.grow = growth(p) / TTF; o.time = U.uTime.value;
+    o.az = user.az; o.el = user.el; o.zoom = user.zoom;
+    o.thick = PRM.thick; o.leaves = PRM.leaves; o.crown = PRM.crown; o.fruits = PRM.fruits; o.glow = PRM.glow;
+    o.quality = box.dataset.quality || QUALITY; o.reduce = REDUCE; o.three = THREE.REVISION;
+    return o;
+  }
 };
 let treeShown = false;
 requestAnimationFrame(() => { treeShown = true; });
