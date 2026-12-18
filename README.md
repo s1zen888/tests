@@ -29,10 +29,10 @@
 
 ```bash
 npm ci          # зависимости для проверок (линтер, браузерные тесты, Lighthouse)
-npm start       # сайт из исходников: http://127.0.0.1:8765/
+npm start       # сайт из исходников: http://127.0.0.1:8765/tests/
 ```
 
-Порт и адрес меняются переменными `PORT` и `HOST`. Сайт можно открыть и любым статическим сервером из корня репозитория, например `python -m http.server`. Двойной клик по `index.html` не подойдёт: service worker и модули работают только по `http(s)`.
+Порт и адрес меняются переменными `PORT` и `HOST`. Путь `/tests/` повторяет адрес сайта на GitHub Pages; его задаёт `<base>` в `404.html` (или переменная `BASE_PATH`). Сайт можно открыть и любым статическим сервером из корня репозитория, например `python -m http.server`. Двойной клик по `index.html` не подойдёт: service worker и модули работают только по `http(s)`.
 
 ## Команды
 
@@ -72,14 +72,14 @@ npm start       # сайт из исходников: http://127.0.0.1:8765/
 
 ## Деплой
 
-### GitHub Pages через Actions (рекомендуется)
+### Как сейчас: GitHub Pages из ветки
 
-В репозитории два workflow:
-- `.github/workflows/ci.yml` — на каждый push и pull request запускает линтер, юнит-тесты, сборку, e2e и `npm audit`;
-- `.github/workflows/deploy.yml` — на push в `main` собирает `dist/`, проверяет его в браузере и публикует на Pages.
+Сайт https://s1zen888.github.io/tests/ публикуется прямо из ветки `main` (Settings → Pages → Deploy from a branch → `main` / root). Исходники уже настроены на этот адрес, сборка не нужна. `.github/workflows/ci.yml` на каждый push и pull request запускает линтер, юнит-тесты, сборку, e2e и `npm audit`.
 
-Один раз в настройках репозитория:
-1. **Settings → Pages → Source: GitHub Actions.**
+### GitHub Pages через Actions
+
+`.github/workflows/deploy.yml` собирает `dist/`, проверяет его в браузере и публикует на Pages. Пока он запускается только вручную (Actions → Deploy → Run workflow), чтобы не конфликтовать с публикацией из ветки. Чтобы перейти на него:
+1. **Settings → Pages → Source: GitHub Actions**, затем в `deploy.yml` добавьте `push: branches: [main]` в `on:`.
 2. **Settings → Secrets and variables → Actions → Variables:** при необходимости добавьте `SITE_URL`. Без неё берётся адрес Pages этого репозитория. Там же задаются `REVIEWS_URL` и `REVIEWS_KEY`. Это переменные, а не секреты: публичный ключ всё равно виден в коде сайта.
 
 ### Любой другой статический хостинг

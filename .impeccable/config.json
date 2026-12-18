@@ -1,0 +1,28 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html",
+          "tree.html"
+        ],
+        "createdAt": "2026-12-18T16:34:42.277Z",
+        "reason": "User brief: hatch pattern (--hatch) marks the interest share across the site"
+      },
+      {
+        "rule": "em-dash-overuse",
+        "value": "*",
+        "files": [
+          "index.html",
+          "tree.html"
+        ],
+        "createdAt": "2026-12-18T16:34:42.361Z",
+        "reason": "Agent: Russian and Uzbek copy uses the dash as required punctuation, not decoration"
+      }
+    ]
+  }
+}

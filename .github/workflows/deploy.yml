@@ -1,0 +1,47 @@
+# Публикация на GitHub Pages: собирает dist/ и выкладывает его.
+# Сейчас сайт публикуется прямо из ветки main, поэтому workflow запускается только вручную.
+# Чтобы перейти на него: Settings → Pages → Source: «GitHub Actions» и добавить в on: push: branches: [main].
+# Адрес сайта задаётся переменной репозитория SITE_URL (Settings → Secrets and variables → Actions → Variables),
+# иначе берётся адрес Pages этого репозитория. Ключи отзывов — переменные REVIEWS_URL и REVIEWS_KEY (ключ публичный).
+name: Deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || format('{0}/', steps.pages.outputs.base_url) }}
+          REVIEWS_URL: ${{ vars.REVIEWS_URL }}
+          REVIEWS_KEY: ${{ vars.REVIEWS_KEY }}
+      - run: npm run test:e2e -- dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

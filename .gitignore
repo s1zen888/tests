@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.lighthouse/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+*.log
+.DS_Store
+Thumbs.db
+.env
