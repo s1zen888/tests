@@ -1,6 +1,6 @@
 /* =========================================================
    Капитал Без Суеты — style.css
-   Визуальный язык «сад-гравюра». Всё вытекает из иллюстрации garden.webp:
+   Панорама сада и светлые страницы учебных разделов:
    - бумага и чернила вместо стекла и свечения;
    - одно правило для данных: сплошная заливка — деньги, которые вы внесли,
      штриховка — то, что выросло само (проценты). Так же, как гранаты на дереве;
@@ -25,7 +25,7 @@
 @font-face{font-family:"Onest Fallback";src:local("Arial"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:103%;ascent-override:94.2%;descent-override:29.6%;line-gap-override:0%}
 
 /* ===== Токены =====
-   Цвета взяты из иллюстрации сада (garden.webp): бумага гравюры, чернила листвы,
+   Базовая палитра учебных разделов: бумага гравюры, чернила листвы,
    красный граната и оранжевое солнце. Зелёный — ваши деньги, красный — проценты:
    так же, как плоды на дереве. */
 :root{
@@ -206,60 +206,112 @@ h1,h2,.q-title,.member-name,.rv-big strong,.st-big,.out strong,.st-mini strong,.
 a.btn{text-decoration:none}
 
 /* ===== Первый экран: сад ===== */
-#home{padding-top:clamp(28px,4vw,56px)}
-.garden{position:relative;display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);align-items:center;gap:0}
-.garden-copy{position:relative;z-index:2;padding:clamp(8px,3vw,40px) 0}
-#homeTitle{font-size:clamp(46px,6.6vw,100px);line-height:.94;margin:0 0 26px;letter-spacing:-.035em}
-/* курсив заходит на гравюру: ореол цвета бумаги, чтобы зелёные буквы не тонули в листве */
-#homeTitle em{display:inline-block;color:var(--em);padding-left:.55em;margin-top:.04em;text-shadow:0 0 .06em var(--bg),0 0 .16em var(--bg),0 0 .3em var(--bg)}
-.garden-copy > p{font-size:18px;color:var(--mut);max-width:34ch;margin:0 0 28px}
-.garden-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.garden-links a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:.3em}
-.garden-links a:hover{text-decoration-color:var(--ink)}
-.garden-links a svg{width:26px;height:26px;color:var(--em);flex:none}
+/* Панорама и плоды делят одну систему координат. */
+#main.wrap{max-width:none;padding-inline:0}
+#main > .view:not(#home){max-width:1160px;margin-inline:max(20px,calc((100% - 1160px)/2))}
+:root[data-theme="light"]:has(#home){
+  --bg:#f7f4eb;--card:#fffdf7;--paper-deep:#ebe7da;--em:#205448;
+  --ink:#112f28;--mut:#495c54;--em2:#e1ebdf;--am-t:#924321
+}
+#home,#hdr{
+  --bg:#0b1b18;--card:#142c26;--ink:#fff9e9;--mut:#c7cec3;--em:#f6ce89;
+  --am:#eabb72;--am-t:#eed5ab;--on-em:#10221d;--line:#ffffff20;--line2:#eed7a74d;
+  --em-glow:#ffda8644;--em2:#33372c;color:var(--ink);background:var(--bg)
+}
+#hdr{background:#091915f7;border-color:var(--line)}
+#hdr .bar{max-width:1360px;padding-block:15px}
+#hdr .logo img{filter:brightness(0) saturate(100%) invert(88%) sepia(35%) saturate(770%) hue-rotate(330deg)}
+#hdr .languages button.on{color:var(--em)}
+#hdr nav button{font-size:14px}
+#hdr nav button.on{color:var(--em)}
+#hdr .set-btn,#hdr .menu-btn{border-radius:30px;padding-inline:14px}
+#home{padding:0;background:linear-gradient(#071511 50%,#11251f)}
+.garden{position:relative;display:grid;align-items:center;overflow:hidden;min-height:clamp(500px,41.66vw,820px)}
+.garden-copy{position:relative;z-index:2;margin-left:max(5vw,calc((100% - 1260px)/2));padding:48px 0;width:46%}
+.scene-label{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--em);font-weight:600;margin-bottom:24px}
+.scene-label::before{content:"";width:42px;height:1px;background:currentColor}
+#homeTitle{font-size:clamp(49px,6.55vw,112px);line-height:.99;margin:0 0 24px;letter-spacing:-.045em;font-weight:400}
+#homeTitle em{color:var(--em)}
+.garden-copy > p{font-size:clamp(16px,1.25vw,20px);color:#e1e4d8;max-width:39ch;margin:0 0 32px;text-wrap:pretty}
+.garden-links,.garden-links a{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.garden-links a{gap:10px;color:var(--ink);font-weight:500;text-decoration:none}
+.garden-links a:hover{color:var(--em)}
+.garden-links a svg{width:32px;height:32px;color:var(--em)}
+#explore{background:var(--em);border-radius:40px;padding:14px 24px;gap:16px}
+#explore:hover{background:#ffe2a9;transform:translateY(-2px)}
+.orchard,.orchard img,.orchard svg,.garden::after{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orchard{transform-origin:72% 55%}
+.garden::after{content:"";pointer-events:none;background:linear-gradient(90deg,#061410eb,#071511bc 28%,transparent 56%),linear-gradient(0deg,#071511,transparent 23%)}
+.night .orchard img{filter:brightness(.75) saturate(.85)}
+@media(prefers-reduced-motion:no-preference){
+  .orchard{animation:dawn 4.8s cubic-bezier(.22,.61,.36,1)}
+  .garden-copy > *{animation:rise .85s var(--ease) backwards}
+  .garden-copy > p{animation-delay:.12s}
+  .garden-copy .garden-links{animation-delay:.22s}
+}
+@keyframes dawn{from{transform:scale(1.045)}}
 
-/* вправо гравюра выходит только на поле страницы, не дальше края окна (17px — полоса прокрутки) */
-.orchard{position:relative;margin:0 calc(-1 * min(clamp(0px,4vw,60px),max(20px,(100vw - 1217px) / 2 + 20px))) 0 clamp(-160px,-8vw,-40px);aspect-ratio:1536/1024}
-.orchard img,.orchard svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.orchard img{object-fit:cover;
-  -webkit-mask-image:radial-gradient(118% 112% at 52% 44%,#000 62%,transparent 79%);
-  mask-image:radial-gradient(118% 112% at 52% 44%,#000 62%,transparent 79%)}
-.orchard svg{overflow:visible}
+@media(max-width:1100px){
+  .garden-copy{width:49%;margin-left:4vw}
+  .garden-links{font-size:14px;gap:16px}
+  #explore{padding:13px 18px;gap:8px}
+  .garden-copy > p{max-width:min(36ch,40vw)}
+  .orchard{left:auto;width:105%;height:auto;aspect-ratio:1942/809;top:50%;transform:translateY(-50%)}
+  .garden::after{background:linear-gradient(90deg,#061410 2%,#071511d9 30%,transparent 59%),linear-gradient(#071511,transparent 13%,transparent 75%,#071511)}
+  .orchard{animation-name:closer;mask-image:linear-gradient(transparent,#000 18%,#000 77%,transparent)}
+  @keyframes closer{from{scale:1.035}}
+}
+@media(max-width:740px){
+  .garden{display:block;min-height:0}
+  .garden-copy{margin:0 auto;padding:36px 20px 0;width:100%;text-align:center}
+  .scene-label{justify-content:center;margin-bottom:18px;font-size:10px}
+  .scene-label::after{content:"";width:42px;height:1px;background:currentColor}
+  #homeTitle{font-size:clamp(41px,12.7vw,75px);margin-bottom:16px}
+  .garden-copy > p{font-size:15px;margin:0 auto 22px;max-width:40ch}
+  .garden-links{justify-content:center;gap:12px 18px;font-size:13px}
+  .garden-links a{gap:6px}
+  .garden-links a svg{width:26px;height:26px}
+  #explore{padding:12px 15px}
+  .orchard{position:relative;width:168%;margin:0 0 0 -68%;transform:none;top:auto}
+  .garden::after{display:none}
+  #hdr .bar{padding-block:10px}
+}
+@media(min-width:360px) and (max-width:420px){
+  #hdr .logo-t{display:inline;font-size:15px}
+  #hdr .bar{gap:5px;padding-inline:12px}
+  #hdr .logo{gap:5px}
+  #hdr .languages button{padding-inline:4px}
+}
+
 /* Гранат появляется, только когда созрел: доля процентов в накоплениях */
 #harvest use{opacity:0;transform-box:fill-box;transform-origin:50% 0;scale:.35;transition:opacity .5s var(--ease),scale .7s var(--ease)}
 #harvest use.ripe{opacity:1;scale:1}
 /* плоды зреют по очереди, а не все разом */
 #harvest use:nth-child(3n+1){transition-delay:0ms}#harvest use:nth-child(3n+2){transition-delay:90ms}#harvest use:nth-child(3n){transition-delay:180ms}
 
-/* Ночью иллюстрация уходит в темноту бумаги: мягкая виньетка в цвет фона, тёплая тонировка, без рамки */
-.night .orchard img{-webkit-mask-image:radial-gradient(closest-side at 52% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side at 52% 50%,#000 58%,transparent 100%);filter:brightness(.66) contrast(1.12) sepia(.22) saturate(.8)}
-:root.night{--fr-stem:#9a8a58;--fr-skin:var(--am);--fr-rim:#d6a64a;--fr-shade:#8e3523;--fr-hi:#efc46e}
-
 /* Ведомость расчёта под картинкой */
-.estimate{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:0;margin-top:clamp(8px,2vw,22px);border-top:2px solid var(--ink);border-bottom:1px solid var(--line2)}
+.estimate{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:0;margin:0 auto;max-width:1320px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .estimate > *{padding:18px clamp(14px,2vw,26px) 18px}
 .estimate > * + *{border-left:1px solid var(--line2)}
-.adjust{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px}
+.adjust{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:4px}
 .adjust label{font-size:13.5px;color:var(--mut)}
-.adjust strong{font-family:var(--serif);font-size:22px;font-weight:600;font-feature-settings:"lnum","tnum";white-space:nowrap}
+.adjust strong{font-family:var(--serif);font-size:clamp(21px,2vw,30px);font-weight:600;font-feature-settings:"lnum","tnum";white-space:nowrap}
 .adjust input[type=range]{grid-column:1/-1;margin-top:6px}
 .harvest-summary{display:flex;flex-direction:column;justify-content:center;gap:2px}
 #hcK{font-size:13.5px;color:var(--mut)}
-#hcT{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.02em;font-feature-settings:"lnum","tnum"}
+#hcT{color:var(--em);font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.02em;font-feature-settings:"lnum","tnum"}
 #hcI{font-size:14px;color:var(--am-t)}
 #conditions{grid-column:1/-1;display:flex;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);background:none;color:var(--mut);font-size:13.5px;text-align:left;padding:11px clamp(14px,2vw,26px);cursor:pointer}
 #conditions:hover{color:var(--ink)}
 #conditions .ic{width:15px;height:15px}
 
 @media (max-width:980px){
-  .garden{grid-template-columns:minmax(0,1fr)}
-  .garden-copy{padding:8px 0 0}
-  .orchard{margin:-6px -20px 0}
   .estimate{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .harvest-summary{grid-column:1/-1;border-left:0;border-top:1px solid var(--line2)}
+  .estimate .harvest-summary{grid-column:1/-1;border-left:0;border-top:1px solid var(--line2)}
 }
 @media (max-width:560px){
-  #homeTitle em{padding-left:0}
+  .estimate .adjust{grid-template-columns:1fr auto;align-items:center;column-gap:8px;padding-block:12px}
+  .estimate .adjust strong{font-size:19px}
   .estimate{grid-template-columns:minmax(0,1fr)}
   .estimate > * + *{border-left:0;border-top:1px solid var(--line2)}
 }
@@ -800,7 +852,8 @@ footer p{margin:0}
 
 /* ===== Спокойное движение ===== */
 /* ===== Шапка: все разделы в строке, настройки во всплывающей панели ===== */
-.set-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.06em;cursor:pointer;flex-shrink:0}
+.set-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0}
+.set-cur{letter-spacing:.06em}
 .set-btn:hover,.set-btn[aria-expanded="true"]{border-color:var(--ink)}
 .set-btn .ic{width:17px;height:17px}
 @media (max-width:1024px){.set-btn{display:none}}
@@ -822,7 +875,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 .fr-count{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 
 /* Плоды: цвета из переменных. Днём — как на гравюре, ночью — приглушённый гранат с золотым бликом. */
-:root{--fr-stem:#423b19;--fr-skin:#cf4422;--fr-rim:#ffcd69;--fr-shade:#892d1c;--fr-hi:#ffb452}
+#fruit{--fr-stem:#775321;--fr-skin:url(#ruby);--fr-rim:#ffb652;--fr-shade:#52110666;--fr-hi:#ffdfa1}
 #fruit .fr-stem{stroke:var(--fr-stem)}
 #fruit .fr-skin{fill:var(--fr-skin);stroke:var(--fr-rim)}
 #fruit .fr-shade{fill:var(--fr-shade)}
@@ -870,6 +923,39 @@ details.more[open]{padding-bottom:12px}
 /* Ночью «Команда» лежит на более глубокой бумаге, а «Отзывы» отделены от неё линией */
 .night #team{background-color:var(--paper-deep);padding-bottom:clamp(56px,8vw,96px)}
 .night #reviews{border-top:1px solid var(--line2)}
+
+/* Развороты учебных разделов */
+#main .sec-head h2{font-weight:400;font-size:clamp(34px,4.5vw,62px);letter-spacing:-.04em;text-wrap:balance}
+#main .eyebrow{font-size:11px;letter-spacing:.21em}
+#main .eyebrow::before{width:42px;height:1px;background:currentColor}
+#main .card,#main .q-card{border-radius:16px;border-color:var(--line);box-shadow:0 14px 40px -25px #0c261d47}
+#main .btn,#main .chip,#main .opt-l{border-radius:32px}
+#main .opt,#main .st-mini,#main .out > div{border-radius:10px}
+#main .st-big{font-size:clamp(26px,2.1vw,32px)}
+#main .st-mini{background:color-mix(in srgb,var(--em) 5%,var(--card));border-color:var(--line)}
+#main .gl-card,#main .lesson{padding-block:22px}
+#main .gl-card h3,#main .lesson h3{font-weight:500;font-size:23px}
+#main .lesson-index{font-style:italic;color:var(--am-t)}
+#main .gl-grid,#main .l-grid{border-top:1px solid var(--ink)}
+#main > #quiz.view{
+  margin:clamp(76px,9vw,138px) 0 0;max-width:none;
+  padding:clamp(54px,6vw,98px) max(20px,calc((100% - 1160px)/2));
+  display:grid;grid-template-columns:4fr minmax(0,5fr);gap:5vw;align-items:start;
+  min-height:clamp(660px,50vw,900px);
+  background:linear-gradient(#061812a6,rgba(6,24,18,.72) 38%,transparent 70%),url(orchard.webp) 20% 65%/cover #061812
+}
+#quiz .sec-head{--ink:#fff8ea;--mut:#f5efe1;--am-t:#f6ce89;color:var(--ink)}
+#quiz .q-card{padding:clamp(18px,2.35vw,36px)}
+@media(max-width:900px){
+  #main > #quiz.view{display:block;padding-block:48px;background:#061812}
+  #quiz .sec-head{margin:0 -20px;padding:0 20px 150px;isolation:isolate}
+  #quiz .sec-head::before{content:"";position:absolute;inset:0 0 -16px;z-index:-1;
+    background:linear-gradient(#061812 calc(100% - 235px),#061812bc calc(100% - 155px),transparent calc(100% - 100px),transparent calc(100% - 42px),#061812),url(orchard.webp) 16% bottom / auto 360px no-repeat}
+}
+@media(max-width:359px){
+  .garden-links{gap:10px;font-size:12px}
+  #explore{padding-inline:11px}
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}

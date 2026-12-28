@@ -1,10 +1,10 @@
 /* Офлайн-режим «Капитал Без Суеты».
    Файлы сайта берутся из сети, а если интернета нет — из сохранённой копии.
    После крупных изменений сайта можно увеличить номер версии ниже. */
-const CACHE = "kbs-v20";
+const CACHE = "kbs-v21";
 // Всё, что нужно для работы без сети. Каждый файл из списка должен существовать.
-const CORE = ["./", "index.html", "style.css?v=20", "garden.webp", "garden-900.webp", "seed.svg",
-  "finance.js?v=14", "script.js?v=18", "init.js?v=14",
+const CORE = ["./", "index.html", "style.css?v=21", "valley.webp", "valley-small.webp", "orchard.webp", "seed.svg",
+  "finance.js?v=14", "script.js?v=19", "init.js?v=14",
   "tree.html", "tree.css?v=2", "tree-init.js?v=15", "tree.js?v=16", "tree3d.js?v=17", "blueprint.js?v=1",
   "vendor/three.module.min.js", "vendor/addons/environments/RoomEnvironment.js",
   "fonts/source-serif-4-cyrillic-standard-normal.woff2", "fonts/source-serif-4-cyrillic-standard-italic.woff2",

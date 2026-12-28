@@ -36,6 +36,7 @@ ru: {
   nav_calc: "Калькуляторы", nav_learn: "Уроки", nav_quiz: "Квиз", nav_gloss: "Глоссарий", nav_team: "Создатели", nav_reviews: "Отзывы",
   a_home: "На главную", a_nav: "Разделы сайта", a_lang: "Язык", a_theme: "Тема оформления", a_th_auto: "Как в системе", a_th_light: "Светлая тема", a_th_dark: "Тёмная тема",
   a_cur: "Валюта", a_rate: "Курс: сколько сумов стоит 1 доллар", a_chart: "График накоплений по годам. Стрелки влево и вправо — выбор года", a_search: "Поиск по глоссарию", a_down: "Листать вниз", a_top: "Наверх", a_close: "Закрыть",
+  home_label: "Сложный процент",
   home_title: ["Как растут", "ваши деньги?"],
   hc_aria: "Ваш расчёт накоплений",
   basis: (s, r) => `Пример расчёта · на старте ${s} · ${r}% годовых`,
@@ -188,6 +189,7 @@ en: {
   nav_calc: "Calculators", nav_learn: "Lessons", nav_quiz: "Quiz", nav_gloss: "Glossary", nav_team: "Creators", nav_reviews: "Reviews",
   a_home: "Back to top", a_nav: "Site sections", a_lang: "Language", a_theme: "Theme", a_th_auto: "Match system", a_th_light: "Light theme", a_th_dark: "Dark theme",
   a_cur: "Currency", a_rate: "Exchange rate: UZS per 1 US dollar", a_chart: "Savings chart by year. Use left and right arrows to pick a year", a_search: "Search the glossary", a_down: "Scroll down", a_top: "Back to top", a_close: "Close",
+  home_label: "Compound interest",
   home_title: ["How does", "money grow?"],
   hc_aria: "Your savings estimate",
   basis: (s, r) => `Example · initial deposit ${s} · ${r}% a year`,
@@ -340,6 +342,7 @@ uz: {
   nav_calc: "Kalkulyatorlar", nav_learn: "Darslar", nav_quiz: "Test", nav_gloss: "Lug‘at", nav_team: "Mualliflar", nav_reviews: "Fikrlar",
   a_home: "Bosh sahifa", a_nav: "Sayt bo‘limlari", a_lang: "Til", a_theme: "Mavzu", a_th_auto: "Tizimdagidek", a_th_light: "Yorug‘ mavzu", a_th_dark: "Qorong‘i mavzu",
   a_cur: "Valyuta", a_rate: "Kurs: 1 dollar necha so‘m", a_chart: "Yillar bo‘yicha jamg‘arma grafigi. Yilni tanlash uchun chap va o‘ng tugmalar", a_search: "Lug‘atdan qidirish", a_down: "Pastga", a_top: "Yuqoriga", a_close: "Yopish",
+  home_label: "Murakkab foiz",
   home_title: ["Pulingiz", "qanday o‘sadi?"],
   hc_aria: "Jamg‘armangiz hisobi",
   basis: (s, r) => `Misol · boshida ${s} · yillik ${r}%`,
@@ -532,7 +535,7 @@ function applyTheme(t) {
   if (th === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", th);
   root.classList.toggle("night", isDark());
   $$("#theme button").forEach(b => { const on = b.dataset.t === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", isDark() ? "#132019" : "#fbe9c3"));
+  $$('meta[name="theme-color"]').forEach(m => m.setAttribute("content", "#091915"));
   segThumb($("theme"));
 }
 function withVT(cls, fn, origin) {
@@ -817,16 +820,18 @@ function presetsRender() {
 /* Плоды размещены в развилках ветвей, в координатах иллюстрации.
    Рисуем их один раз. При изменении вклада обновляется только видимость. */
 const branches = [
-  [425,347], [1110,278], [733,167], [1252,510], [204,456], [923,362],
-  [521,212], [786,537], [1361,361], [342,519], [1028,543], [843,239],
-  [590,402], [291,302], [1170,385], [931,137], [469,593], [660,303],
-  [132,561], [1068,183], [1177,596], [397,223], [661,454], [1293,274]
+  [1064,348], [1512,312], [1280,231], [1720,407], [1423,166], [1180,294],
+  [1680,236], [955,359], [1570,188], [1814,305], [1096,221], [1344,268],
+  [1619,395], [1000,304], [1781,191], [1257,422], [1464,303], [1223,196],
+  [922,440], [1530,141], [1768,467], [1110,311], [1361,167], [1652,303]
 ];
 const fruits = branches.map(([x, y], i) => {
   const fruit = document.createElementNS("http://www.w3.org/2000/svg", "use");
   fruit.setAttribute("href", "#fruit");
-  fruit.setAttribute("transform", `translate(${x} ${y}) rotate(${i % 2 ? 12 : -9}) scale(${1 + (i % 4) * .1})`);
-  $("harvest").appendChild(fruit);
+  const branch = document.createElementNS(fruit.namespaceURI, "g");
+  branch.setAttribute("transform", `translate(${x} ${y}) rotate(${i % 2 ? 12 : -9}) scale(${0.64 + (i % 4) * .06})`);
+  branch.appendChild(fruit);
+  $("harvest").appendChild(branch);
   return fruit;
 });
 const gardenInputs = { m: $("gardenM"), y: $("gardenY") };

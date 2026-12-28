@@ -60,7 +60,7 @@ const FILES = [
   "style.css", "tree.css",
   "init.js", "finance.js", "script.js", "tree-init.js", "tree.js", "tree3d.js", "blueprint.js", "sw.js",
   "manifest.webmanifest", "robots.txt", "sitemap.xml",
-  "seed.svg", "og.png", "garden.webp", "garden-900.webp",
+  "seed.svg", "og.png", "valley.webp", "valley-small.webp", "orchard.webp",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"
 ];
 const DIRS = ["fonts", "vendor"];

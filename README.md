@@ -176,7 +176,7 @@ create trigger reviews_rate_limit before insert on public.reviews
 | `404.html` | страница «не найдено» |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`, `seed.svg` | PWA и иконки |
 | `og.png`, `robots.txt`, `sitemap.xml` | превью ссылок и поисковики |
-| `garden.webp`, `garden-900.webp` | гравюра первого экрана |
+| `valley.webp`, `valley-small.webp`, `orchard.webp` | панорама главной и фон квиза |
 | `fonts/` | Onest и Source Serif 4 (OFL, тексты лицензий рядом) |
 | `vendor/` | Three.js r170 (MIT, `vendor/three-LICENSE.txt`) |
 | `scripts/` | сервер, сборка, Lighthouse |

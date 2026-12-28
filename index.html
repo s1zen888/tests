@@ -6,8 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbe9c3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#132019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#091915">
 <title>Капитал Без Суеты — Финансовая грамотность для молодых</title>
 <meta name="description" content="Платформа для студентов и молодых специалистов: калькуляторы накоплений, бюджета, целей и кредитов, короткие уроки с чек-листами, квиз и глоссарий.">
 <meta property="og:title" content="Капитал Без Суеты">
@@ -33,10 +32,10 @@
 <link rel="icon" type="image/svg+xml" href="seed.svg">
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif-4-cyrillic-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <script src="init.js?v=14"></script>
 <script src="finance.js?v=14" defer></script>
-<script src="script.js?v=18" defer></script>
+<script src="script.js?v=19" defer></script>
 </head>
 <body>
 <a class="skip" href="#calc" data-i18n="a_skip">Перейти к содержанию</a>
@@ -134,6 +133,7 @@
 <section class="view" id="home">
   <div class="garden">
     <div class="garden-copy">
+      <div class="scene-label" data-i18n="home_label">Сложный процент</div>
       <h1 id="homeTitle">Как растут<br><em>ваши деньги?</em></h1>
       <p data-i18n="home_lead">Меняйте взнос и срок. Чем больше доля процентов в накоплениях, тем больше гранатов на дереве.</p>
       <div class="garden-links">
@@ -142,9 +142,13 @@
       </div>
     </div>
     <div class="orchard" aria-hidden="true">
-      <img src="garden.webp" srcset="garden-900.webp 900w, garden.webp 1536w" sizes="(max-width: 980px) 100vw, 62vw" width="1536" height="1024" fetchpriority="high" alt="">
-      <svg viewBox="0 0 1536 1024" focusable="false">
+      <img src="valley.webp" srcset="valley-small.webp 1152w, valley.webp 1942w" sizes="(max-width: 740px) 165vw, 100vw" width="1942" height="809" fetchpriority="high" alt="">
+      <svg viewBox="0 0 1942 809" preserveAspectRatio="none" focusable="false">
         <defs>
+          <radialGradient id="ruby" cx=".32" cy=".27" r=".75">
+            <stop stop-color="#ffac56"/><stop offset=".38" stop-color="#eb4a23"/>
+            <stop offset=".87" stop-color="#80130b"/><stop offset="1" stop-color="#cc5120"/>
+          </radialGradient>
           <g id="fruit" stroke-linejoin="round">
             <path class="fr-stem" d="M0 -19q-1 -9 6 -15" fill="none" stroke-width="3"/>
             <path class="fr-skin" d="M0 -22C-31 -27 -30 14 -7 20L-8 29L-2 24L2 31L5 24L10 27L7 19C31 12 28 -26 0 -22Z" stroke-width="2.4"/>
