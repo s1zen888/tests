@@ -197,9 +197,13 @@ try {
   check("Дерево: панель следует за калькулятором", (await pg.innerText("#tpMv")).includes("2 млн"), await pg.innerText("#tpMv"));
   check("Дерево: расчёт сохранён для главной", (await pg.evaluate(() => JSON.parse(localStorage.getItem("kbs")).v.m)) === 2000000);
   await pg.click("body", { position: { x: 5, y: 300 } });
-  await pg.keyboard.press("Shift+KeyG"); await wait(800);
+  await pg.keyboard.press("Shift+KeyG");
+  // Модуль загружается по первому нажатию, а программный WebGL на CI замедляет кадры.
+  const sheet = pg.locator("#bpSheet");
+  await sheet.waitFor({ state: "visible", timeout: 15000 });
   check("Blueprint: Shift+G открывает панель", await pg.isVisible("#bpSheet") && await pg.evaluate(() => document.documentElement.classList.contains("blueprint")));
-  await pg.keyboard.press("Escape"); await wait(200);
+  await pg.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached", timeout: 15000 });
   check("Blueprint: Escape закрывает без следов", !(await pg.$("#bpSheet")) && !(await pg.evaluate(() => document.documentElement.classList.contains("blueprint"))));
 
   // 13. 404
